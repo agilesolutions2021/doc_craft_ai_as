@@ -3,6 +3,7 @@
 import hashlib
 import json
 import logging
+import re
 from collections import Counter
 from datetime import timedelta
 
@@ -81,7 +82,11 @@ class DoccraftDocument(models.Model):
 
     # --- the reading ---
     doc_type = fields.Selection(DOC_TYPES, string="Document type", tracking=True)
-    target = fields.Selection(TARGETS, string="Create as", tracking=True)
+    target = fields.Selection(
+        TARGETS, string="Create as", tracking=True,
+        help="What DocCraft AI creates from the document: a vendor bill or credit note (Invoicing), an expense "
+             "(Expenses app), a sales quotation (Sales app) or a purchase order (Purchase app). You need the "
+             "access rights of that app.")
     summary = fields.Char()
     language = fields.Char()
     error = fields.Text(readonly=True, copy=False)
@@ -90,6 +95,8 @@ class DoccraftDocument(models.Model):
     read_seconds = fields.Float(string="Reading time", digits=(16, 1), readonly=True, copy=False)
     read_by = fields.Char(string="Read by", readonly=True, copy=False)
     answer = fields.Text(string="AI answer", readonly=True, copy=False, groups="account.group_account_manager")
+    text_layer = fields.Text(string="Text of the PDF", readonly=True, copy=False,
+                             help="Text found in the PDF itself, used to check the AI's reading. Empty for scans and pictures.")
 
     # --- who issued it ---
     partner_id = fields.Many2one("res.partner", string="Partner", tracking=True, check_company=True,
@@ -137,6 +144,9 @@ class DoccraftDocument(models.Model):
     )
     check_data = fields.Text(compute="_compute_checks", store=True)
     checks_html = fields.Html(string="Checks ", compute="_compute_checks_html", sanitize=False)
+    # the checks as the current user sees them: with their access rights (stored values are computed as superuser)
+    my_check_state = fields.Selection(
+        [("ok", "Ready"), ("warning", "To check"), ("error", "To fix")], compute="_compute_checks_html")
     check_summary = fields.Char(compute="_compute_checks_html")
 
     # --- result ---
@@ -246,6 +256,7 @@ class DoccraftDocument(models.Model):
                 doc.write({"state": "error", "error": message})
                 doc.message_post(body=_("Could not be read: %s", message))
                 continue
+            doc.text_layer = doc_files.pdf_text(doc._raw()) if doc.is_pdf else False
             doc._apply_answer(data)
             doc.write({
                 "state": "review",
@@ -253,8 +264,9 @@ class DoccraftDocument(models.Model):
                 "read_date": fields.Datetime.now(),
                 "read_seconds": (fields.Datetime.now() - started).total_seconds(),
                 "read_by": read_by,
-                "answer": json.dumps(data, ensure_ascii=False, indent=1),
             })
+            # sudo: the raw answer is kept for accounting administrators only, users may not write it
+            doc.sudo().answer = json.dumps(data, ensure_ascii=False, indent=1)
             doc._auto_create()
         return True
 
@@ -550,7 +562,7 @@ class DoccraftDocument(models.Model):
     @api.depends(
         "state", "target", "partner_id", "issuer_name", "issuer_vat", "issuer_iban", "recipient_vat", "ref",
         "invoice_date", "currency_id", "currency_code", "amount_untaxed", "amount_tax", "amount_total",
-        "uncertain", "file_hash", "line_ids.price_subtotal", "line_ids.price_tax", "line_ids.product_id",
+        "uncertain", "file_hash", "text_layer", "doc_type", "line_ids.price_subtotal", "line_ids.price_tax", "line_ids.product_id",
         "line_ids.tax_ids", "line_ids.tax_rate", "line_ids.account_id",
     )
     def _compute_checks(self):
@@ -683,9 +695,55 @@ class DoccraftDocument(models.Model):
                                len(no_product)))
         if self.target in TARGET_APPS and TARGET_MODELS[self.target] not in self.env:
             add("error", _("Install the %s app to create this kind of record.", TARGET_APPS[self.target]))
+        self._doccraft_check_text(add)
+        self._doccraft_check_access(add)
+        if self.doc_type == "other":
+            add("warning", _("This does not look like a bill, receipt or order: check that it is the right file."))
         if self.uncertain:
             add("warning", _("The AI was unsure about: %s. Compare with the document.", self.uncertain))
         return checks
+
+    def _doccraft_check_text(self, add):
+        """Is what the AI read printed in the PDF? Catches a reading that belongs to another document."""
+        text = self.text_layer or ""
+        if len(text.strip()) < 40:
+            return
+        compact = re.sub(r"[^0-9a-z]", "", text.lower())
+        ref_found = None
+        if self.ref and len(re.sub(r"[^0-9a-z]", "", self.ref.lower())) >= 2:
+            ref_found = re.sub(r"[^0-9a-z]", "", self.ref.lower()) in compact
+        total_found = None
+        if self.amount_total:
+            numbers = {round(matching.to_float(n), 2) for n in re.findall(r"\d[\d.,' ]*\d|\d", text)}
+            total_found = any(abs(n - self.amount_total) < 0.006 for n in numbers)
+        if ref_found is False and total_found is False:
+            add("error", _("Neither the number %(ref)s nor the total %(total)s is printed in this PDF: the reading does "
+                           "not match the document. Press \"Read again\".",
+                           ref=self.ref, total=self._money(self.amount_total)))
+        elif ref_found is False:
+            add("warning", _("The number %s is not printed in this PDF as read: compare with the document.", self.ref))
+        elif total_found is False:
+            add("warning", _("The total %s is not printed in this PDF as read: compare with the document.",
+                             self._money(self.amount_total)))
+        elif ref_found or total_found:
+            add("ok", _("The number and the total read by the AI are printed in the PDF."))
+
+    def _doccraft_can_create(self, model):
+        """May the current user create records of ``model``? (Odoo 14 to 20)"""
+        Model = self.env[model]
+        if hasattr(Model, "has_access"):  # Odoo 18 and later
+            return Model.has_access("create")
+        return Model.check_access_rights("create", raise_exception=False)
+
+    def _doccraft_check_access(self, add):
+        model = TARGET_MODELS.get(self.target)
+        if not model or model not in self.env or self._doccraft_can_create(model):
+            return
+        what = dict(self._fields["target"]._description_selection(self.env)).get(self.target)
+        app = {"in_invoice": _("Invoicing"), "in_refund": _("Invoicing"), "expense": _("Expenses"),
+               "sale": _("Sales"), "purchase": _("Purchase")}[self.target]
+        add("error", _("You may not create a %(what)s: you need access rights in the %(app)s app. Ask an "
+                       "administrator, or let a colleague who has them create it.", what=what.lower(), app=app))
 
     def _duplicate(self):
         """A bill or order of the same partner with the same number."""
@@ -714,6 +772,9 @@ class DoccraftDocument(models.Model):
         for doc in self:
             # computed again, in the language of whoever looks at it
             checks = doc._checks() if doc.state in ("review", "done") and doc.id else []
+            levels = {check["level"] for check in checks}
+            doc.my_check_state = ("error" if "error" in levels else "warning" if "warning" in levels else "ok") \
+                if checks else False
             if not checks:
                 doc.checks_html = False
                 doc.check_summary = False
@@ -795,6 +856,9 @@ class DoccraftDocument(models.Model):
     def action_create_products(self):
         """Create a product for each line that has none, from its description and code."""
         Product = self.env["product.product"]
+        if not self._doccraft_can_create("product.product"):
+            raise UserError(_("You may not create products. Choose existing products on the lines, or ask an "
+                              "administrator for the rights to create them."))
         for doc in self:
             for line in doc.line_ids.filtered(lambda l: not l.product_id):
                 vals = {

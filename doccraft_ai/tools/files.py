@@ -50,6 +50,22 @@ def to_field(raw):
     return base64.b64encode(raw).decode() if raw else False
 
 
+def pdf_text(raw, max_pages=10):
+    """The text layer of a PDF ("" for scans and pictures), to check the AI's reading against it."""
+    try:
+        from odoo.tools.pdf import PdfFileReader
+        reader = PdfFileReader(io.BytesIO(raw), strict=False)
+        texts = []
+        for number, page in enumerate(reader.pages):
+            if number >= max_pages:
+                break
+            extract = getattr(page, "extract_text", None) or getattr(page, "extractText")
+            texts.append(extract() or "")
+        return "\n".join(texts)[:50000]
+    except Exception:  # a damaged or encrypted PDF: the check is skipped, the reading still works
+        return ""
+
+
 class FileError(Exception):
     """The file cannot be read; ``str(error)`` explains why."""
 

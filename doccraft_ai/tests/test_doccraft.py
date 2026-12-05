@@ -217,6 +217,38 @@ class TestDocCraft(TransactionCase):
         doc.action_create()
         self.assertEqual(doc.state, "done")
 
+    def test_reading_checked_against_the_pdf_text(self):
+        doc = self._doc()
+        self._read(doc, answer("bill"))
+        self.assertIn("NW-2026-04817", doc.text_layer)
+        self.assertIn("printed in the PDF", doc.check_data)
+        # the answer of another document: refused
+        wrong = self._doc()
+        data = answer("bill")
+        data.update(number="INV-2026-0391", total=82.95, subtotal=79.0, tax_total=3.95)
+        self._read(wrong, data)
+        self.assertEqual(wrong.check_state, "error")
+        self.assertIn("does not match the document", wrong.check_data)
+
+    def test_access_rights_of_the_target_app(self):
+        if "sale.order" not in self.env:
+            self.skipTest("Sales is not installed")
+        Users = self.env["res.users"].with_context(no_reset_password=True)
+        groups = "group_ids" if "group_ids" in Users._fields else "groups_id"
+        user = Users.create({"name": "Billing only", "login": "doccraft_billing", groups: [(6, 0, [
+            self.env.ref("base.group_user").id, self.env.ref("account.group_account_invoice").id])]})
+        if user.has_group("sales_team.group_sale_salesman"):
+            self.skipTest("Invoicing users are sales users in this database")
+        doc = self._doc("sample_customer_order.pdf").with_user(user)
+        fake = FakeProvider(answer("order"))
+        with patch.dict(ai_providers.PROVIDERS, {"anthropic": fake}):
+            doc.action_read()
+        self.assertEqual(doc.target, "sale")
+        self.assertEqual(doc.my_check_state, "error")
+        self.assertIn("Sales app", doc.checks_html)
+        with self.assertRaises(UserError):
+            doc.action_create()
+
     def test_failure_is_kept_on_the_document(self):
         doc = self._doc()
         self._read(doc, error="Claude refused the API key.")

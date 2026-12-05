@@ -90,6 +90,19 @@ msgstr "<strong>Kontroller</strong>"
 
 #. module: doccraft_ai
 #: model_terms:ir.ui.view,arch_db:doccraft_ai.doccraft_document_view_form
+msgid ""
+"<strong>Next:</strong> compare the fields with the document beside them and fix anything marked in\n"
+"                    red. In <strong>Create as</strong>, choose what to create: a vendor bill, a credit note, an expense, a\n"
+"                    sales quotation or a purchase order. Then press the <strong>Create</strong> button at the top."
+msgstr ""
+"<strong>Sonraki adım:</strong> alanları yanındaki belgeyle karşılaştırın ve "
+"kırmızı işaretli her şeyi düzeltin. <strong>Şu olarak oluştur</strong> "
+"alanında ne oluşturulacağını seçin: tedarikçi faturası, iade faturası, "
+"masraf, satış teklifi veya satın alma siparişi. Ardından üstteki "
+"<strong>Oluştur</strong> düğmesine basın."
+
+#. module: doccraft_ai
+#: model_terms:ir.ui.view,arch_db:doccraft_ai.doccraft_document_view_form
 msgid "<strong>Not read: </strong>"
 msgstr "<strong>Okunamadı: </strong>"
 
@@ -675,6 +688,12 @@ msgid "Expense"
 msgstr "Masraf"
 
 #. module: doccraft_ai
+#. odoo-python
+#: code:addons/doccraft_ai/models/doccraft_document.py:0
+msgid "Expenses"
+msgstr "Masraflar"
+
+#. module: doccraft_ai
 #: model:ir.model.fields.selection,name:doccraft_ai.selection__doccraft_settings__receipts__expense
 msgid "Expenses (Expenses app)"
 msgstr "Masraflar (Masraflar uygulaması)"
@@ -818,6 +837,12 @@ msgid "Install the %s app to create this kind of record."
 msgstr "Bu tür bir kayıt oluşturmak için %s uygulamasını kurun."
 
 #. module: doccraft_ai
+#. odoo-python
+#: code:addons/doccraft_ai/models/doccraft_document.py:0
+msgid "Invoicing"
+msgstr "Faturalama"
+
+#. module: doccraft_ai
 #: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document__message_is_follower
 msgid "Is Follower"
 msgstr "Takipçi mi"
@@ -946,6 +971,11 @@ msgid "My Activity Deadline"
 msgstr "Aktivite Son Tarihim"
 
 #. module: doccraft_ai
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document__my_check_state
+msgid "My Check State"
+msgstr "Kontrol durumum"
+
+#. module: doccraft_ai
 #: model_terms:ir.ui.view,arch_db:doccraft_ai.doccraft_document_view_search
 msgid "My uploads"
 msgstr "Yüklediklerim"
@@ -964,6 +994,16 @@ msgstr "Belgedeki ad"
 #: model_terms:ir.ui.view,arch_db:doccraft_ai.doccraft_document_view_search
 msgid "Needs attention"
 msgstr "İlgi bekliyor"
+
+#. module: doccraft_ai
+#. odoo-python
+#: code:addons/doccraft_ai/models/doccraft_document.py:0
+msgid ""
+"Neither the number %(ref)s nor the total %(total)s is printed in this PDF: "
+"the reading does not match the document. Press \"Read again\"."
+msgstr ""
+"Ne %(ref)s numarası ne de %(total)s toplamı bu PDF'te yazıyor: okuma "
+"belgeyle eşleşmiyor. \"Yeniden oku\"ya basın."
 
 #. module: doccraft_ai
 #. odoo-python
@@ -1201,6 +1241,12 @@ msgid "Provider"
 msgstr "Sağlayıcı"
 
 #. module: doccraft_ai
+#. odoo-python
+#: code:addons/doccraft_ai/models/doccraft_document.py:0
+msgid "Purchase"
+msgstr "Satın Alma"
+
+#. module: doccraft_ai
 #: model:ir.model.fields.selection,name:doccraft_ai.selection__doccraft_document__target__purchase
 msgid "Purchase order"
 msgstr "Satın alma siparişi"
@@ -1268,6 +1314,7 @@ msgstr "Okuma süresi"
 
 #. module: doccraft_ai
 #: model:ir.model.fields.selection,name:doccraft_ai.selection__doccraft_document__check_state__ok
+#: model:ir.model.fields.selection,name:doccraft_ai.selection__doccraft_document__my_check_state__ok
 #: model_terms:ir.ui.view,arch_db:doccraft_ai.doccraft_document_view_form
 #: model_terms:ir.ui.view,arch_db:doccraft_ai.doccraft_document_view_search
 msgid "Ready"
@@ -1364,6 +1411,12 @@ msgstr "Geri yükle"
 #: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document__message_has_sms_error
 msgid "SMS Delivery error"
 msgstr "SMS Teslim hatası"
+
+#. module: doccraft_ai
+#. odoo-python
+#: code:addons/doccraft_ai/models/doccraft_document.py:0
+msgid "Sales"
+msgstr "Satış"
 
 #. module: doccraft_ai
 #: model:ir.model.fields.selection,name:doccraft_ai.selection__doccraft_document__target__sale
@@ -1507,6 +1560,20 @@ msgid "Taxes found for every line: %s."
 msgstr "Her satır için vergi bulundu: %s."
 
 #. module: doccraft_ai
+#: model:ir.model.fields,help:doccraft_ai.field_doccraft_document__text_layer
+msgid ""
+"Text found in the PDF itself, used to check the AI's reading. Empty for "
+"scans and pictures."
+msgstr ""
+"PDF'in kendisinde bulunan metin; yapay zekânın okumasını kontrol etmek için "
+"kullanılır. Taramalar ve resimler için boş."
+
+#. module: doccraft_ai
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document__text_layer
+msgid "Text of the PDF"
+msgstr "PDF metni"
+
+#. module: doccraft_ai
 #. odoo-python
 #: code:addons/doccraft_ai/models/doccraft_document.py:0
 msgid "The AI was unsure about: %s. Compare with the document."
@@ -1601,6 +1668,19 @@ msgstr "Satırların toplamı ara toplama eşit (%s)."
 
 #. module: doccraft_ai
 #. odoo-python
+#: code:addons/doccraft_ai/models/doccraft_document.py:0
+msgid ""
+"The number %s is not printed in this PDF as read: compare with the document."
+msgstr "%s numarası bu PDF'te okunduğu gibi yazmıyor: belgeyle karşılaştırın."
+
+#. module: doccraft_ai
+#. odoo-python
+#: code:addons/doccraft_ai/models/doccraft_document.py:0
+msgid "The number and the total read by the AI are printed in the PDF."
+msgstr "Yapay zekânın okuduğu numara ve toplam PDF'te yazıyor."
+
+#. module: doccraft_ai
+#. odoo-python
 #: code:addons/doccraft_ai/models/doccraft_ai.py:0
 msgid "The provider answered, but not as expected."
 msgstr "Sağlayıcı yanıt verdi, ancak beklendiği gibi değil."
@@ -1639,6 +1719,13 @@ msgstr ""
 "Belgedeki vergi numarası (%(doc)s) kişininkinden (%(contact)s) farklı."
 
 #. module: doccraft_ai
+#. odoo-python
+#: code:addons/doccraft_ai/models/doccraft_document.py:0
+msgid ""
+"The total %s is not printed in this PDF as read: compare with the document."
+msgstr "%s toplamı bu PDF'te okunduğu gibi yazmıyor: belgeyle karşılaştırın."
+
+#. module: doccraft_ai
 #: model:ir.model.fields,help:doccraft_ai.field_doccraft_document__partner_id
 msgid ""
 "The vendor (bills, receipts, quotations) or the customer (customer orders)."
@@ -1660,6 +1747,16 @@ msgstr "Bu belgeyi kendi şirketiniz düzenlemiş: bir %s belgesi değil."
 #. module: doccraft_ai
 #. odoo-python
 #: code:addons/doccraft_ai/models/doccraft_document.py:0
+msgid ""
+"This does not look like a bill, receipt or order: check that it is the right"
+" file."
+msgstr ""
+"Bu bir fatura, fiş veya siparişe benzemiyor: doğru dosya olduğunu kontrol "
+"edin."
+
+#. module: doccraft_ai
+#. odoo-python
+#: code:addons/doccraft_ai/models/doccraft_document.py:0
 msgid "This file"
 msgstr "Bu dosya"
 
@@ -1675,12 +1772,14 @@ msgstr "Başlık"
 
 #. module: doccraft_ai
 #: model:ir.model.fields.selection,name:doccraft_ai.selection__doccraft_document__check_state__warning
+#: model:ir.model.fields.selection,name:doccraft_ai.selection__doccraft_document__my_check_state__warning
 #: model_terms:ir.ui.view,arch_db:doccraft_ai.doccraft_document_view_form
 msgid "To check"
 msgstr "Kontrol edilecek"
 
 #. module: doccraft_ai
 #: model:ir.model.fields.selection,name:doccraft_ai.selection__doccraft_document__check_state__error
+#: model:ir.model.fields.selection,name:doccraft_ai.selection__doccraft_document__my_check_state__error
 #: model_terms:ir.ui.view,arch_db:doccraft_ai.doccraft_document_view_form
 msgid "To fix"
 msgstr "Düzeltilecek"
@@ -1821,6 +1920,18 @@ msgid "Website communication history"
 msgstr "Web sitesi iletişim geçmişi"
 
 #. module: doccraft_ai
+#: model:ir.model.fields,help:doccraft_ai.field_doccraft_document__target
+msgid ""
+"What DocCraft AI creates from the document: a vendor bill or credit note "
+"(Invoicing), an expense (Expenses app), a sales quotation (Sales app) or a "
+"purchase order (Purchase app). You need the access rights of that app."
+msgstr ""
+"DocCraft AI'nin belgeden oluşturduğu kayıt: tedarikçi faturası veya iade "
+"faturası (Faturalama), masraf (Masraflar uygulaması), satış teklifi (Satış "
+"uygulaması) veya satın alma siparişi (Satın Alma uygulaması). O uygulamanın "
+"erişim haklarına ihtiyacınız var."
+
+#. module: doccraft_ai
 #: model:ir.model.fields,help:doccraft_ai.field_doccraft_settings__auto_create
 msgid ""
 "When every check passes, create the draft bill, expense or order straight "
@@ -1851,6 +1962,26 @@ msgstr "Vergilerle birlikte Odoo toplamı belgeyle eşleşiyor: %s."
 msgid "With taxes, Odoo's total would be %(odoo)s; the document says %(doc)s."
 msgstr ""
 "Vergilerle birlikte Odoo toplamı %(odoo)s olur; belgede %(doc)s yazıyor."
+
+#. module: doccraft_ai
+#. odoo-python
+#: code:addons/doccraft_ai/models/doccraft_document.py:0
+msgid ""
+"You may not create a %(what)s: you need access rights in the %(app)s app. "
+"Ask an administrator, or let a colleague who has them create it."
+msgstr ""
+"%(what)s oluşturamazsınız: %(app)s uygulamasında erişim hakkınız olmalı. Bir"
+" yöneticiye sorun veya bu haklara sahip bir iş arkadaşınız oluştursun."
+
+#. module: doccraft_ai
+#. odoo-python
+#: code:addons/doccraft_ai/models/doccraft_document.py:0
+msgid ""
+"You may not create products. Choose existing products on the lines, or ask "
+"an administrator for the rights to create them."
+msgstr ""
+"Ürün oluşturamazsınız. Satırlarda mevcut ürünleri seçin veya bir yöneticiden"
+" oluşturma hakkı isteyin."
 
 #. module: doccraft_ai
 #. odoo-python

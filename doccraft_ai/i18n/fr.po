@@ -90,6 +90,18 @@ msgstr "<strong>Contrôles</strong>"
 
 #. module: doccraft_ai
 #: model_terms:ir.ui.view,arch_db:doccraft_ai.doccraft_document_view_form
+msgid ""
+"<strong>Next:</strong> compare the fields with the document beside them and fix anything marked in\n"
+"                    red. In <strong>Create as</strong>, choose what to create: a vendor bill, a credit note, an expense, a\n"
+"                    sales quotation or a purchase order. Then press the <strong>Create</strong> button at the top."
+msgstr ""
+"<strong>Ensuite :</strong> comparez les champs avec le document à côté et "
+"corrigez ce qui est en rouge. Dans <strong>Créer comme</strong>, choisissez "
+"quoi créer : facture fournisseur, avoir, note de frais, devis ou commande "
+"fournisseur. Puis cliquez sur le bouton <strong>Créer</strong> en haut."
+
+#. module: doccraft_ai
+#: model_terms:ir.ui.view,arch_db:doccraft_ai.doccraft_document_view_form
 msgid "<strong>Not read: </strong>"
 msgstr "<strong>Non lu : </strong>"
 
@@ -676,6 +688,12 @@ msgid "Expense"
 msgstr "Note de frais"
 
 #. module: doccraft_ai
+#. odoo-python
+#: code:addons/doccraft_ai/models/doccraft_document.py:0
+msgid "Expenses"
+msgstr "Notes de frais"
+
+#. module: doccraft_ai
 #: model:ir.model.fields.selection,name:doccraft_ai.selection__doccraft_settings__receipts__expense
 msgid "Expenses (Expenses app)"
 msgstr "Notes de frais (app Notes de frais)"
@@ -819,6 +837,12 @@ msgid "Install the %s app to create this kind of record."
 msgstr "Installez l'application %s pour créer ce type d'enregistrement."
 
 #. module: doccraft_ai
+#. odoo-python
+#: code:addons/doccraft_ai/models/doccraft_document.py:0
+msgid "Invoicing"
+msgstr "Facturation"
+
+#. module: doccraft_ai
 #: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document__message_is_follower
 msgid "Is Follower"
 msgstr "Est un abonné"
@@ -946,6 +970,11 @@ msgid "My Activity Deadline"
 msgstr "Échéance de mon activité"
 
 #. module: doccraft_ai
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document__my_check_state
+msgid "My Check State"
+msgstr "Mon état des contrôles"
+
+#. module: doccraft_ai
 #: model_terms:ir.ui.view,arch_db:doccraft_ai.doccraft_document_view_search
 msgid "My uploads"
 msgstr "Mes envois"
@@ -964,6 +993,16 @@ msgstr "Nom sur le document"
 #: model_terms:ir.ui.view,arch_db:doccraft_ai.doccraft_document_view_search
 msgid "Needs attention"
 msgstr "À traiter"
+
+#. module: doccraft_ai
+#. odoo-python
+#: code:addons/doccraft_ai/models/doccraft_document.py:0
+msgid ""
+"Neither the number %(ref)s nor the total %(total)s is printed in this PDF: "
+"the reading does not match the document. Press \"Read again\"."
+msgstr ""
+"Ni le numéro %(ref)s ni le total %(total)s ne figurent dans ce PDF : la "
+"lecture ne correspond pas au document. Cliquez sur « Relire »."
 
 #. module: doccraft_ai
 #. odoo-python
@@ -1205,6 +1244,12 @@ msgid "Provider"
 msgstr "Fournisseur"
 
 #. module: doccraft_ai
+#. odoo-python
+#: code:addons/doccraft_ai/models/doccraft_document.py:0
+msgid "Purchase"
+msgstr "Achats"
+
+#. module: doccraft_ai
 #: model:ir.model.fields.selection,name:doccraft_ai.selection__doccraft_document__target__purchase
 msgid "Purchase order"
 msgstr "Commande fournisseur"
@@ -1272,6 +1317,7 @@ msgstr "Durée de lecture"
 
 #. module: doccraft_ai
 #: model:ir.model.fields.selection,name:doccraft_ai.selection__doccraft_document__check_state__ok
+#: model:ir.model.fields.selection,name:doccraft_ai.selection__doccraft_document__my_check_state__ok
 #: model_terms:ir.ui.view,arch_db:doccraft_ai.doccraft_document_view_form
 #: model_terms:ir.ui.view,arch_db:doccraft_ai.doccraft_document_view_search
 msgid "Ready"
@@ -1368,6 +1414,12 @@ msgstr "Restaurer"
 #: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document__message_has_sms_error
 msgid "SMS Delivery error"
 msgstr "Erreur d'envoi SMS"
+
+#. module: doccraft_ai
+#. odoo-python
+#: code:addons/doccraft_ai/models/doccraft_document.py:0
+msgid "Sales"
+msgstr "Ventes"
 
 #. module: doccraft_ai
 #: model:ir.model.fields.selection,name:doccraft_ai.selection__doccraft_document__target__sale
@@ -1511,6 +1563,20 @@ msgid "Taxes found for every line: %s."
 msgstr "Taxes trouvées pour chaque ligne : %s."
 
 #. module: doccraft_ai
+#: model:ir.model.fields,help:doccraft_ai.field_doccraft_document__text_layer
+msgid ""
+"Text found in the PDF itself, used to check the AI's reading. Empty for "
+"scans and pictures."
+msgstr ""
+"Texte trouvé dans le PDF lui-même, utilisé pour contrôler la lecture de "
+"l'IA. Vide pour les scans et les images."
+
+#. module: doccraft_ai
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document__text_layer
+msgid "Text of the PDF"
+msgstr "Texte du PDF"
+
+#. module: doccraft_ai
 #. odoo-python
 #: code:addons/doccraft_ai/models/doccraft_document.py:0
 msgid "The AI was unsure about: %s. Compare with the document."
@@ -1608,6 +1674,20 @@ msgstr "Les lignes correspondent au sous-total (%s)."
 
 #. module: doccraft_ai
 #. odoo-python
+#: code:addons/doccraft_ai/models/doccraft_document.py:0
+msgid ""
+"The number %s is not printed in this PDF as read: compare with the document."
+msgstr ""
+"Le numéro %s ne figure pas tel quel dans ce PDF : comparez avec le document."
+
+#. module: doccraft_ai
+#. odoo-python
+#: code:addons/doccraft_ai/models/doccraft_document.py:0
+msgid "The number and the total read by the AI are printed in the PDF."
+msgstr "Le numéro et le total lus par l'IA figurent bien dans le PDF."
+
+#. module: doccraft_ai
+#. odoo-python
 #: code:addons/doccraft_ai/models/doccraft_ai.py:0
 msgid "The provider answered, but not as expected."
 msgstr "Le fournisseur a répondu, mais pas comme prévu."
@@ -1647,6 +1727,14 @@ msgstr ""
 "(%(contact)s)."
 
 #. module: doccraft_ai
+#. odoo-python
+#: code:addons/doccraft_ai/models/doccraft_document.py:0
+msgid ""
+"The total %s is not printed in this PDF as read: compare with the document."
+msgstr ""
+"Le total %s ne figure pas tel quel dans ce PDF : comparez avec le document."
+
+#. module: doccraft_ai
 #: model:ir.model.fields,help:doccraft_ai.field_doccraft_document__partner_id
 msgid ""
 "The vendor (bills, receipts, quotations) or the customer (customer orders)."
@@ -1670,6 +1758,16 @@ msgstr ""
 #. module: doccraft_ai
 #. odoo-python
 #: code:addons/doccraft_ai/models/doccraft_document.py:0
+msgid ""
+"This does not look like a bill, receipt or order: check that it is the right"
+" file."
+msgstr ""
+"Cela ne ressemble pas à une facture, un ticket ou une commande : vérifiez "
+"que c'est le bon fichier."
+
+#. module: doccraft_ai
+#. odoo-python
+#: code:addons/doccraft_ai/models/doccraft_document.py:0
 msgid "This file"
 msgstr "Ce fichier"
 
@@ -1685,12 +1783,14 @@ msgstr "Titre"
 
 #. module: doccraft_ai
 #: model:ir.model.fields.selection,name:doccraft_ai.selection__doccraft_document__check_state__warning
+#: model:ir.model.fields.selection,name:doccraft_ai.selection__doccraft_document__my_check_state__warning
 #: model_terms:ir.ui.view,arch_db:doccraft_ai.doccraft_document_view_form
 msgid "To check"
 msgstr "À vérifier"
 
 #. module: doccraft_ai
 #: model:ir.model.fields.selection,name:doccraft_ai.selection__doccraft_document__check_state__error
+#: model:ir.model.fields.selection,name:doccraft_ai.selection__doccraft_document__my_check_state__error
 #: model_terms:ir.ui.view,arch_db:doccraft_ai.doccraft_document_view_form
 msgid "To fix"
 msgstr "À corriger"
@@ -1833,6 +1933,18 @@ msgid "Website communication history"
 msgstr "Historique de communication du site web"
 
 #. module: doccraft_ai
+#: model:ir.model.fields,help:doccraft_ai.field_doccraft_document__target
+msgid ""
+"What DocCraft AI creates from the document: a vendor bill or credit note "
+"(Invoicing), an expense (Expenses app), a sales quotation (Sales app) or a "
+"purchase order (Purchase app). You need the access rights of that app."
+msgstr ""
+"Ce que DocCraft AI crée à partir du document : une facture ou un avoir "
+"fournisseur (Facturation), une note de frais (app Notes de frais), un devis "
+"(app Ventes) ou une commande fournisseur (app Achats). Il faut les droits "
+"d'accès de cette application."
+
+#. module: doccraft_ai
 #: model:ir.model.fields,help:doccraft_ai.field_doccraft_settings__auto_create
 msgid ""
 "When every check passes, create the draft bill, expense or order straight "
@@ -1865,6 +1977,27 @@ msgid "With taxes, Odoo's total would be %(odoo)s; the document says %(doc)s."
 msgstr ""
 "Taxes comprises, le total d'Odoo serait %(odoo)s ; le document indique "
 "%(doc)s."
+
+#. module: doccraft_ai
+#. odoo-python
+#: code:addons/doccraft_ai/models/doccraft_document.py:0
+msgid ""
+"You may not create a %(what)s: you need access rights in the %(app)s app. "
+"Ask an administrator, or let a colleague who has them create it."
+msgstr ""
+"Vous ne pouvez pas créer de %(what)s : il faut des droits dans l'application"
+" %(app)s. Demandez-les à un administrateur, ou laissez un collègue qui les a"
+" le créer."
+
+#. module: doccraft_ai
+#. odoo-python
+#: code:addons/doccraft_ai/models/doccraft_document.py:0
+msgid ""
+"You may not create products. Choose existing products on the lines, or ask "
+"an administrator for the rights to create them."
+msgstr ""
+"Vous ne pouvez pas créer de produits. Choisissez des produits existants sur "
+"les lignes, ou demandez les droits à un administrateur."
 
 #. module: doccraft_ai
 #. odoo-python
