@@ -1,8 +1,0 @@
-id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
-access_doccraft_document_user,doccraft.document user,model_doccraft_document,account.group_account_invoice,1,1,1,1
-access_doccraft_document_line_user,doccraft.document.line user,model_doccraft_document_line,account.group_account_invoice,1,1,1,1
-access_doccraft_upload_user,doccraft.upload user,model_doccraft_upload,account.group_account_invoice,1,1,1,1
-access_doccraft_settings_manager,doccraft.settings manager,model_doccraft_settings,account.group_account_manager,1,1,1,1
-access_doccraft_ai_log_manager,doccraft.ai.log manager,model_doccraft_ai_log,account.group_account_manager,1,0,0,1
-access_doccraft_product_wizard_user,doccraft.product.wizard user,model_doccraft_product_wizard,account.group_account_invoice,1,1,1,1
-access_doccraft_product_wizard_line_user,doccraft.product.wizard.line user,model_doccraft_product_wizard_line,account.group_account_invoice,1,1,1,1

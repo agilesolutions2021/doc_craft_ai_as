@@ -7,17 +7,17 @@
         <field name="arch" type="xml">
             <form string="Document" class="o_doccraft_form">
                 <header>
-                    <button name="action_read" string="Read with AI" type="object" class="btn-primary" icon="fa-magic"
+                    <button name="action_read" string="Read with AI" type="object" class="btn-primary" icon="auto_awesome"
                             invisible="state != 'new'"/>
-                    <button name="action_create" string="Create the bill" type="object" class="btn-primary" icon="fa-check"
+                    <button name="action_create" string="Create the bill" type="object" class="btn-primary" icon="check"
                             invisible="state != 'review' or target != 'in_invoice'"/>
-                    <button name="action_create" string="Create the credit note" type="object" class="btn-primary" icon="fa-check"
+                    <button name="action_create" string="Create the credit note" type="object" class="btn-primary" icon="check"
                             invisible="state != 'review' or target != 'in_refund'"/>
-                    <button name="action_create" string="Create the expense" type="object" class="btn-primary" icon="fa-check"
+                    <button name="action_create" string="Create the expense" type="object" class="btn-primary" icon="check"
                             invisible="state != 'review' or target != 'expense'"/>
-                    <button name="action_create" string="Create the quotation" type="object" class="btn-primary" icon="fa-check"
+                    <button name="action_create" string="Create the quotation" type="object" class="btn-primary" icon="check"
                             invisible="state != 'review' or target != 'sale'"/>
-                    <button name="action_create" string="Create the purchase order" type="object" class="btn-primary" icon="fa-check"
+                    <button name="action_create" string="Create the purchase order" type="object" class="btn-primary" icon="check"
                             invisible="state != 'review' or target != 'purchase'"/>
                     <button name="action_create_partner" string="Create the contact" type="object"
                             invisible="state != 'review' or partner_id or not issuer_name"/>
@@ -25,7 +25,7 @@
                             invisible="state != 'review' or target not in ('sale', 'purchase')"/>
                     <button name="action_open_result" string="Open the record" type="object" class="btn-primary"
                             invisible="state != 'done'"/>
-                    <button name="action_read_again" string="Read again" type="object" icon="fa-refresh"
+                    <button name="action_read_again" string="Read again" type="object" icon="refresh"
                             invisible="state not in ('review', 'error')"
                             confirm="Read the document again? Your corrections on this screen are replaced by the new reading."/>
                     <button name="action_reset" string="Restore" type="object" invisible="state != 'cancel'"/>
@@ -36,7 +36,7 @@
                     <strong>Not read: </strong><field name="error" class="d-inline"/>
                 </div>
                 <div class="alert alert-success mb-0" role="status" invisible="state != 'done'">
-                    <i class="fa fa-check-circle me-1"/> Recorded as <field name="result_name" class="d-inline fw-bold"/>.
+                    <i class="oi me-1" data-icon="check_circle"/> Recorded as <field name="result_name" class="d-inline fw-bold"/>.
                 </div>
                 <div class="alert alert-info mb-0" role="status" invisible="state != 'review'">
                     <strong>Next:</strong> compare the fields with the document beside them and fix anything marked in
@@ -80,7 +80,7 @@
                                            context="{'active_test': False}"/>
                                     <field name="currency_active" invisible="1"/>
                                     <button name="action_activate_currency" type="object" string="Activate" class="btn-link p-0"
-                                            icon="fa-power-off" groups="account.group_account_manager"
+                                            icon="power_settings_new" groups="account.group_account_manager"
                                             invisible="currency_active or not currency_id or state != 'review'"/>
                                 </div>
                                 <field name="order_reference" readonly="state in ('done', 'cancel')" invisible="not order_reference"/>
@@ -226,7 +226,7 @@
                     <t t-name="card" class="flex-row">
                         <aside class="o_doccraft_thumb me-2">
                             <field name="thumbnail" widget="image" t-if="!record.is_pdf.raw_value" alt="Document"/>
-                            <span t-else="" class="o_doccraft_pdf"><i class="fa fa-file-pdf-o" title="PDF"/></span>
+                            <span t-else="" class="o_doccraft_pdf"><i class="oi" data-icon="picture_as_pdf" title="PDF"/></span>
                         </aside>
                         <main>
                             <field name="name" class="fw-bold text-truncate"/>

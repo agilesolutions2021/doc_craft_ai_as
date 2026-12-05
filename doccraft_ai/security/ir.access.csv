@@ -1,0 +1,10 @@
+id,name,model_id,group_id/id,operation,domain
+access_doccraft_document_user,doccraft.document user,doccraft.document,account.group_account_invoice,crud,
+access_doccraft_document_line_user,doccraft.document.line user,doccraft.document.line,account.group_account_invoice,crud,
+access_doccraft_upload_user,doccraft.upload user,doccraft.upload,account.group_account_invoice,crud,
+access_doccraft_settings_manager,doccraft.settings manager,doccraft.settings,account.group_account_manager,crud,
+access_doccraft_ai_log_manager,doccraft.ai.log manager,doccraft.ai.log,account.group_account_manager,rd,
+access_doccraft_product_wizard_user,doccraft.product.wizard user,doccraft.product.wizard,account.group_account_invoice,crud,
+access_doccraft_product_wizard_line_user,doccraft.product.wizard.line user,doccraft.product.wizard.line,account.group_account_invoice,crud,
+rule_doccraft_document_company,DocCraft AI document: multi-company,doccraft.document,,crud,"[('company_id', 'in', company_ids)]"
+rule_doccraft_document_line_company,DocCraft AI document line: multi-company,doccraft.document.line,,crud,"[('company_id', 'in', company_ids)]"

@@ -75,12 +75,12 @@ msgstr "%s nécessite(nt) d'abord votre vérification."
 
 #. module: doccraft_ai
 #: model_terms:ir.ui.view,arch_db:doccraft_ai.doccraft_document_view_form
-msgid "<i class=\"fa fa-check-circle me-1\"/> Recorded as"
+msgid "<i class=\"oi me-1\" data-icon=\"check_circle\"/> Recorded as"
 msgstr "<i class=\"oi me-1\" data-icon=\"check_circle\"/> Enregistré sous"
 
 #. module: doccraft_ai
 #: model_terms:ir.ui.view,arch_db:doccraft_ai.doccraft_document_view_kanban
-msgid "<i class=\"fa fa-file-pdf-o\" title=\"PDF\"/>"
+msgid "<i class=\"oi\" data-icon=\"picture_as_pdf\" title=\"PDF\"/>"
 msgstr "<i class=\"oi\" data-icon=\"picture_as_pdf\" title=\"PDF\"/>"
 
 #. module: doccraft_ai

@@ -24,9 +24,9 @@
                     <field name="company_id" groups="base.group_multi_company" class="mt-2"/>
                 </div>
                 <footer>
-                    <button name="action_upload" string="Read with AI" type="object" class="btn-primary" icon="fa-magic"/>
+                    <button name="action_upload" string="Read with AI" type="object" class="btn-primary" icon="auto_awesome"/>
                     <button name="%(doccraft_ai.action_doccraft_samples)d" string="Try three samples" type="action"
-                            class="btn-secondary" icon="fa-flask"/>
+                            class="btn-secondary" icon="science"/>
                     <button string="Cancel" special="cancel" class="btn-secondary"/>
                 </footer>
             </form>
@@ -97,7 +97,7 @@
             <form string="DocCraft AI Settings">
                 <header>
                     <button name="action_save" string="Save" type="object" class="btn-primary"/>
-                    <button name="action_test" string="Save and test the connection" type="object" icon="fa-plug"/>
+                    <button name="action_test" string="Save and test the connection" type="object" icon="power"/>
                 </header>
                 <sheet>
                     <div class="oe_title">
@@ -148,7 +148,7 @@
                                 accounts are matched inside Odoo. The key stays on the server and is never sent to browsers.
                             </div>
                             <div colspan="2" class="mt-2">
-                                <button name="action_open_log" string="AI requests" type="object" icon="fa-list" class="btn-link p-0"/>
+                                <button name="action_open_log" string="AI requests" type="object" icon="list" class="btn-link p-0"/>
                             </div>
                         </group>
                     </group>
