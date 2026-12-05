@@ -1,6 +1,5 @@
 """A document read by AI, its review, and the record created from it."""
 
-import base64
 import hashlib
 import json
 import logging
@@ -169,7 +168,7 @@ class DoccraftDocument(models.Model):
             thumbnail = False
             if raw and (doc_files.sniff(raw, doc.filename) or "").startswith("image/"):
                 try:
-                    thumbnail = base64.b64encode(base64.b64decode(doc_files.prepare(raw, doc.filename)["data"]))
+                    thumbnail = doc_files.prepare(raw, doc.filename)["data"]
                 except doc_files.FileError:
                     thumbnail = False
             doc.thumbnail = thumbnail
@@ -200,12 +199,7 @@ class DoccraftDocument(models.Model):
     # ------------------------------------------------------------------
     def _raw(self):
         self.ensure_one()
-        if not self.file:
-            return b""
-        try:
-            return base64.b64decode(self.file)
-        except (TypeError, ValueError):
-            return b""
+        return doc_files.field_bytes(self.file)
 
     @api.model_create_multi
     def create(self, vals_list):
@@ -1019,7 +1013,7 @@ class DoccraftDocument(models.Model):
     def _attach_to(self, record):
         attachment = self.env["ir.attachment"].create({
             "name": self.filename or "%s.pdf" % (self.ref or "document"),
-            "datas": self.file,
+            "raw": self._raw(),
             "res_model": record._name,
             "res_id": record.id,
         })
@@ -1108,7 +1102,7 @@ class DoccraftDocument(models.Model):
                 continue
             with file_open("doccraft_ai/static/samples/%s" % filename, "rb") as handle:
                 raw = handle.read()
-            docs |= self.create({"file": base64.b64encode(raw), "filename": filename, "source": "sample",
+            docs |= self.create({"file": doc_files.to_field(raw), "filename": filename, "source": "sample",
                                  "sample_code": code})
         docs.action_read()
         return {
@@ -1133,17 +1127,16 @@ class DoccraftDocument(models.Model):
             values.update({"state": "error", "source": "email",
                            "error": _("The email had no PDF or picture to read.")})
             # keep the email visible in the inbox: a 1x1 picture stands for the missing file
-            values["file"] = base64.b64encode(base64.b64decode(
-                "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII="))
+            values["file"] = "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII="
             values["filename"] = msg_dict.get("subject") or "email"
             return super().message_new(msg_dict, values)
         first, others = attachments[0], attachments[1:]
         raw = first[1] if isinstance(first[1], bytes) else first[1].encode()
-        values.update({"file": base64.b64encode(raw), "filename": first[0], "source": "email"})
+        values.update({"file": doc_files.to_field(raw), "filename": first[0], "source": "email"})
         doc = super().message_new(msg_dict, values)
         for name, content, *_rest in others:
             raw = content if isinstance(content, bytes) else content.encode()
-            self.create(dict(custom_values or {}, file=base64.b64encode(raw), filename=name, source="email"))
+            self.create(dict(custom_values or {}, file=doc_files.to_field(raw), filename=name, source="email"))
         self._trigger_reading()
         return doc
 

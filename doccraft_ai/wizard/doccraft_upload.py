@@ -1,6 +1,8 @@
 from odoo import _, fields, models
 from odoo.exceptions import UserError
 
+from ..tools import files as doc_files
+
 #: read at once; more files are read in the background
 READ_NOW = 3
 
@@ -22,7 +24,7 @@ class DoccraftUpload(models.TransientModel):
         docs = Document.browse()
         for attachment in self.attachment_ids:
             docs |= Document.create({
-                "file": attachment.datas,
+                "file": doc_files.to_field(doc_files.raw_bytes(attachment.raw)),
                 "filename": attachment.name,
                 "company_id": self.company_id.id,
             })

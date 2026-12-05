@@ -24,6 +24,32 @@ EXTENSIONS = {
 }
 
 
+def field_bytes(value):
+    """Content of a binary field: a BinaryValue on Odoo 20, base64 before."""
+    if not value:
+        return b""
+    content = getattr(value, "content", None)
+    if content is not None:
+        return content
+    try:
+        return base64.b64decode(value)
+    except (TypeError, ValueError):
+        return b""
+
+
+def raw_bytes(value):
+    """Content of an attachment's ``raw`` field: a BinaryValue on Odoo 20, bytes before."""
+    if not value:
+        return b""
+    content = getattr(value, "content", None)
+    return content if content is not None else bytes(value)
+
+
+def to_field(raw):
+    """Value to write in a binary field, on every Odoo version: base64 text."""
+    return base64.b64encode(raw).decode() if raw else False
+
+
 class FileError(Exception):
     """The file cannot be read; ``str(error)`` explains why."""
 

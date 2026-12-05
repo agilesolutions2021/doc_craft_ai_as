@@ -67,7 +67,7 @@ class TestDocCraft(TransactionCase):
 
     def _doc(self, name="sample_vendor_bill.pdf", raw=None):
         raw = raw if raw is not None else sample(name)
-        return self.Document.create({"file": base64.b64encode(raw), "filename": name})
+        return self.Document.create({"file": base64.b64encode(raw).decode(), "filename": name})
 
     def _read(self, doc, *answers, **kwargs):
         fake = FakeProvider(*answers, **kwargs)
