@@ -96,7 +96,7 @@ class TestDocCraft(TransactionCase):
         move = doc.move_id
         self.assertEqual(move.move_type, "in_invoice")
         self.assertEqual(move.ref, "NW-2026-04817")
-        self.assertEqual(move.partner_id.vat, "DE811234567")
+        self.assertEqual(move.partner_id.vat, "DE811234565")
         self.assertEqual(move.partner_id.name, "Northwind Office Supplies GmbH")
         self.assertAlmostEqual(move.amount_total, 716.98, places=2)
         self.assertEqual(move.state, "draft")
@@ -113,7 +113,7 @@ class TestDocCraft(TransactionCase):
 
     def test_vendor_found_by_vat_bank_and_name(self):
         vendor = self.env["res.partner"].create({"name": "Northwind Office Supplies", "is_company": True,
-                                                 "vat": "DE 811 234 567"})
+                                                 "vat": "DE 811 234 565"})
         doc = self._doc()
         self._read(doc, answer("bill"))
         self.assertEqual(doc.partner_id, vendor)
@@ -131,7 +131,7 @@ class TestDocCraft(TransactionCase):
         self.assertEqual(doc3.partner_match, "bank account")
 
     def test_changed_bank_account_warns(self):
-        vendor = self.env["res.partner"].create({"name": "Northwind Office Supplies GmbH", "vat": "DE811234567"})
+        vendor = self.env["res.partner"].create({"name": "Northwind Office Supplies GmbH", "vat": "DE811234565"})
         self.env["res.partner.bank"].create({"partner_id": vendor.id, self.Document._acc_field(): "DE02120300000000202051"})
         doc = self._doc()
         self._read(doc, answer("bill"))
@@ -139,7 +139,7 @@ class TestDocCraft(TransactionCase):
         self.assertIn("fraud", doc.check_data)
 
     def test_history_and_vendor_codes_are_learned(self):
-        vendor = self.env["res.partner"].create({"name": "Northwind Office Supplies GmbH", "vat": "DE811234567"})
+        vendor = self.env["res.partner"].create({"name": "Northwind Office Supplies GmbH", "vat": "DE811234565"})
         product = self.env["product.product"].create({"name": "Copy paper", "purchase_ok": True})
         doc = self._doc()
         self._read(doc, answer("bill"))
@@ -241,7 +241,7 @@ class TestDocCraft(TransactionCase):
 
     def test_auto_create(self):
         set_param(self.env, "doccraft_ai.auto_create", "True")
-        vendor = self.env["res.partner"].create({"name": "Northwind Office Supplies GmbH", "vat": "DE811234567"})
+        vendor = self.env["res.partner"].create({"name": "Northwind Office Supplies GmbH", "vat": "DE811234565"})
         doc = self._doc()
         self._read(doc, answer("bill"))
         self.assertEqual(doc.check_state, "ok", doc.check_data)
@@ -249,7 +249,7 @@ class TestDocCraft(TransactionCase):
         self.assertEqual(doc.move_id.partner_id, vendor)
 
     def test_own_company_document_refused(self):
-        self.company.partner_id.vat = "DE811234567"
+        self.company.partner_id.vat = "DE811234565"
         doc = self._doc()
         self._read(doc, answer("bill"))
         self.assertEqual(doc.check_state, "error")
@@ -306,7 +306,7 @@ class TestDocCraft(TransactionCase):
         self.assertEqual(matching.to_float("1,234.50"), 1234.5)
         self.assertEqual(matching.to_float("12,5"), 12.5)
         self.assertTrue(matching.same_vat("DE 811.234.567", "811234567"))
-        self.assertFalse(matching.same_vat("DE811234567", "FR811234567"[:5]))
+        self.assertFalse(matching.same_vat("DE811234565", "FR811234567"[:5]))
         self.assertGreater(matching.similarity("Northwind GmbH", "NORTHWIND"), 0.9)
         self.assertEqual(matching.email_domain("a@gmail.com"), "")
         self.assertEqual(files.sniff(b"%PDF-1.4"), "application/pdf")
