@@ -776,7 +776,10 @@ class DoccraftDocument(models.Model):
                 vals["vat"] = False
                 partner = Partner.create(vals)
                 doc.message_post(body=_("The tax ID %s was refused by Odoo and left out.", doc.issuer_vat))
-            if doc.issuer_iban and doc.target != "sale":
+            Bank = self.env["res.partner.bank"].with_context(active_test=False)
+            sanitized = "sanitized_account_number" if "sanitized_account_number" in Bank._fields else "sanitized_acc_number"
+            known = doc.issuer_iban and Bank.search([(sanitized, "=", matching.account_key(doc.issuer_iban))], limit=1)
+            if doc.issuer_iban and doc.target != "sale" and not known:
                 try:
                     with self.env.cr.savepoint():
                         self.env["res.partner.bank"].create({"partner_id": partner.id, doc._acc_field(): doc.issuer_iban})
