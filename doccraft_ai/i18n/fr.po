@@ -1635,6 +1635,12 @@ msgstr ""
 "Le document est adressé à %(name)s (n° de TVA %(vat)s), pas à votre société."
 
 #. module: doccraft_ai
+#. odoo-python
+#: code:addons/doccraft_ai/models/doccraft_document.py:0
+msgid "The document is dated %s, more than a year ago: is it the right one?"
+msgstr "Le document est daté du %s, il y a plus d'un an : est-ce le bon ?"
+
+#. module: doccraft_ai
 #: model_terms:ir.ui.view,arch_db:doccraft_ai.doccraft_settings_view_form
 msgid ""
 "The document's file goes to the provider you choose, with your company's name and tax ID so the\n"

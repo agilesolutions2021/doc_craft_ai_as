@@ -1637,6 +1637,12 @@ msgstr ""
 "Unternehmen."
 
 #. module: doccraft_ai
+#. odoo-python
+#: code:addons/doccraft_ai/models/doccraft_document.py:0
+msgid "The document is dated %s, more than a year ago: is it the right one?"
+msgstr "Das Dokument ist vom %s, mehr als ein Jahr alt: Ist es das richtige?"
+
+#. module: doccraft_ai
 #: model_terms:ir.ui.view,arch_db:doccraft_ai.doccraft_settings_view_form
 msgid ""
 "The document's file goes to the provider you choose, with your company's name and tax ID so the\n"

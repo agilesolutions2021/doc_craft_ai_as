@@ -646,6 +646,8 @@ class DoccraftDocument(models.Model):
             add("warning", _("No date found."))
         elif self.invoice_date > fields.Date.context_today(self) + timedelta(days=1):
             add("warning", _("The date is in the future: %s.", self.invoice_date))
+        elif self.invoice_date < fields.Date.context_today(self) - timedelta(days=365):
+            add("warning", _("The document is dated %s, more than a year ago: is it the right one?", self.invoice_date))
         elif self.date_due and self.date_due < self.invoice_date:
             add("warning", _("The due date is before the document's date."))
         # currency

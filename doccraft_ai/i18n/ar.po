@@ -1613,6 +1613,12 @@ msgid ""
 msgstr "المستند موجّه إلى %(name)s (الرقم الضريبي %(vat)s)، وليس إلى شركتك."
 
 #. module: doccraft_ai
+#. odoo-python
+#: code:addons/doccraft_ai/models/doccraft_document.py:0
+msgid "The document is dated %s, more than a year ago: is it the right one?"
+msgstr "تاريخ المستند %s، أي منذ أكثر من عام: هل هو المستند الصحيح؟"
+
+#. module: doccraft_ai
 #: model_terms:ir.ui.view,arch_db:doccraft_ai.doccraft_settings_view_form
 msgid ""
 "The document's file goes to the provider you choose, with your company's name and tax ID so the\n"
