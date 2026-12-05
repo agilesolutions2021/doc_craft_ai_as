@@ -47,7 +47,7 @@ class DoccraftUpload(models.TransientModel):
             "type": "ir.actions.act_window",
             "name": _("Documents"),
             "res_model": "doccraft.document",
-            "views": [(False, "list"), (False, "kanban"), (False, "form")],
+            "views": [(False, "tree"), (False, "kanban"), (False, "form")],
             "domain": [("id", "in", docs.ids)],
             "target": "current",
         }

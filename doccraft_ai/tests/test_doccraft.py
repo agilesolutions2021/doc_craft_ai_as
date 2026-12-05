@@ -5,7 +5,7 @@ from unittest.mock import patch
 
 from odoo.exceptions import UserError
 from odoo.tests import tagged
-from odoo.tests.common import TransactionCase
+from odoo.tests.common import SavepointCase as TransactionCase
 from odoo.tools.misc import file_open
 
 from ..models.doccraft_ai import set_param
