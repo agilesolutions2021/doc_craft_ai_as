@@ -401,9 +401,8 @@ msgid "Create the records (documents ready)"
 msgstr "Crear los registros (documentos listos)"
 
 #. module: doccraft_ai
-#. odoo-python
-#: code:addons/doccraft_ai/models/doccraft_document.py:0
 #: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document__result_name
+#: model:ir.model.fields.selection,name:doccraft_ai.selection__doccraft_document_line__match_note__created
 msgid "Created"
 msgstr "Creado"
 
@@ -625,8 +624,7 @@ msgid "Due date"
 msgstr "Fecha de vencimiento"
 
 #. module: doccraft_ai
-#. odoo-python
-#: code:addons/doccraft_ai/models/doccraft_document.py:0
+#: model:ir.model.fields.selection,name:doccraft_ai.selection__doccraft_document_line__match_note__history
 msgid "Earlier records"
 msgstr "Registros anteriores"
 
@@ -951,8 +949,7 @@ msgid "My uploads"
 msgstr "Mis subidas"
 
 #. module: doccraft_ai
-#. odoo-python
-#: code:addons/doccraft_ai/models/doccraft_document.py:0
+#: model:ir.model.fields.selection,name:doccraft_ai.selection__doccraft_document_line__match_note__name
 msgid "Name"
 msgstr "Nombre"
 
@@ -1323,8 +1320,7 @@ msgid "Recording"
 msgstr "Registro"
 
 #. module: doccraft_ai
-#. odoo-python
-#: code:addons/doccraft_ai/models/doccraft_document.py:0
+#: model:ir.model.fields.selection,name:doccraft_ai.selection__doccraft_document_line__match_note__reference
 msgid "Reference"
 msgstr "Referencia"
 
@@ -1799,8 +1795,7 @@ msgid "Vendor quotation"
 msgstr "Presupuesto de proveedor"
 
 #. module: doccraft_ai
-#. odoo-python
-#: code:addons/doccraft_ai/models/doccraft_document.py:0
+#: model:ir.model.fields.selection,name:doccraft_ai.selection__doccraft_document_line__match_note__vendor_code
 msgid "Vendor's code"
 msgstr "Código del proveedor"
 
@@ -1879,8 +1874,7 @@ msgid "a document"
 msgstr "un documento"
 
 #. module: doccraft_ai
-#. odoo-python
-#: code:addons/doccraft_ai/models/doccraft_document.py:0
+#: model:ir.model.fields.selection,name:doccraft_ai.selection__doccraft_document__partner_match__bank
 msgid "bank account"
 msgstr "cuenta bancaria"
 
@@ -1890,8 +1884,7 @@ msgid "bills"
 msgstr "bills"
 
 #. module: doccraft_ai
-#. odoo-python
-#: code:addons/doccraft_ai/models/doccraft_document.py:0
+#: model:ir.model.fields.selection,name:doccraft_ai.selection__doccraft_document__partner_match__created
 msgid "created from the document"
 msgstr "creado a partir del documento"
 
@@ -1907,8 +1900,7 @@ msgid "documents read so far,"
 msgstr "documentos leídos hasta ahora,"
 
 #. module: doccraft_ai
-#. odoo-python
-#: code:addons/doccraft_ai/models/doccraft_document.py:0
+#: model:ir.model.fields.selection,name:doccraft_ai.selection__doccraft_document__partner_match__email
 msgid "email domain"
 msgstr "dominio de correo"
 
@@ -1918,8 +1910,7 @@ msgid "https://... (optional)"
 msgstr "https://... (opcional)"
 
 #. module: doccraft_ai
-#. odoo-python
-#: code:addons/doccraft_ai/models/doccraft_document.py:0
+#: model:ir.model.fields.selection,name:doccraft_ai.selection__doccraft_document__partner_match__name
 msgid "name"
 msgstr "nombre"
 
@@ -1936,14 +1927,12 @@ msgid "sales"
 msgstr "venta"
 
 #. module: doccraft_ai
-#. odoo-python
-#: code:addons/doccraft_ai/models/doccraft_document.py:0
+#: model:ir.model.fields.selection,name:doccraft_ai.selection__doccraft_document__partner_match__similar
 msgid "similar name"
 msgstr "nombre similar"
 
 #. module: doccraft_ai
-#. odoo-python
-#: code:addons/doccraft_ai/models/doccraft_document.py:0
+#: model:ir.model.fields.selection,name:doccraft_ai.selection__doccraft_document__partner_match__vat
 msgid "tax ID"
 msgstr "NIF"
 

@@ -401,9 +401,8 @@ msgid "Create the records (documents ready)"
 msgstr "Kayıtları oluştur (hazır belgeler)"
 
 #. module: doccraft_ai
-#. odoo-python
-#: code:addons/doccraft_ai/models/doccraft_document.py:0
 #: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document__result_name
+#: model:ir.model.fields.selection,name:doccraft_ai.selection__doccraft_document_line__match_note__created
 msgid "Created"
 msgstr "Oluşturuldu"
 
@@ -626,8 +625,7 @@ msgid "Due date"
 msgstr "Vade tarihi"
 
 #. module: doccraft_ai
-#. odoo-python
-#: code:addons/doccraft_ai/models/doccraft_document.py:0
+#: model:ir.model.fields.selection,name:doccraft_ai.selection__doccraft_document_line__match_note__history
 msgid "Earlier records"
 msgstr "Önceki kayıtlar"
 
@@ -953,8 +951,7 @@ msgid "My uploads"
 msgstr "Yüklediklerim"
 
 #. module: doccraft_ai
-#. odoo-python
-#: code:addons/doccraft_ai/models/doccraft_document.py:0
+#: model:ir.model.fields.selection,name:doccraft_ai.selection__doccraft_document_line__match_note__name
 msgid "Name"
 msgstr "Ad"
 
@@ -1321,8 +1318,7 @@ msgid "Recording"
 msgstr "Kayıt"
 
 #. module: doccraft_ai
-#. odoo-python
-#: code:addons/doccraft_ai/models/doccraft_document.py:0
+#: model:ir.model.fields.selection,name:doccraft_ai.selection__doccraft_document_line__match_note__reference
 msgid "Reference"
 msgstr "Referans"
 
@@ -1796,8 +1792,7 @@ msgid "Vendor quotation"
 msgstr "Tedarikçi teklifi"
 
 #. module: doccraft_ai
-#. odoo-python
-#: code:addons/doccraft_ai/models/doccraft_document.py:0
+#: model:ir.model.fields.selection,name:doccraft_ai.selection__doccraft_document_line__match_note__vendor_code
 msgid "Vendor's code"
 msgstr "Tedarikçi kodu"
 
@@ -1875,8 +1870,7 @@ msgid "a document"
 msgstr "bir belge"
 
 #. module: doccraft_ai
-#. odoo-python
-#: code:addons/doccraft_ai/models/doccraft_document.py:0
+#: model:ir.model.fields.selection,name:doccraft_ai.selection__doccraft_document__partner_match__bank
 msgid "bank account"
 msgstr "banka hesabı"
 
@@ -1886,8 +1880,7 @@ msgid "bills"
 msgstr "bills"
 
 #. module: doccraft_ai
-#. odoo-python
-#: code:addons/doccraft_ai/models/doccraft_document.py:0
+#: model:ir.model.fields.selection,name:doccraft_ai.selection__doccraft_document__partner_match__created
 msgid "created from the document"
 msgstr "belgeden oluşturuldu"
 
@@ -1903,8 +1896,7 @@ msgid "documents read so far,"
 msgstr "şimdiye kadar okunan belge,"
 
 #. module: doccraft_ai
-#. odoo-python
-#: code:addons/doccraft_ai/models/doccraft_document.py:0
+#: model:ir.model.fields.selection,name:doccraft_ai.selection__doccraft_document__partner_match__email
 msgid "email domain"
 msgstr "e-posta alan adı"
 
@@ -1914,8 +1906,7 @@ msgid "https://... (optional)"
 msgstr "https://... (isteğe bağlı)"
 
 #. module: doccraft_ai
-#. odoo-python
-#: code:addons/doccraft_ai/models/doccraft_document.py:0
+#: model:ir.model.fields.selection,name:doccraft_ai.selection__doccraft_document__partner_match__name
 msgid "name"
 msgstr "ad"
 
@@ -1932,14 +1923,12 @@ msgid "sales"
 msgstr "satış"
 
 #. module: doccraft_ai
-#. odoo-python
-#: code:addons/doccraft_ai/models/doccraft_document.py:0
+#: model:ir.model.fields.selection,name:doccraft_ai.selection__doccraft_document__partner_match__similar
 msgid "similar name"
 msgstr "benzer ad"
 
 #. module: doccraft_ai
-#. odoo-python
-#: code:addons/doccraft_ai/models/doccraft_document.py:0
+#: model:ir.model.fields.selection,name:doccraft_ai.selection__doccraft_document__partner_match__vat
 msgid "tax ID"
 msgstr "vergi no"
 

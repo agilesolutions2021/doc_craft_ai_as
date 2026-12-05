@@ -94,7 +94,10 @@ class DoccraftDocument(models.Model):
     # --- who issued it ---
     partner_id = fields.Many2one("res.partner", string="Partner", tracking=True, check_company=True,
                                  help="The vendor (bills, receipts, quotations) or the customer (customer orders).")
-    partner_match = fields.Char(string="Found by", readonly=True)
+    partner_match = fields.Selection(
+        [("vat", "tax ID"), ("bank", "bank account"), ("email", "email domain"), ("name", "name"),
+         ("similar", "similar name"), ("created", "created from the document")],
+        string="Found by", readonly=True)
     issuer_name = fields.Char(string="Name on the document")
     issuer_vat = fields.Char(string="Tax ID")
     issuer_email = fields.Char(string="Email")
@@ -393,7 +396,7 @@ class DoccraftDocument(models.Model):
             candidates = Partner.search(self._partner_domain() + [("vat", "ilike", tail)], limit=50)
             found = candidates.filtered(lambda p: matching.same_vat(p.vat, self.issuer_vat))
             if found:
-                partner, how = found[0].commercial_partner_id, _("tax ID")
+                partner, how = found[0].commercial_partner_id, "vat"
         if not partner and self.issuer_iban and len(matching.account_key(self.issuer_iban)) >= 6:
             banks = self.env["res.partner.bank"].search(
                 [(self._acc_field(), "ilike", matching.account_key(self.issuer_iban)[-6:])], limit=20)
@@ -402,7 +405,7 @@ class DoccraftDocument(models.Model):
                 and b.partner_id.active and b.partner_id.commercial_partner_id != own
                 and (not b.partner_id.company_id or b.partner_id.company_id == self.company_id))
             if banks:
-                partner, how = banks[0].partner_id.commercial_partner_id, _("bank account")
+                partner, how = banks[0].partner_id.commercial_partner_id, "bank"
         if not partner:
             domain = matching.email_domain(self.issuer_email) or matching.web_domain(self.issuer_website)
             if domain:
@@ -410,12 +413,12 @@ class DoccraftDocument(models.Model):
                     "|", ("email", "=ilike", "%@" + domain), ("website", "ilike", domain)], limit=10)
                 commercial = found.mapped("commercial_partner_id") - own
                 if len(commercial) == 1:
-                    partner, how = commercial, _("email domain")
+                    partner, how = commercial, "email"
         if not partner and self.issuer_name:
             found = Partner.search(self._partner_domain() + [("name", "=ilike", self.issuer_name)], limit=5)
             commercial = found.mapped("commercial_partner_id") - own
             if len(commercial) == 1:
-                partner, how = commercial, _("name")
+                partner, how = commercial, "name"
             else:
                 words = [w for w in matching.name_key(self.issuer_name).split() if len(w) > 2]
                 if words:
@@ -426,7 +429,7 @@ class DoccraftDocument(models.Model):
                         if ratio > score:
                             best, score = candidate, ratio
                     if score >= 0.86:
-                        partner, how = best, _("similar name")
+                        partner, how = best, "similar"
         self.write({"partner_id": partner.id or False, "partner_match": how or False})
 
     def _history(self):
@@ -508,18 +511,18 @@ class DoccraftDocument(models.Model):
                 info = Info.search([(info_partner, "=", partner.id), ("product_code", "=ilike", code)], limit=1)
                 if info:
                     product = info.product_id or info.product_tmpl_id.product_variant_id
-                    note = _("Vendor's code")
+                    note = "vendor_code"
             if not product and code:
                 product = Product.search(product_domain + ["|", ("default_code", "=ilike", code),
                                                            ("barcode", "=", code)], limit=1)
-                note = product and _("Reference") or note
+                note = product and "reference" or note
             past = history.get(matching.line_key(line.name)) if history else None
             if not product and past and past.get("product"):
-                product, note = past["product"], _("Earlier records")
+                product, note = past["product"], "history"
             if not product and line.name:
                 found = Product.search(product_domain + [("name", "=ilike", line.name)], limit=2)
                 if len(found) == 1:
-                    product, note = found, _("Name")
+                    product, note = found, "name"
             vals["product_id"] = product.id or False
             # taxes: the printed rate first, else what this partner's lines usually have
             taxes = self.env["account.tax"]
@@ -537,7 +540,7 @@ class DoccraftDocument(models.Model):
                 account = account or vendor_account
                 vals["account_id"] = account.id if account else False
             if not note and past:
-                note = _("Earlier records")
+                note = "history"
             vals["match_note"] = note or False
             line.write(vals)
 
@@ -586,7 +589,8 @@ class DoccraftDocument(models.Model):
             add("error", _("This document was issued by your own company: it is not a %s's document.", role))
         if self.partner_id:
             add("ok", _("%(role)s: %(name)s (found by %(how)s).", role=role.capitalize(), name=self.partner_id.name,
-                        how=self.partner_match or _("you")))
+                        how=dict(self._fields["partner_match"]._description_selection(self.env)).get(
+                            self.partner_match) or _("you")))
         elif self.issuer_name and settings["create_partners"]:
             add("warning", _("New %(role)s: %(name)s will be created with the details of the document.",
                              role=role, name=self.issuer_name))
@@ -704,13 +708,12 @@ class DoccraftDocument(models.Model):
         return False
 
     @api.depends("check_data")
+    @api.depends_context("lang")
     def _compute_checks_html(self):
         icons = {"ok": ("✔", "#1e7e34"), "warning": ("!", "#b26a00"), "error": ("✖", "#c0392b")}
         for doc in self:
-            try:
-                checks = json.loads(doc.check_data or "[]")
-            except ValueError:
-                checks = []
+            # computed again, in the language of whoever looks at it
+            checks = doc._checks() if doc.state in ("review", "done") and doc.id else []
             if not checks:
                 doc.checks_html = False
                 doc.check_summary = False
@@ -785,7 +788,7 @@ class DoccraftDocument(models.Model):
                         self.env["res.partner.bank"].create({"partner_id": partner.id, doc._acc_field(): doc.issuer_iban})
                 except Exception:  # an account number Odoo refuses: the vendor is still useful
                     _logger.info("DocCraft AI: bank account %s not created", doc.issuer_iban)
-            doc.write({"partner_id": partner.id, "partner_match": _("created from the document")})
+            doc.write({"partner_id": partner.id, "partner_match": "created"})
             doc._match_lines()
         return True
 
@@ -812,7 +815,7 @@ class DoccraftDocument(models.Model):
                     Info.create({partner_field: doc.partner_id.commercial_partner_id.id,
                                  "product_tmpl_id": product.product_tmpl_id.id,
                                  "product_code": line.product_code or False, "price": line.price_unit})
-                line.write({"product_id": product.id, "match_note": _("Created")})
+                line.write({"product_id": product.id, "match_note": "created"})
         return True
 
     def action_create(self):
@@ -1201,7 +1204,9 @@ class DoccraftDocumentLine(models.Model):
     printed_total = fields.Float(string="Printed amount")
     price_subtotal = fields.Monetary(string="Amount", compute="_compute_amounts", currency_field="currency_id")
     price_tax = fields.Monetary(compute="_compute_amounts", currency_field="currency_id")
-    match_note = fields.Char(string="Matched by")
+    match_note = fields.Selection(
+        [("vendor_code", "Vendor's code"), ("reference", "Reference"), ("history", "Earlier records"),
+         ("name", "Name"), ("created", "Created")], string="Matched by")
 
     @api.depends("quantity", "price_unit", "discount", "tax_ids", "tax_rate")
     def _compute_amounts(self):

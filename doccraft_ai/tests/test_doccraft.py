@@ -130,7 +130,7 @@ class TestDocCraft(TransactionCase):
         doc3 = self._doc()
         self._read(doc3, data)
         self.assertEqual(doc3.partner_id, vendor)
-        self.assertEqual(doc3.partner_match, "bank account")
+        self.assertEqual(doc3.partner_match, "bank")
 
     def test_changed_bank_account_warns(self):
         vendor = self.env["res.partner"].create({"name": "Northwind Office Supplies GmbH", "vat": "DE811234565"})
@@ -154,7 +154,7 @@ class TestDocCraft(TransactionCase):
         self._read(doc2, answer("bill"))
         paper2 = doc2.line_ids.filtered(lambda l: l.product_code == "NW-1001")
         self.assertEqual(paper2.product_id, product)
-        self.assertEqual(paper2.match_note, "Vendor's code")
+        self.assertEqual(paper2.match_note, "vendor_code")
         self.assertEqual(doc2.partner_id, vendor)
         # a line without code: the earlier bill's account
         delivery = doc2.line_ids.filtered(lambda l: l.name == "Delivery")
