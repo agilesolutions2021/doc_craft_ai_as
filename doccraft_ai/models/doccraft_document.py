@@ -722,10 +722,10 @@ class DoccraftDocument(models.Model):
             for check in checks:
                 icon, color = icons.get(check["level"], icons["warning"])
                 rows.append(Markup(
-                    '<li style="list-style:none;margin:0 0 6px 0;padding-left:26px;text-indent:-26px;">'
-                    '<span style="display:inline-block;width:20px;height:20px;margin-right:6px;border-radius:10px;'
+                    '<li style="list-style:none;margin:0 0 6px 0;display:flex;align-items:flex-start;">'
+                    '<span style="flex:0 0 20px;width:20px;height:20px;margin-top:1px;margin-inline-end:8px;border-radius:10px;'
                     'text-align:center;line-height:20px;font-size:12px;font-weight:bold;color:#fff;'
-                    'background:%s;text-indent:0;">%s</span>%s</li>') % (color, icon, check["text"]))
+                    'background:%s;">%s</span><span>%s</span></li>') % (color, icon, check["text"]))
             doc.checks_html = Markup('<ul style="padding:0;margin:0;">%s</ul>') % Markup("").join(rows)
             passed = len([c for c in checks if c["level"] == "ok"])
             doc.check_summary = _("%(ok)s of %(all)s checks passed", ok=passed, all=len(checks))
