@@ -1,0 +1,1965 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: DocCraft AI\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#. module: doccraft_ai
+#. odoo-python
+#: code:addons/doccraft_ai/models/doccraft_document.py:0
+msgid " – %s"
+msgstr " – %s"
+
+#. module: doccraft_ai
+#. odoo-python
+#: code:addons/doccraft_ai/models/doccraft_document.py:0
+msgid ""
+"%(matched)s of %(all)s lines matched to your products; the others are booked"
+" on the vendor's usual account."
+msgstr ""
+"%(matched)s de %(all)s líneas asociadas a sus productos; las demás se "
+"registran en la cuenta habitual del proveedor."
+
+#. module: doccraft_ai
+#. odoo-python
+#: code:addons/doccraft_ai/models/doccraft_document.py:0
+msgid "%(ok)s of %(all)s checks passed"
+msgstr "%(ok)s de %(all)s comprobaciones superadas"
+
+#. module: doccraft_ai
+#. odoo-python
+#: code:addons/doccraft_ai/models/doccraft_ai.py:0
+msgid "%(provider)s answered with the model %(model)s."
+msgstr "%(provider)s respondió con el modelo %(model)s."
+
+#. module: doccraft_ai
+#. odoo-python
+#: code:addons/doccraft_ai/models/doccraft_document.py:0
+msgid "%(role)s: %(name)s (found by %(how)s)."
+msgstr "%(role)s: %(name)s (encontrado por %(how)s)."
+
+#. module: doccraft_ai
+#. odoo-python
+#: code:addons/doccraft_ai/models/doccraft_document.py:0
+msgid ""
+"%s cannot be read: only PDF files and pictures (JPEG, PNG, WebP, TIFF...) "
+"are supported."
+msgstr ""
+"No se puede leer %s: solo se admiten archivos PDF e imágenes (JPEG, PNG, "
+"WebP, TIFF...)."
+
+#. module: doccraft_ai
+#. odoo-python
+#: code:addons/doccraft_ai/models/doccraft_document.py:0
+msgid "%s document(s) recorded."
+msgstr "%s documento(s) registrado(s)."
+
+#. module: doccraft_ai
+#. odoo-python
+#: code:addons/doccraft_ai/models/doccraft_document.py:0
+msgid ""
+"%s line(s) without a product: choose them, or press \"Create missing "
+"products\"."
+msgstr ""
+"%s línea(s) sin producto: elíjalos o pulse \"Crear los productos que "
+"faltan\"."
+
+#. module: doccraft_ai
+#. odoo-python
+#: code:addons/doccraft_ai/models/doccraft_document.py:0
+msgid "%s need(s) your review first."
+msgstr "%s necesita(n) primero su revisión."
+
+#. module: doccraft_ai
+#: model_terms:ir.ui.view,arch_db:doccraft_ai.doccraft_document_view_form
+msgid "<i class=\"fa fa-check-circle me-1\"/> Recorded as"
+msgstr "<i class=\"oi me-1\" data-icon=\"check_circle\"/> Registrado como"
+
+#. module: doccraft_ai
+#: model_terms:ir.ui.view,arch_db:doccraft_ai.doccraft_document_view_kanban
+msgid "<i class=\"fa fa-file-pdf-o\" title=\"PDF\"/>"
+msgstr "<i class=\"oi\" data-icon=\"picture_as_pdf\" title=\"PDF\"/>"
+
+#. module: doccraft_ai
+#: model_terms:ir.ui.view,arch_db:doccraft_ai.doccraft_document_view_form
+msgid "<strong>Checks</strong>"
+msgstr "<strong>Comprobaciones</strong>"
+
+#. module: doccraft_ai
+#: model_terms:ir.ui.view,arch_db:doccraft_ai.doccraft_document_view_form
+msgid "<strong>Not read: </strong>"
+msgstr "<strong>No leído: </strong>"
+
+#. module: doccraft_ai
+#: model:ir.model.fields,help:doccraft_ai.field_doccraft_settings__create_partners
+msgid ""
+"A document from an unknown vendor or customer creates the contact with the "
+"details printed on it (name, tax ID, address, bank account)."
+msgstr ""
+"Un documento de un proveedor o cliente desconocido crea el contacto con los "
+"datos impresos (nombre, NIF, dirección, cuenta bancaria)."
+
+#. module: doccraft_ai
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document__answer
+msgid "AI answer"
+msgstr "Respuesta de la IA"
+
+#. module: doccraft_ai
+#. odoo-python
+#: code:addons/doccraft_ai/models/doccraft_ai.py:0
+msgid "AI is ready"
+msgstr "La IA está lista"
+
+#. module: doccraft_ai
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_settings__provider
+#: model_terms:ir.ui.view,arch_db:doccraft_ai.doccraft_settings_view_form
+msgid "AI provider"
+msgstr "Proveedor de IA"
+
+#. module: doccraft_ai
+#: model:ir.actions.act_window,name:doccraft_ai.action_doccraft_ai_log
+#: model:ir.ui.menu,name:doccraft_ai.menu_doccraft_log
+#: model_terms:ir.ui.view,arch_db:doccraft_ai.doccraft_ai_log_view_list
+#: model_terms:ir.ui.view,arch_db:doccraft_ai.doccraft_settings_view_form
+msgid "AI requests"
+msgstr "Solicitudes de IA"
+
+#. module: doccraft_ai
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document_line__account_id
+msgid "Account"
+msgstr "Cuenta"
+
+#. module: doccraft_ai
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document__message_needaction
+msgid "Action Needed"
+msgstr "Acción requerida"
+
+#. module: doccraft_ai
+#: model_terms:ir.ui.view,arch_db:doccraft_ai.doccraft_document_view_form
+msgid "Activate"
+msgstr "Activar"
+
+#. module: doccraft_ai
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document__currency_active
+msgid "Active"
+msgstr "Activo"
+
+#. module: doccraft_ai
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document__activity_ids
+msgid "Activities"
+msgstr "Actividades"
+
+#. module: doccraft_ai
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "Decoración de excepción de actividad"
+
+#. module: doccraft_ai
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document__activity_state
+msgid "Activity State"
+msgstr "Estado de la actividad"
+
+#. module: doccraft_ai
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "Icono de tipo de actividad"
+
+#. module: doccraft_ai
+#. odoo-python
+#: code:addons/doccraft_ai/wizard/doccraft_upload.py:0
+msgid "Add at least one PDF or picture."
+msgstr "Añada al menos un PDF o una imagen."
+
+#. module: doccraft_ai
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document__recipient_name
+msgid "Addressed to"
+msgstr "Dirigido a"
+
+#. module: doccraft_ai
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_settings__alias_domain
+msgid "Alias Domain"
+msgstr "Dominio del alias"
+
+#. module: doccraft_ai
+#. odoo-python
+#: code:addons/doccraft_ai/models/doccraft_document.py:0
+msgid "Already recorded: %s."
+msgstr "Ya registrado: %s."
+
+#. module: doccraft_ai
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document_line__price_subtotal
+msgid "Amount"
+msgstr "Importe"
+
+#. module: doccraft_ai
+#: model_terms:ir.ui.view,arch_db:doccraft_ai.doccraft_document_view_form
+msgid "Amounts"
+msgstr "Importes"
+
+#. module: doccraft_ai
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document__message_attachment_count
+msgid "Attachment Count"
+msgstr "Número de adjuntos"
+
+#. module: doccraft_ai
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document__issuer_iban
+msgid "Bank account"
+msgstr "Cuenta bancaria"
+
+#. module: doccraft_ai
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document__move_id
+msgid "Bill"
+msgstr "Factura"
+
+#. module: doccraft_ai
+#: model_terms:ir.ui.view,arch_db:doccraft_ai.doccraft_document_view_search
+msgid "Bills and credit notes"
+msgstr "Facturas y notas de crédito"
+
+#. module: doccraft_ai
+#: model_terms:ir.ui.view,arch_db:doccraft_ai.doccraft_upload_view_form
+msgid ""
+"Bills, credit notes, receipts and orders: PDF files or photos, in any "
+"language."
+msgstr ""
+"Facturas, notas de crédito, tickets y pedidos: archivos PDF o fotos, en "
+"cualquier idioma."
+
+#. module: doccraft_ai
+#: model_terms:ir.ui.view,arch_db:doccraft_ai.doccraft_document_view_form
+#: model_terms:ir.ui.view,arch_db:doccraft_ai.doccraft_upload_view_form
+msgid "Cancel"
+msgstr "Cancelar"
+
+#. module: doccraft_ai
+#: model:ir.model.fields.selection,name:doccraft_ai.selection__doccraft_document__state__cancel
+msgid "Cancelled"
+msgstr "Cancelado"
+
+#. module: doccraft_ai
+#: model:ir.model.fields.selection,name:doccraft_ai.selection__doccraft_ai_log__provider__openai
+#: model_terms:ir.ui.view,arch_db:doccraft_ai.doccraft_settings_view_form
+msgid "ChatGPT"
+msgstr "ChatGPT"
+
+#. module: doccraft_ai
+#: model:ir.model.fields.selection,name:doccraft_ai.selection__doccraft_settings__provider__openai
+msgid "ChatGPT (OpenAI)"
+msgstr "ChatGPT (OpenAI)"
+
+#. module: doccraft_ai
+#: model_terms:ir.ui.view,arch_db:doccraft_ai.doccraft_settings_view_form
+msgid "ChatGPT logo"
+msgstr "Logotipo de ChatGPT"
+
+#. module: doccraft_ai
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document__check_data
+msgid "Check Data"
+msgstr "Datos de comprobación"
+
+#. module: doccraft_ai
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document__check_summary
+msgid "Check Summary"
+msgstr "Resumen de comprobaciones"
+
+#. module: doccraft_ai
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document__check_state
+msgid "Checks"
+msgstr "Comprobaciones"
+
+#. module: doccraft_ai
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document__checks_html
+msgid "Checks "
+msgstr "Comprobaciones "
+
+#. module: doccraft_ai
+#: model_terms:ir.ui.view,arch_db:doccraft_ai.doccraft_document_view_form
+msgid "Choose or create the contact"
+msgstr "Elija o cree el contacto"
+
+#. module: doccraft_ai
+#. odoo-python
+#: code:addons/doccraft_ai/models/doccraft_document.py:0
+msgid "Choose the %s."
+msgstr "Elija el %s."
+
+#. module: doccraft_ai
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document__issuer_city
+msgid "City"
+msgstr "Ciudad"
+
+#. module: doccraft_ai
+#: model:ir.model.fields.selection,name:doccraft_ai.selection__doccraft_ai_log__provider__anthropic
+#: model_terms:ir.ui.view,arch_db:doccraft_ai.doccraft_settings_view_form
+msgid "Claude"
+msgstr "Claude"
+
+#. module: doccraft_ai
+#: model:ir.model.fields.selection,name:doccraft_ai.selection__doccraft_settings__provider__anthropic
+msgid "Claude (Anthropic)"
+msgstr "Claude (Anthropic)"
+
+#. module: doccraft_ai
+#: model_terms:ir.ui.view,arch_db:doccraft_ai.doccraft_settings_view_form
+msgid "Claude logo"
+msgstr "Logotipo de Claude"
+
+#. module: doccraft_ai
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document_line__product_code
+msgid "Code"
+msgstr "Código"
+
+#. module: doccraft_ai
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document__company_id
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document_line__company_id
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_upload__company_id
+msgid "Company"
+msgstr "Compañía"
+
+#. module: doccraft_ai
+#: model:ir.ui.menu,name:doccraft_ai.menu_doccraft_config
+msgid "Configuration"
+msgstr "Configuración"
+
+#. module: doccraft_ai
+#: model:ir.model.fields.selection,name:doccraft_ai.selection__doccraft_ai_log__feature__test
+msgid "Connection test"
+msgstr "Prueba de conexión"
+
+#. module: doccraft_ai
+#: model_terms:ir.ui.view,arch_db:doccraft_ai.doccraft_document_view_form
+msgid "Contact details read"
+msgstr "Datos de contacto leídos"
+
+#. module: doccraft_ai
+#. odoo-python
+#: code:addons/doccraft_ai/models/doccraft_document.py:0
+msgid "Could not be read: %s"
+msgstr "No se pudo leer: %s"
+
+#. module: doccraft_ai
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document__issuer_country_id
+msgid "Country"
+msgstr "País"
+
+#. module: doccraft_ai
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document__target
+msgid "Create as"
+msgstr "Crear como"
+
+#. module: doccraft_ai
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_settings__auto_create
+msgid "Create automatically"
+msgstr "Crear automáticamente"
+
+#. module: doccraft_ai
+#: model_terms:ir.ui.view,arch_db:doccraft_ai.doccraft_document_view_form
+msgid "Create missing products"
+msgstr "Crear los productos que faltan"
+
+#. module: doccraft_ai
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_settings__create_partners
+msgid "Create new vendors"
+msgstr "Crear proveedores nuevos"
+
+#. module: doccraft_ai
+#: model_terms:ir.ui.view,arch_db:doccraft_ai.doccraft_document_view_form
+msgid "Create the bill"
+msgstr "Crear la factura"
+
+#. module: doccraft_ai
+#: model_terms:ir.ui.view,arch_db:doccraft_ai.doccraft_document_view_form
+msgid "Create the contact"
+msgstr "Crear el contacto"
+
+#. module: doccraft_ai
+#: model_terms:ir.ui.view,arch_db:doccraft_ai.doccraft_document_view_form
+msgid "Create the credit note"
+msgstr "Crear la nota de crédito"
+
+#. module: doccraft_ai
+#: model_terms:ir.ui.view,arch_db:doccraft_ai.doccraft_document_view_form
+msgid "Create the expense"
+msgstr "Crear el gasto"
+
+#. module: doccraft_ai
+#: model_terms:ir.ui.view,arch_db:doccraft_ai.doccraft_document_view_form
+msgid "Create the purchase order"
+msgstr "Crear el pedido de compra"
+
+#. module: doccraft_ai
+#: model_terms:ir.ui.view,arch_db:doccraft_ai.doccraft_document_view_form
+msgid "Create the quotation"
+msgstr "Crear el presupuesto"
+
+#. module: doccraft_ai
+#: model:ir.actions.server,name:doccraft_ai.action_doccraft_bulk_create
+msgid "Create the records (documents ready)"
+msgstr "Crear los registros (documentos listos)"
+
+#. module: doccraft_ai
+#. odoo-python
+#: code:addons/doccraft_ai/models/doccraft_document.py:0
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document__result_name
+msgid "Created"
+msgstr "Creado"
+
+#. module: doccraft_ai
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_ai_log__create_uid
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document__create_uid
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document_line__create_uid
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_settings__create_uid
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_upload__create_uid
+msgid "Created by"
+msgstr "Creado por"
+
+#. module: doccraft_ai
+#. odoo-python
+#: code:addons/doccraft_ai/models/doccraft_document.py:0
+msgid "Created by DocCraft AI from %s."
+msgstr "Creado por DocCraft AI a partir de %s."
+
+#. module: doccraft_ai
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_ai_log__create_date
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document__create_date
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document_line__create_date
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_settings__create_date
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_upload__create_date
+msgid "Created on"
+msgstr "Creado el"
+
+#. module: doccraft_ai
+#: model:ir.model.fields.selection,name:doccraft_ai.selection__doccraft_document__doc_type__credit_note
+msgid "Credit note"
+msgstr "Nota de crédito"
+
+#. module: doccraft_ai
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document__currency_id
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document_line__currency_id
+msgid "Currency"
+msgstr "Moneda"
+
+#. module: doccraft_ai
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document__currency_code
+msgid "Currency on the document"
+msgstr "Moneda del documento"
+
+#. module: doccraft_ai
+#: model:ir.model.fields.selection,name:doccraft_ai.selection__doccraft_document__doc_type__customer_order
+msgid "Customer order"
+msgstr "Pedido de cliente"
+
+#. module: doccraft_ai
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document__invoice_date
+#: model_terms:ir.ui.view,arch_db:doccraft_ai.doccraft_ai_log_view_list
+#: model_terms:ir.ui.view,arch_db:doccraft_ai.doccraft_ai_log_view_search
+msgid "Date"
+msgstr "Fecha"
+
+#. module: doccraft_ai
+#: model_terms:ir.ui.view,arch_db:doccraft_ai.doccraft_ai_log_view_search
+msgid "Day"
+msgstr "Día"
+
+#. module: doccraft_ai
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document_line__name
+msgid "Description"
+msgstr "Descripción"
+
+#. module: doccraft_ai
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document_line__discount
+msgid "Disc. %"
+msgstr "Desc. %"
+
+#. module: doccraft_ai
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_ai__display_name
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_ai_log__display_name
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document__display_name
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document_line__display_name
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_settings__display_name
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_upload__display_name
+msgid "Display Name"
+msgstr "Nombre mostrado"
+
+#. module: doccraft_ai
+#. odoo-python
+#: code:addons/doccraft_ai/models/doccraft_document.py:0
+#: model:ir.model,name:doccraft_ai.model_doccraft_ai
+#: model:ir.ui.menu,name:doccraft_ai.menu_doccraft_root
+#: model_terms:ir.ui.view,arch_db:doccraft_ai.doccraft_settings_view_form
+msgid "DocCraft AI"
+msgstr "DocCraft AI"
+
+#. module: doccraft_ai
+#: model:ir.model,name:doccraft_ai.model_doccraft_ai_log
+msgid "DocCraft AI Request"
+msgstr "Solicitud de DocCraft AI"
+
+#. module: doccraft_ai
+#: model:ir.model,name:doccraft_ai.model_doccraft_settings
+#: model_terms:ir.ui.view,arch_db:doccraft_ai.doccraft_settings_view_form
+msgid "DocCraft AI Settings"
+msgstr "Ajustes de DocCraft AI"
+
+#. module: doccraft_ai
+#. odoo-python
+#: code:addons/doccraft_ai/models/doccraft_ai.py:0
+msgid ""
+"DocCraft AI is not connected to an AI provider yet. An accounting "
+"administrator can enter the key in DocCraft AI › Configuration › Settings."
+msgstr ""
+"DocCraft AI aún no está conectado a un proveedor de IA. Un administrador "
+"contable puede introducir la clave en DocCraft AI › Configuración › Ajustes."
+
+#. module: doccraft_ai
+#: model_terms:ir.ui.view,arch_db:doccraft_ai.doccraft_upload_view_form
+msgid ""
+"DocCraft AI sends each file to the AI provider chosen in the settings, reads the vendor, number,\n"
+"                        dates, lines, taxes and totals, and checks them against your records. Nothing is recorded until you\n"
+"                        press <b>Create</b>. More than three files are read in the background."
+msgstr ""
+"DocCraft AI envía cada archivo al proveedor de IA elegido en los ajustes, "
+"lee el proveedor, el número, las fechas, las líneas, los impuestos y los "
+"totales, y los comprueba con sus registros. No se registra nada hasta que "
+"pulse <b>Crear</b>. A partir de tres archivos, se leen en segundo plano."
+
+#. module: doccraft_ai
+#. odoo-python
+#: code:addons/doccraft_ai/models/doccraft_settings.py:0
+msgid "DocCraft AI uses the new settings."
+msgstr "DocCraft AI usa los nuevos ajustes."
+
+#. module: doccraft_ai
+#: model:ir.actions.server,name:doccraft_ai.ir_cron_doccraft_read_ir_actions_server
+msgid "DocCraft AI: read waiting documents"
+msgstr "DocCraft AI: leer los documentos pendientes"
+
+#. module: doccraft_ai
+#. odoo-python
+#: code:addons/doccraft_ai/models/doccraft_document.py:0
+msgid ""
+"DocCraft AI: the total of the document is %(doc)s, Odoo computes %(odoo)s. "
+"Check the taxes and the rounding before posting."
+msgstr ""
+"DocCraft AI: el total del documento es %(doc)s, Odoo calcula %(odoo)s. "
+"Compruebe los impuestos y el redondeo antes de publicar."
+
+#. module: doccraft_ai
+#. odoo-python
+#: code:addons/doccraft_ai/models/doccraft_document.py:0
+#: model:ir.model,name:doccraft_ai.model_doccraft_document
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_ai_log__document_name
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document__name
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document_line__document_id
+#: model_terms:ir.ui.view,arch_db:doccraft_ai.doccraft_document_view_form
+#: model_terms:ir.ui.view,arch_db:doccraft_ai.doccraft_document_view_kanban
+msgid "Document"
+msgstr "Documento"
+
+#. module: doccraft_ai
+#: model_terms:ir.ui.view,arch_db:doccraft_ai.doccraft_document_view_search
+msgid "Document date"
+msgstr "Fecha del documento"
+
+#. module: doccraft_ai
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document__doc_type
+#: model_terms:ir.ui.view,arch_db:doccraft_ai.doccraft_document_view_search
+msgid "Document type"
+msgstr "Tipo de documento"
+
+#. module: doccraft_ai
+#. odoo-python
+#: code:addons/doccraft_ai/models/doccraft_document.py:0
+#: code:addons/doccraft_ai/wizard/doccraft_upload.py:0
+#: model:ir.actions.act_window,name:doccraft_ai.action_doccraft_document
+#: model:ir.ui.menu,name:doccraft_ai.menu_doccraft_documents
+#: model_terms:ir.ui.view,arch_db:doccraft_ai.doccraft_document_view_graph
+#: model_terms:ir.ui.view,arch_db:doccraft_ai.doccraft_document_view_list
+#: model_terms:ir.ui.view,arch_db:doccraft_ai.doccraft_document_view_pivot
+#: model_terms:ir.ui.view,arch_db:doccraft_ai.doccraft_document_view_search
+msgid "Documents"
+msgstr "Documentos"
+
+#. module: doccraft_ai
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_settings__documents_read
+msgid "Documents Read"
+msgstr "Documentos leídos"
+
+#. module: doccraft_ai
+#: model:ir.actions.act_window,name:doccraft_ai.action_doccraft_document_analysis
+#: model:ir.ui.menu,name:doccraft_ai.menu_doccraft_analysis
+msgid "Documents analysis"
+msgstr "Análisis de documentos"
+
+#. module: doccraft_ai
+#: model:ir.model.fields,help:doccraft_ai.field_doccraft_settings__alias_name
+msgid ""
+"Documents emailed to this address are read automatically. Needs incoming "
+"email to be set up in Odoo."
+msgstr ""
+"Los documentos enviados a esta dirección se leen automáticamente. Requiere "
+"configurar el correo entrante en Odoo."
+
+#. module: doccraft_ai
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_settings__daily_limit
+msgid "Documents per day"
+msgstr "Documentos por día"
+
+#. module: doccraft_ai
+#: model:ir.model.fields.selection,name:doccraft_ai.selection__doccraft_document__state__done
+#: model_terms:ir.ui.view,arch_db:doccraft_ai.doccraft_document_view_search
+msgid "Done"
+msgstr "Hecho"
+
+#. module: doccraft_ai
+#: model_terms:ir.actions.act_window,help:doccraft_ai.action_doccraft_document
+msgid "Drop your first bill, receipt or order"
+msgstr "Suba su primera factura, ticket o pedido"
+
+#. module: doccraft_ai
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document__date_due
+msgid "Due date"
+msgstr "Fecha de vencimiento"
+
+#. module: doccraft_ai
+#. odoo-python
+#: code:addons/doccraft_ai/models/doccraft_document.py:0
+msgid "Earlier records"
+msgstr "Registros anteriores"
+
+#. module: doccraft_ai
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document__issuer_email
+#: model:ir.model.fields.selection,name:doccraft_ai.selection__doccraft_document__source__email
+#: model_terms:ir.ui.view,arch_db:doccraft_ai.doccraft_settings_view_form
+msgid "Email"
+msgstr "Correo electrónico"
+
+#. module: doccraft_ai
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_settings__alias_name
+msgid "Email alias"
+msgstr "Alias de correo"
+
+#. module: doccraft_ai
+#. odoo-python
+#: code:addons/doccraft_ai/models/doccraft_settings.py:0
+msgid ""
+"Enter a ChatGPT model your OpenAI account offers, for example one of the GPT"
+" models listed on your OpenAI dashboard."
+msgstr ""
+"Introduzca un modelo de ChatGPT de su cuenta de OpenAI, por ejemplo uno de "
+"los modelos GPT de su panel de OpenAI."
+
+#. module: doccraft_ai
+#. odoo-python
+#: code:addons/doccraft_ai/models/doccraft_ai.py:0
+msgid "Enter the provider's key and model, then test again."
+msgstr "Introduzca la clave y el modelo del proveedor y vuelva a probar."
+
+#. module: doccraft_ai
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_ai_log__error
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document__error
+msgid "Error"
+msgstr "Error"
+
+#. module: doccraft_ai
+#. odoo-python
+#: code:addons/doccraft_ai/models/doccraft_document.py:0
+msgid "Every line matched to one of your products."
+msgstr "Cada línea está asociada a uno de sus productos."
+
+#. module: doccraft_ai
+#: model:ir.model.fields.selection,name:doccraft_ai.selection__doccraft_document__target__expense
+msgid "Expense"
+msgstr "Gasto"
+
+#. module: doccraft_ai
+#: model:ir.model.fields.selection,name:doccraft_ai.selection__doccraft_settings__receipts__expense
+msgid "Expenses (Expenses app)"
+msgstr "Gastos (aplicación Gastos)"
+
+#. module: doccraft_ai
+#: model_terms:ir.ui.view,arch_db:doccraft_ai.doccraft_ai_log_view_search
+msgid "Failed"
+msgstr "Fallido"
+
+#. module: doccraft_ai
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_ai_log__feature
+msgid "Feature"
+msgstr "Función"
+
+#. module: doccraft_ai
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document__file
+msgid "File"
+msgstr "Archivo"
+
+#. module: doccraft_ai
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document__file_hash
+msgid "File Hash"
+msgstr "Hash del archivo"
+
+#. module: doccraft_ai
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document__filename
+msgid "File name"
+msgstr "Nombre del archivo"
+
+#. module: doccraft_ai
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_upload__attachment_ids
+msgid "Files"
+msgstr "Archivos"
+
+#. module: doccraft_ai
+#. odoo-python
+#: code:addons/doccraft_ai/models/doccraft_document.py:0
+msgid ""
+"Fix these points first:\n"
+"%s"
+msgstr ""
+"Corrija primero estos puntos:\n"
+"%s"
+
+#. module: doccraft_ai
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document__message_follower_ids
+msgid "Followers"
+msgstr "Seguidores"
+
+#. module: doccraft_ai
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Seguidores (Contactos)"
+
+#. module: doccraft_ai
+#: model:ir.model.fields,help:doccraft_ai.field_doccraft_document__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr "Icono de Font Awesome, p. ej. fa-tasks"
+
+#. module: doccraft_ai
+#: model_terms:ir.ui.view,arch_db:doccraft_ai.doccraft_settings_view_form
+msgid "Forget the saved key"
+msgstr "Olvidar la clave guardada"
+
+#. module: doccraft_ai
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document__partner_match
+msgid "Found by"
+msgstr "Encontrado por"
+
+#. module: doccraft_ai
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_settings__base_url
+msgid "Gateway address"
+msgstr "Dirección de la pasarela"
+
+#. module: doccraft_ai
+#: model:ir.model.fields.selection,name:doccraft_ai.selection__doccraft_ai_log__provider__gemini
+#: model_terms:ir.ui.view,arch_db:doccraft_ai.doccraft_settings_view_form
+msgid "Gemini"
+msgstr "Gemini"
+
+#. module: doccraft_ai
+#: model:ir.model.fields.selection,name:doccraft_ai.selection__doccraft_settings__provider__gemini
+msgid "Gemini (Google)"
+msgstr "Gemini (Google)"
+
+#. module: doccraft_ai
+#: model_terms:ir.ui.view,arch_db:doccraft_ai.doccraft_settings_view_form
+msgid "Gemini logo"
+msgstr "Logotipo de Gemini"
+
+#. module: doccraft_ai
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document__has_message
+msgid "Has Message"
+msgstr "Tiene un mensaje"
+
+#. module: doccraft_ai
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_ai__id
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_ai_log__id
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document__id
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document_line__id
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_settings__id
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_upload__id
+msgid "ID"
+msgstr "ID"
+
+#. module: doccraft_ai
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document__activity_exception_icon
+msgid "Icon"
+msgstr "Icono"
+
+#. module: doccraft_ai
+#: model:ir.model.fields,help:doccraft_ai.field_doccraft_document__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "Icono que indica una actividad de excepción."
+
+#. module: doccraft_ai
+#: model:ir.model.fields,help:doccraft_ai.field_doccraft_document__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "Si está marcado, hay nuevos mensajes que requieren su atención."
+
+#. module: doccraft_ai
+#: model:ir.model.fields,help:doccraft_ai.field_doccraft_document__message_has_error
+#: model:ir.model.fields,help:doccraft_ai.field_doccraft_document__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "Si está marcado, algunos mensajes tienen un error de entrega."
+
+#. module: doccraft_ai
+#: model_terms:ir.ui.view,arch_db:doccraft_ai.doccraft_ai_log_view_list
+msgid "Input"
+msgstr "Entrada"
+
+#. module: doccraft_ai
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_ai_log__input_tokens
+msgid "Input Tokens"
+msgstr "Tokens de entrada"
+
+#. module: doccraft_ai
+#. odoo-python
+#: code:addons/doccraft_ai/models/doccraft_document.py:0
+msgid "Install the %s app to create this kind of record."
+msgstr "Instale la aplicación %s para crear este tipo de registro."
+
+#. module: doccraft_ai
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document__message_is_follower
+msgid "Is Follower"
+msgstr "Es seguidor"
+
+#. module: doccraft_ai
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document__is_pdf
+msgid "Is Pdf"
+msgstr "Es PDF"
+
+#. module: doccraft_ai
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document__language
+msgid "Language"
+msgstr "Idioma"
+
+#. module: doccraft_ai
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_ai_log__write_uid
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document__write_uid
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document_line__write_uid
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_settings__write_uid
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_upload__write_uid
+msgid "Last Updated by"
+msgstr "Última actualización por"
+
+#. module: doccraft_ai
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_ai_log__write_date
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document__write_date
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document_line__write_date
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_settings__write_date
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_upload__write_date
+msgid "Last Updated on"
+msgstr "Última actualización el"
+
+#. module: doccraft_ai
+#: model_terms:ir.ui.view,arch_db:doccraft_ai.doccraft_settings_view_form
+msgid "Leave empty for the default model"
+msgstr "Déjelo vacío para el modelo por defecto"
+
+#. module: doccraft_ai
+#: model:ir.model.fields,help:doccraft_ai.field_doccraft_settings__base_url
+msgid ""
+"Leave empty to call the provider directly. Set it only if your company sends"
+" AI requests through its own gateway or proxy."
+msgstr ""
+"Déjelo vacío para llamar directamente al proveedor. Rellénelo solo si su "
+"empresa envía las solicitudes de IA a través de su propia pasarela o proxy."
+
+#. module: doccraft_ai
+#. odoo-python
+#: code:addons/doccraft_ai/models/doccraft_document.py:0
+msgid "Line %s"
+msgstr "Línea %s"
+
+#. module: doccraft_ai
+#: model:ir.model,name:doccraft_ai.model_doccraft_document_line
+msgid "Line of a document read by DocCraft AI"
+msgstr "Línea de un documento leído por DocCraft AI"
+
+#. module: doccraft_ai
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document__line_ids
+#: model_terms:ir.ui.view,arch_db:doccraft_ai.doccraft_document_view_form
+msgid "Lines"
+msgstr "Líneas"
+
+#. module: doccraft_ai
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document__lines_untaxed
+msgid "Lines subtotal"
+msgstr "Subtotal de las líneas"
+
+#. module: doccraft_ai
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document__lines_tax
+#: model_terms:ir.ui.view,arch_db:doccraft_ai.doccraft_document_view_form
+msgid "Lines tax"
+msgstr "Impuestos de las líneas"
+
+#. module: doccraft_ai
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document_line__match_note
+msgid "Matched by"
+msgstr "Asociado por"
+
+#. module: doccraft_ai
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document__message_has_error
+msgid "Message Delivery error"
+msgstr "Error de entrega del mensaje"
+
+#. module: doccraft_ai
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document__message_ids
+msgid "Messages"
+msgstr "Mensajes"
+
+#. module: doccraft_ai
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document__mimetype
+msgid "Mimetype"
+msgstr "Tipo MIME"
+
+#. module: doccraft_ai
+#. odoo-python
+#: code:addons/doccraft_ai/models/doccraft_settings.py:0
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_ai_log__model_name
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_settings__model
+msgid "Model"
+msgstr "Modelo"
+
+#. module: doccraft_ai
+#: model:ir.model.fields,help:doccraft_ai.field_doccraft_settings__model
+msgid ""
+"Model name as the provider spells it. Empty: claude-opus-5-5 for Claude, "
+"gemini-2.5-flash for Gemini. ChatGPT needs a model your account offers."
+msgstr ""
+"Nombre del modelo como lo escribe el proveedor. Vacío: claude-opus-5-5 para "
+"Claude, gemini-2.5-flash para Gemini. ChatGPT necesita un modelo de su "
+"cuenta."
+
+#. module: doccraft_ai
+#: model:ir.model.fields,help:doccraft_ai.field_doccraft_settings__daily_limit
+msgid ""
+"Most documents read by AI per day for the whole database, to keep the "
+"provider's bill in check. 0 for no limit."
+msgstr ""
+"Máximo de documentos leídos por la IA al día para toda la base de datos, "
+"para controlar la factura del proveedor. 0 sin límite."
+
+#. module: doccraft_ai
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "Mi fecha límite de actividad"
+
+#. module: doccraft_ai
+#: model_terms:ir.ui.view,arch_db:doccraft_ai.doccraft_document_view_search
+msgid "My uploads"
+msgstr "Mis subidas"
+
+#. module: doccraft_ai
+#. odoo-python
+#: code:addons/doccraft_ai/models/doccraft_document.py:0
+msgid "Name"
+msgstr "Nombre"
+
+#. module: doccraft_ai
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document__issuer_name
+msgid "Name on the document"
+msgstr "Nombre en el documento"
+
+#. module: doccraft_ai
+#: model_terms:ir.ui.view,arch_db:doccraft_ai.doccraft_document_view_search
+msgid "Needs attention"
+msgstr "Requiere atención"
+
+#. module: doccraft_ai
+#. odoo-python
+#: code:addons/doccraft_ai/models/doccraft_document.py:0
+msgid ""
+"New %(role)s: %(name)s will be created with the details of the document."
+msgstr "Nuevo %(role)s: %(name)s se creará con los datos del documento."
+
+#. module: doccraft_ai
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_settings__new_key
+msgid "New API key"
+msgstr "Nueva clave API"
+
+#. module: doccraft_ai
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "Fecha límite de la siguiente actividad"
+
+#. module: doccraft_ai
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document__activity_summary
+msgid "Next Activity Summary"
+msgstr "Resumen de la siguiente actividad"
+
+#. module: doccraft_ai
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document__activity_type_id
+msgid "Next Activity Type"
+msgstr "Tipo de la siguiente actividad"
+
+#. module: doccraft_ai
+#. odoo-python
+#: code:addons/doccraft_ai/models/doccraft_document.py:0
+msgid "No %(use)s tax of %(rates)s %% found: choose the tax of these lines."
+msgstr ""
+"No se encontró ningún impuesto de %(use)s del %(rates)s %%: elija el "
+"impuesto de estas líneas."
+
+#. module: doccraft_ai
+#. odoo-python
+#: code:addons/doccraft_ai/models/doccraft_document.py:0
+msgid "No date found."
+msgstr "No se encontró ninguna fecha."
+
+#. module: doccraft_ai
+#: model_terms:ir.actions.act_window,help:doccraft_ai.action_doccraft_document
+msgid "No document at hand? The upload window offers three samples."
+msgstr ""
+"¿No tiene ningún documento a mano? La ventana de subida ofrece tres "
+"ejemplos."
+
+#. module: doccraft_ai
+#. odoo-python
+#: code:addons/doccraft_ai/models/doccraft_document.py:0
+msgid "No document number found."
+msgstr "No se encontró el número del documento."
+
+#. module: doccraft_ai
+#. odoo-python
+#: code:addons/doccraft_ai/models/doccraft_settings.py:0
+msgid "No key saved"
+msgstr "Ninguna clave guardada"
+
+#. module: doccraft_ai
+#. odoo-python
+#: code:addons/doccraft_ai/models/doccraft_document.py:0
+msgid "Not created automatically: %s"
+msgstr "No se creó automáticamente: %s"
+
+#. module: doccraft_ai
+#: model:ir.model.fields.selection,name:doccraft_ai.selection__doccraft_document__state__error
+msgid "Not read"
+msgstr "No leído"
+
+#. module: doccraft_ai
+#. odoo-python
+#: code:addons/doccraft_ai/models/doccraft_document.py:0
+msgid ""
+"Not recorded yet: nothing else from this %(role)s has the number %(ref)s."
+msgstr ""
+"Aún no registrado: ningún otro documento de este %(role)s tiene el número "
+"%(ref)s."
+
+#. module: doccraft_ai
+#. odoo-python
+#: code:addons/doccraft_ai/models/doccraft_document.py:0
+msgid "Not recorded: %s"
+msgstr "No registrado: %s"
+
+#. module: doccraft_ai
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document__ref
+msgid "Number"
+msgstr "Número"
+
+#. module: doccraft_ai
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Número de acciones"
+
+#. module: doccraft_ai
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document__message_has_error_counter
+msgid "Number of errors"
+msgstr "Número de errores"
+
+#. module: doccraft_ai
+#: model:ir.model.fields,help:doccraft_ai.field_doccraft_document__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "Número de mensajes que requieren una acción"
+
+#. module: doccraft_ai
+#: model:ir.model.fields,help:doccraft_ai.field_doccraft_document__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "Número de mensajes con error de entrega"
+
+#. module: doccraft_ai
+#. odoo-python
+#: code:addons/doccraft_ai/models/doccraft_document.py:0
+msgid "Only accounting administrators can activate a currency."
+msgstr "Solo los administradores contables pueden activar una moneda."
+
+#. module: doccraft_ai
+#. odoo-python
+#: code:addons/doccraft_ai/models/doccraft_settings.py:0
+msgid "Only accounting administrators can change the DocCraft AI settings."
+msgstr ""
+"Solo los administradores contables pueden cambiar los ajustes de DocCraft "
+"AI."
+
+#. module: doccraft_ai
+#. odoo-python
+#: code:addons/doccraft_ai/models/doccraft_ai.py:0
+msgid "Only accounting administrators can test the AI connection."
+msgstr "Solo los administradores contables pueden probar la conexión de IA."
+
+#. module: doccraft_ai
+#. odoo-python
+#: code:addons/doccraft_ai/models/doccraft_document.py:0
+msgid "Only documents to review can be recorded."
+msgstr "Solo se pueden registrar los documentos por revisar."
+
+#. module: doccraft_ai
+#: model_terms:ir.ui.view,arch_db:doccraft_ai.doccraft_document_view_search
+msgid "Open"
+msgstr "Abiertos"
+
+#. module: doccraft_ai
+#: model_terms:ir.ui.view,arch_db:doccraft_ai.doccraft_document_view_form
+msgid "Open the record"
+msgstr "Abrir el registro"
+
+#. module: doccraft_ai
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document__order_reference
+msgid "Order reference"
+msgstr "Referencia del pedido"
+
+#. module: doccraft_ai
+#: model_terms:ir.ui.view,arch_db:doccraft_ai.doccraft_document_view_search
+msgid "Orders"
+msgstr "Pedidos"
+
+#. module: doccraft_ai
+#: model:ir.model.fields.selection,name:doccraft_ai.selection__doccraft_document__doc_type__other
+msgid "Other"
+msgstr "Otro"
+
+#. module: doccraft_ai
+#: model_terms:ir.ui.view,arch_db:doccraft_ai.doccraft_ai_log_view_list
+msgid "Output"
+msgstr "Salida"
+
+#. module: doccraft_ai
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_ai_log__output_tokens
+msgid "Output Tokens"
+msgstr "Tokens de salida"
+
+#. module: doccraft_ai
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document__partner_id
+#: model_terms:ir.ui.view,arch_db:doccraft_ai.doccraft_document_view_search
+msgid "Partner"
+msgstr "Contacto"
+
+#. module: doccraft_ai
+#: model_terms:ir.ui.view,arch_db:doccraft_ai.doccraft_settings_view_form
+msgid "Paste a new key"
+msgstr "Pegue una nueva clave"
+
+#. module: doccraft_ai
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document__payment_reference
+msgid "Payment Reference"
+msgstr "Referencia de pago"
+
+#. module: doccraft_ai
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document__payment_terms
+msgid "Payment Terms"
+msgstr "Condiciones de pago"
+
+#. module: doccraft_ai
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document__issuer_phone
+msgid "Phone"
+msgstr "Teléfono"
+
+#. module: doccraft_ai
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document__preview_image
+msgid "Picture"
+msgstr "Imagen"
+
+#. module: doccraft_ai
+#: model_terms:ir.actions.act_window,help:doccraft_ai.action_doccraft_document
+msgid ""
+"Press <b>Upload</b>, choose PDFs or photos, and DocCraft AI reads them: vendor, number, dates,\n"
+"                lines, taxes and totals. You check, then create the bill in one click."
+msgstr ""
+"Pulse <b>Subir</b>, elija PDF o fotos y DocCraft AI los lee: proveedor, "
+"número, fechas, líneas, impuestos y totales. Usted revisa y crea la factura "
+"con un clic."
+
+#. module: doccraft_ai
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document_line__price_tax
+msgid "Price Tax"
+msgstr "Impuesto"
+
+#. module: doccraft_ai
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document_line__printed_total
+msgid "Printed amount"
+msgstr "Importe impreso"
+
+#. module: doccraft_ai
+#: model_terms:ir.ui.view,arch_db:doccraft_ai.doccraft_settings_view_form
+msgid "Privacy"
+msgstr "Privacidad"
+
+#. module: doccraft_ai
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document_line__product_id
+msgid "Product"
+msgstr "Producto"
+
+#. module: doccraft_ai
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_ai_log__provider
+#: model_terms:ir.ui.view,arch_db:doccraft_ai.doccraft_ai_log_view_search
+msgid "Provider"
+msgstr "Proveedor"
+
+#. module: doccraft_ai
+#: model:ir.model.fields.selection,name:doccraft_ai.selection__doccraft_document__target__purchase
+msgid "Purchase order"
+msgstr "Pedido de compra"
+
+#. module: doccraft_ai
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document_line__quantity
+msgid "Quantity"
+msgstr "Cantidad"
+
+#. module: doccraft_ai
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document_line__tax_rate
+msgid "Rate %"
+msgstr "Tipo %"
+
+#. module: doccraft_ai
+#: model:ir.model.fields.selection,name:doccraft_ai.selection__doccraft_ai_log__feature__read
+msgid "Read a document"
+msgstr "Leer un documento"
+
+#. module: doccraft_ai
+#: model_terms:ir.ui.view,arch_db:doccraft_ai.doccraft_document_view_form
+msgid "Read again"
+msgstr "Volver a leer"
+
+#. module: doccraft_ai
+#: model:ir.ui.menu,name:doccraft_ai.menu_doccraft_account_upload
+msgid "Read bills with AI"
+msgstr "Leer facturas con IA"
+
+#. module: doccraft_ai
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document__read_by
+msgid "Read by"
+msgstr "Leído por"
+
+#. module: doccraft_ai
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document__read_date
+msgid "Read on"
+msgstr "Leído el"
+
+#. module: doccraft_ai
+#: model_terms:ir.ui.view,arch_db:doccraft_ai.doccraft_document_view_form
+msgid ""
+"Read the document again? Your corrections on this screen are replaced by the"
+" new reading."
+msgstr ""
+"¿Volver a leer el documento? Sus correcciones en esta pantalla se "
+"reemplazarán por la nueva lectura."
+
+#. module: doccraft_ai
+#: model:ir.actions.server,name:doccraft_ai.action_doccraft_bulk_read
+#: model_terms:ir.ui.view,arch_db:doccraft_ai.doccraft_document_view_form
+#: model_terms:ir.ui.view,arch_db:doccraft_ai.doccraft_upload_view_form
+msgid "Read with AI"
+msgstr "Leer con IA"
+
+#. module: doccraft_ai
+#: model_terms:ir.ui.view,arch_db:doccraft_ai.doccraft_document_view_form
+msgid "Reading"
+msgstr "Lectura"
+
+#. module: doccraft_ai
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document__read_seconds
+msgid "Reading time"
+msgstr "Tiempo de lectura"
+
+#. module: doccraft_ai
+#: model:ir.model.fields.selection,name:doccraft_ai.selection__doccraft_document__check_state__ok
+#: model_terms:ir.ui.view,arch_db:doccraft_ai.doccraft_document_view_form
+#: model_terms:ir.ui.view,arch_db:doccraft_ai.doccraft_document_view_search
+msgid "Ready"
+msgstr "Listo"
+
+#. module: doccraft_ai
+#. odoo-python
+#: code:addons/doccraft_ai/models/doccraft_document.py:0
+#: model:ir.model.fields.selection,name:doccraft_ai.selection__doccraft_document__doc_type__receipt
+msgid "Receipt"
+msgstr "Ticket"
+
+#. module: doccraft_ai
+#: model_terms:ir.ui.view,arch_db:doccraft_ai.doccraft_document_view_search
+msgid "Receipts"
+msgstr "Tickets"
+
+#. module: doccraft_ai
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_settings__receipts
+msgid "Receipts become"
+msgstr "Los tickets se convierten en"
+
+#. module: doccraft_ai
+#: model_terms:ir.ui.view,arch_db:doccraft_ai.doccraft_document_view_list
+#: model_terms:ir.ui.view,arch_db:doccraft_ai.doccraft_document_view_search
+msgid "Received"
+msgstr "Recibido"
+
+#. module: doccraft_ai
+#: model_terms:ir.ui.view,arch_db:doccraft_ai.doccraft_document_view_search
+msgid "Received by email"
+msgstr "Recibido por correo"
+
+#. module: doccraft_ai
+#: model_terms:ir.ui.view,arch_db:doccraft_ai.doccraft_document_view_form
+msgid "Received on"
+msgstr "Recibido el"
+
+#. module: doccraft_ai
+#. odoo-python
+#: code:addons/doccraft_ai/models/doccraft_document.py:0
+msgid "Recorded as %s."
+msgstr "Registrado como %s."
+
+#. module: doccraft_ai
+#: model_terms:ir.ui.view,arch_db:doccraft_ai.doccraft_settings_view_form
+msgid "Recording"
+msgstr "Registro"
+
+#. module: doccraft_ai
+#. odoo-python
+#: code:addons/doccraft_ai/models/doccraft_document.py:0
+msgid "Reference"
+msgstr "Referencia"
+
+#. module: doccraft_ai
+#: model_terms:ir.ui.view,arch_db:doccraft_ai.doccraft_settings_view_form
+msgid ""
+"Remove the saved key? Documents are not read until a new key is entered."
+msgstr ""
+"¿Eliminar la clave guardada? Los documentos no se leerán hasta que se "
+"introduzca una nueva clave."
+
+#. module: doccraft_ai
+#: model:ir.ui.menu,name:doccraft_ai.menu_doccraft_reporting
+msgid "Reporting"
+msgstr "Informes"
+
+#. module: doccraft_ai
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_settings__requests_today
+msgid "Requests Today"
+msgstr "Solicitudes de hoy"
+
+#. module: doccraft_ai
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document__res_id
+msgid "Res"
+msgstr "ID relacionado"
+
+#. module: doccraft_ai
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document__res_model
+msgid "Res Model"
+msgstr "Modelo relacionado"
+
+#. module: doccraft_ai
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document__activity_user_id
+msgid "Responsible User"
+msgstr "Usuario responsable"
+
+#. module: doccraft_ai
+#: model_terms:ir.ui.view,arch_db:doccraft_ai.doccraft_document_view_form
+msgid "Restore"
+msgstr "Restaurar"
+
+#. module: doccraft_ai
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "Error de entrega del SMS"
+
+#. module: doccraft_ai
+#: model:ir.model.fields.selection,name:doccraft_ai.selection__doccraft_document__target__sale
+msgid "Sales quotation"
+msgstr "Presupuesto de venta"
+
+#. module: doccraft_ai
+#: model:ir.model.fields.selection,name:doccraft_ai.selection__doccraft_document__source__sample
+msgid "Sample"
+msgstr "Ejemplo"
+
+#. module: doccraft_ai
+#. odoo-python
+#: code:addons/doccraft_ai/models/doccraft_document.py:0
+msgid "Sample (read in advance)"
+msgstr "Ejemplo (leído de antemano)"
+
+#. module: doccraft_ai
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document__sample_code
+msgid "Sample Code"
+msgstr "Código del ejemplo"
+
+#. module: doccraft_ai
+#: model_terms:ir.ui.view,arch_db:doccraft_ai.doccraft_settings_view_form
+msgid "Save"
+msgstr "Guardar"
+
+#. module: doccraft_ai
+#: model_terms:ir.ui.view,arch_db:doccraft_ai.doccraft_settings_view_form
+msgid "Save and test the connection"
+msgstr "Guardar y probar la conexión"
+
+#. module: doccraft_ai
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_settings__key_hint
+msgid "Saved API key"
+msgstr "Clave API guardada"
+
+#. module: doccraft_ai
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_ai_log__duration
+msgid "Seconds"
+msgstr "Segundos"
+
+#. module: doccraft_ai
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document_line__sequence
+msgid "Sequence"
+msgstr "Secuencia"
+
+#. module: doccraft_ai
+#. odoo-python
+#: code:addons/doccraft_ai/models/doccraft_settings.py:0
+#: model:ir.actions.server,name:doccraft_ai.action_doccraft_settings
+#: model:ir.ui.menu,name:doccraft_ai.menu_doccraft_settings
+msgid "Settings"
+msgstr "Ajustes"
+
+#. module: doccraft_ai
+#. odoo-python
+#: code:addons/doccraft_ai/models/doccraft_settings.py:0
+msgid "Settings saved"
+msgstr "Ajustes guardados"
+
+#. module: doccraft_ai
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document__source
+msgid "Source"
+msgstr "Origen"
+
+#. module: doccraft_ai
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document__state
+msgid "State"
+msgstr "Estado"
+
+#. module: doccraft_ai
+#: model_terms:ir.ui.view,arch_db:doccraft_ai.doccraft_document_view_search
+msgid "Status"
+msgstr "Estado"
+
+#. module: doccraft_ai
+#: model:ir.model.fields,help:doccraft_ai.field_doccraft_document__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+"Estado basado en actividades\n"
+"Vencida: la fecha límite ya pasó\n"
+"Hoy: la fecha de la actividad es hoy\n"
+"Planificada: actividades futuras."
+
+#. module: doccraft_ai
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document__issuer_street
+msgid "Street"
+msgstr "Calle"
+
+#. module: doccraft_ai
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document__amount_untaxed
+#: model_terms:ir.ui.view,arch_db:doccraft_ai.doccraft_document_view_form
+msgid "Subtotal"
+msgstr "Subtotal"
+
+#. module: doccraft_ai
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_ai_log__success
+msgid "Success"
+msgstr "Éxito"
+
+#. module: doccraft_ai
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document__summary
+msgid "Summary"
+msgstr "Resumen"
+
+#. module: doccraft_ai
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document__amount_tax
+#: model_terms:ir.ui.view,arch_db:doccraft_ai.doccraft_document_view_form
+msgid "Tax"
+msgstr "Impuesto"
+
+#. module: doccraft_ai
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document__issuer_vat
+msgid "Tax ID"
+msgstr "NIF"
+
+#. module: doccraft_ai
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document__tax_use
+msgid "Tax Use"
+msgstr "Uso del impuesto"
+
+#. module: doccraft_ai
+#: model:ir.model.fields,help:doccraft_ai.field_doccraft_document_line__tax_rate
+msgid "Tax rate printed on the document."
+msgstr "Tipo impositivo impreso en el documento."
+
+#. module: doccraft_ai
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document_line__tax_ids
+msgid "Taxes"
+msgstr "Impuestos"
+
+#. module: doccraft_ai
+#. odoo-python
+#: code:addons/doccraft_ai/models/doccraft_document.py:0
+msgid "Taxes found for every line: %s."
+msgstr "Impuestos encontrados para cada línea: %s."
+
+#. module: doccraft_ai
+#. odoo-python
+#: code:addons/doccraft_ai/models/doccraft_document.py:0
+msgid "The AI was unsure about: %s. Compare with the document."
+msgstr "La IA no estaba segura de: %s. Compare con el documento."
+
+#. module: doccraft_ai
+#. odoo-python
+#: code:addons/doccraft_ai/models/doccraft_document.py:0
+msgid "The bank account matches the one known for this vendor."
+msgstr "La cuenta bancaria coincide con la conocida de este proveedor."
+
+#. module: doccraft_ai
+#. odoo-python
+#: code:addons/doccraft_ai/models/doccraft_document.py:0
+msgid ""
+"The bank account on the document (%s) is not one of this vendor's known "
+"accounts. Confirm it with the vendor before paying: changed bank details are"
+" a common fraud."
+msgstr ""
+"La cuenta bancaria del documento (%s) no es una de las cuentas conocidas de "
+"este proveedor. Confírmela con él antes de pagar: el cambio de datos "
+"bancarios es un fraude habitual."
+
+#. module: doccraft_ai
+#. odoo-python
+#: code:addons/doccraft_ai/models/doccraft_document.py:0
+msgid "The currency %s is not active: activate it in the accounting settings."
+msgstr "La moneda %s no está activa: actívela en los ajustes de contabilidad."
+
+#. module: doccraft_ai
+#. odoo-python
+#: code:addons/doccraft_ai/models/doccraft_document.py:0
+msgid "The currency %s is unknown in Odoo."
+msgstr "La moneda %s es desconocida en Odoo."
+
+#. module: doccraft_ai
+#. odoo-python
+#: code:addons/doccraft_ai/models/doccraft_document.py:0
+msgid "The date is in the future: %s."
+msgstr "La fecha está en el futuro: %s."
+
+#. module: doccraft_ai
+#. odoo-python
+#: code:addons/doccraft_ai/models/doccraft_document.py:0
+msgid "The document has no lines."
+msgstr "El documento no tiene líneas."
+
+#. module: doccraft_ai
+#. odoo-python
+#: code:addons/doccraft_ai/models/doccraft_document.py:0
+msgid ""
+"The document is addressed to %(name)s (tax ID %(vat)s), not to your company."
+msgstr "El documento está dirigido a %(name)s (NIF %(vat)s), no a su empresa."
+
+#. module: doccraft_ai
+#: model_terms:ir.ui.view,arch_db:doccraft_ai.doccraft_settings_view_form
+msgid ""
+"The document's file goes to the provider you choose, with your company's name and tax ID so the\n"
+"                                AI knows who received it. No other record of your database is sent: vendors, products, taxes and\n"
+"                                accounts are matched inside Odoo. The key stays on the server and is never sent to browsers."
+msgstr ""
+"El archivo del documento se envía al proveedor que elija, con el nombre y el"
+" NIF de su empresa para que la IA sepa quién lo recibió. No se envía ningún "
+"otro registro de su base de datos: proveedores, productos, impuestos y "
+"cuentas se asocian dentro de Odoo. La clave permanece en el servidor y nunca"
+" se envía a los navegadores."
+
+#. module: doccraft_ai
+#. odoo-python
+#: code:addons/doccraft_ai/models/doccraft_document.py:0
+msgid "The due date is before the document's date."
+msgstr "La fecha de vencimiento es anterior a la fecha del documento."
+
+#. module: doccraft_ai
+#. odoo-python
+#: code:addons/doccraft_ai/models/doccraft_document.py:0
+msgid "The email had no PDF or picture to read."
+msgstr "El correo no tenía ningún PDF ni imagen que leer."
+
+#. module: doccraft_ai
+#. odoo-python
+#: code:addons/doccraft_ai/models/doccraft_document.py:0
+msgid "The lines add up to %(lines)s, the document's subtotal is %(doc)s."
+msgstr "Las líneas suman %(lines)s, el subtotal del documento es %(doc)s."
+
+#. module: doccraft_ai
+#. odoo-python
+#: code:addons/doccraft_ai/models/doccraft_document.py:0
+msgid "The lines add up to the subtotal (%s)."
+msgstr "Las líneas suman el subtotal (%s)."
+
+#. module: doccraft_ai
+#. odoo-python
+#: code:addons/doccraft_ai/models/doccraft_ai.py:0
+msgid "The provider answered, but not as expected."
+msgstr "El proveedor respondió, pero no como se esperaba."
+
+#. module: doccraft_ai
+#. odoo-python
+#: code:addons/doccraft_ai/models/doccraft_document.py:0
+msgid "The record created from this document was deleted."
+msgstr "El registro creado a partir de este documento se eliminó."
+
+#. module: doccraft_ai
+#. odoo-python
+#: code:addons/doccraft_ai/models/doccraft_document.py:0
+msgid "The same file was uploaded before: %s."
+msgstr "El mismo archivo ya se subió: %s."
+
+#. module: doccraft_ai
+#. odoo-python
+#: code:addons/doccraft_ai/models/doccraft_document.py:0
+msgid "The sample's answer is missing."
+msgstr "Falta la respuesta del ejemplo."
+
+#. module: doccraft_ai
+#. odoo-python
+#: code:addons/doccraft_ai/models/doccraft_document.py:0
+msgid "The tax ID %s was refused by Odoo and left out."
+msgstr "Odoo rechazó el NIF %s y no se incluyó."
+
+#. module: doccraft_ai
+#. odoo-python
+#: code:addons/doccraft_ai/models/doccraft_document.py:0
+msgid ""
+"The tax ID on the document (%(doc)s) differs from the contact's "
+"(%(contact)s)."
+msgstr ""
+"El NIF del documento (%(doc)s) difiere del del contacto (%(contact)s)."
+
+#. module: doccraft_ai
+#: model:ir.model.fields,help:doccraft_ai.field_doccraft_document__partner_id
+msgid ""
+"The vendor (bills, receipts, quotations) or the customer (customer orders)."
+msgstr ""
+"El proveedor (facturas, tickets, presupuestos) o el cliente (pedidos de "
+"clientes)."
+
+#. module: doccraft_ai
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document__recipient_vat
+msgid "Their tax ID"
+msgstr "Su NIF"
+
+#. module: doccraft_ai
+#. odoo-python
+#: code:addons/doccraft_ai/models/doccraft_document.py:0
+msgid ""
+"This document was issued by your own company: it is not a %s's document."
+msgstr ""
+"Este documento lo emitió su propia empresa: no es un documento de un %s."
+
+#. module: doccraft_ai
+#. odoo-python
+#: code:addons/doccraft_ai/models/doccraft_document.py:0
+msgid "This file"
+msgstr "Este archivo"
+
+#. module: doccraft_ai
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document__thumbnail
+msgid "Thumbnail"
+msgstr "Miniatura"
+
+#. module: doccraft_ai
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_settings__title
+msgid "Title"
+msgstr "Título"
+
+#. module: doccraft_ai
+#: model:ir.model.fields.selection,name:doccraft_ai.selection__doccraft_document__check_state__warning
+#: model_terms:ir.ui.view,arch_db:doccraft_ai.doccraft_document_view_form
+msgid "To check"
+msgstr "Por comprobar"
+
+#. module: doccraft_ai
+#: model:ir.model.fields.selection,name:doccraft_ai.selection__doccraft_document__check_state__error
+#: model_terms:ir.ui.view,arch_db:doccraft_ai.doccraft_document_view_form
+msgid "To fix"
+msgstr "Por corregir"
+
+#. module: doccraft_ai
+#: model:ir.model.fields.selection,name:doccraft_ai.selection__doccraft_document__state__new
+#: model_terms:ir.ui.view,arch_db:doccraft_ai.doccraft_document_view_search
+msgid "To read"
+msgstr "Por leer"
+
+#. module: doccraft_ai
+#: model:ir.model.fields.selection,name:doccraft_ai.selection__doccraft_document__state__review
+#: model_terms:ir.ui.view,arch_db:doccraft_ai.doccraft_document_view_search
+msgid "To review"
+msgstr "Por revisar"
+
+#. module: doccraft_ai
+#. odoo-python
+#: code:addons/doccraft_ai/models/doccraft_ai.py:0
+msgid ""
+"Today's limit of %s documents read by AI is reached. It resets tomorrow; an "
+"administrator can raise it in the settings."
+msgstr ""
+"Se alcanzó el límite diario de %s documentos leídos por la IA. Se restablece"
+" mañana; un administrador puede aumentarlo en los ajustes."
+
+#. module: doccraft_ai
+#. odoo-python
+#: code:addons/doccraft_ai/models/doccraft_document.py:0
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document__amount_total
+#: model_terms:ir.ui.view,arch_db:doccraft_ai.doccraft_document_view_form
+#: model_terms:ir.ui.view,arch_db:doccraft_ai.doccraft_document_view_list
+msgid "Total"
+msgstr "Total"
+
+#. module: doccraft_ai
+#: model:ir.actions.server,name:doccraft_ai.action_doccraft_samples
+#: model_terms:ir.ui.view,arch_db:doccraft_ai.doccraft_upload_view_form
+msgid "Try three samples"
+msgstr "Probar tres ejemplos"
+
+#. module: doccraft_ai
+#: model:ir.model.fields,help:doccraft_ai.field_doccraft_document__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "Tipo de la actividad de excepción en el registro."
+
+#. module: doccraft_ai
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document_line__unit
+msgid "Unit"
+msgstr "Unidad"
+
+#. module: doccraft_ai
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document_line__price_unit
+msgid "Unit price"
+msgstr "Precio unitario"
+
+#. module: doccraft_ai
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document__uncertain
+msgid "Unsure about"
+msgstr "Dudas sobre"
+
+#. module: doccraft_ai
+#: model:ir.model.fields.selection,name:doccraft_ai.selection__doccraft_document__source__upload
+#: model:ir.ui.menu,name:doccraft_ai.menu_doccraft_upload
+msgid "Upload"
+msgstr "Subir"
+
+#. module: doccraft_ai
+#: model:ir.actions.act_window,name:doccraft_ai.action_doccraft_upload
+#: model_terms:ir.ui.view,arch_db:doccraft_ai.doccraft_upload_view_form
+msgid "Upload documents"
+msgstr "Subir documentos"
+
+#. module: doccraft_ai
+#: model:ir.model,name:doccraft_ai.model_doccraft_upload
+msgid "Upload documents for DocCraft AI"
+msgstr "Subir documentos a DocCraft AI"
+
+#. module: doccraft_ai
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document__user_id
+#: model_terms:ir.ui.view,arch_db:doccraft_ai.doccraft_document_view_search
+msgid "Uploaded by"
+msgstr "Subido por"
+
+#. module: doccraft_ai
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_ai_log__user_id
+msgid "User"
+msgstr "Usuario"
+
+#. module: doccraft_ai
+#: model:ir.model.fields.selection,name:doccraft_ai.selection__doccraft_document__doc_type__vendor_bill
+#: model:ir.model.fields.selection,name:doccraft_ai.selection__doccraft_document__target__in_invoice
+msgid "Vendor bill"
+msgstr "Factura de proveedor"
+
+#. module: doccraft_ai
+#: model:ir.model.fields.selection,name:doccraft_ai.selection__doccraft_settings__receipts__bill
+msgid "Vendor bills"
+msgstr "Facturas de proveedor"
+
+#. module: doccraft_ai
+#: model:ir.model.fields.selection,name:doccraft_ai.selection__doccraft_document__target__in_refund
+msgid "Vendor credit note"
+msgstr "Nota de crédito de proveedor"
+
+#. module: doccraft_ai
+#: model:ir.model.fields.selection,name:doccraft_ai.selection__doccraft_document__doc_type__vendor_quote
+msgid "Vendor quotation"
+msgstr "Presupuesto de proveedor"
+
+#. module: doccraft_ai
+#. odoo-python
+#: code:addons/doccraft_ai/models/doccraft_document.py:0
+msgid "Vendor's code"
+msgstr "Código del proveedor"
+
+#. module: doccraft_ai
+#: model_terms:ir.ui.view,arch_db:doccraft_ai.doccraft_settings_view_form
+msgid ""
+"Vendors and colleagues email PDFs or photos to this address; DocCraft AI reads every attachment.\n"
+"                                Incoming email must be configured in Odoo."
+msgstr ""
+"Proveedores y compañeros envían PDF o fotos a esta dirección; DocCraft AI "
+"lee cada adjunto. El correo entrante debe estar configurado en Odoo."
+
+#. module: doccraft_ai
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document__issuer_website
+msgid "Website"
+msgstr "Sitio web"
+
+#. module: doccraft_ai
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document__website_message_ids
+msgid "Website Messages"
+msgstr "Mensajes del sitio web"
+
+#. module: doccraft_ai
+#: model:ir.model.fields,help:doccraft_ai.field_doccraft_document__website_message_ids
+msgid "Website communication history"
+msgstr "Historial de comunicación del sitio web"
+
+#. module: doccraft_ai
+#: model:ir.model.fields,help:doccraft_ai.field_doccraft_settings__auto_create
+msgid ""
+"When every check passes, create the draft bill, expense or order straight "
+"away. Nothing is ever posted or confirmed automatically."
+msgstr ""
+"Cuando todas las comprobaciones se superan, crear de inmediato la factura, "
+"el gasto o el pedido en borrador. Nunca se publica ni se confirma nada "
+"automáticamente."
+
+#. module: doccraft_ai
+#. odoo-python
+#: code:addons/doccraft_ai/models/doccraft_document.py:0
+msgid ""
+"With taxes, Odoo's total is %(odoo)s, the document's %(doc)s: a rounding "
+"difference you can adjust on the tax line."
+msgstr ""
+"Con impuestos, el total de Odoo es %(odoo)s y el del documento %(doc)s: una "
+"diferencia de redondeo que puede ajustar en la línea de impuesto."
+
+#. module: doccraft_ai
+#. odoo-python
+#: code:addons/doccraft_ai/models/doccraft_document.py:0
+msgid "With taxes, Odoo's total matches the document: %s."
+msgstr "Con impuestos, el total de Odoo coincide con el documento: %s."
+
+#. module: doccraft_ai
+#. odoo-python
+#: code:addons/doccraft_ai/models/doccraft_document.py:0
+msgid "With taxes, Odoo's total would be %(odoo)s; the document says %(doc)s."
+msgstr ""
+"Con impuestos, el total de Odoo sería %(odoo)s; el documento indica %(doc)s."
+
+#. module: doccraft_ai
+#. odoo-python
+#: code:addons/doccraft_ai/models/doccraft_document.py:0
+msgid "Your user is not linked to an employee: expenses need one."
+msgstr "Su usuario no está vinculado a un empleado: los gastos lo necesitan."
+
+#. module: doccraft_ai
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document__issuer_zip
+msgid "ZIP"
+msgstr "C.P."
+
+#. module: doccraft_ai
+#. odoo-python
+#: code:addons/doccraft_ai/models/doccraft_document.py:0
+msgid "a document"
+msgstr "un documento"
+
+#. module: doccraft_ai
+#. odoo-python
+#: code:addons/doccraft_ai/models/doccraft_document.py:0
+msgid "bank account"
+msgstr "cuenta bancaria"
+
+#. module: doccraft_ai
+#: model_terms:ir.ui.view,arch_db:doccraft_ai.doccraft_settings_view_form
+msgid "bills"
+msgstr "bills"
+
+#. module: doccraft_ai
+#. odoo-python
+#: code:addons/doccraft_ai/models/doccraft_document.py:0
+msgid "created from the document"
+msgstr "creado a partir del documento"
+
+#. module: doccraft_ai
+#. odoo-python
+#: code:addons/doccraft_ai/models/doccraft_document.py:0
+msgid "customer"
+msgstr "cliente"
+
+#. module: doccraft_ai
+#: model_terms:ir.ui.view,arch_db:doccraft_ai.doccraft_settings_view_form
+msgid "documents read so far,"
+msgstr "documentos leídos hasta ahora,"
+
+#. module: doccraft_ai
+#. odoo-python
+#: code:addons/doccraft_ai/models/doccraft_document.py:0
+msgid "email domain"
+msgstr "dominio de correo"
+
+#. module: doccraft_ai
+#: model_terms:ir.ui.view,arch_db:doccraft_ai.doccraft_settings_view_form
+msgid "https://... (optional)"
+msgstr "https://... (opcional)"
+
+#. module: doccraft_ai
+#. odoo-python
+#: code:addons/doccraft_ai/models/doccraft_document.py:0
+msgid "name"
+msgstr "nombre"
+
+#. module: doccraft_ai
+#. odoo-python
+#: code:addons/doccraft_ai/models/doccraft_document.py:0
+msgid "purchase"
+msgstr "compra"
+
+#. module: doccraft_ai
+#. odoo-python
+#: code:addons/doccraft_ai/models/doccraft_document.py:0
+msgid "sales"
+msgstr "venta"
+
+#. module: doccraft_ai
+#. odoo-python
+#: code:addons/doccraft_ai/models/doccraft_document.py:0
+msgid "similar name"
+msgstr "nombre similar"
+
+#. module: doccraft_ai
+#. odoo-python
+#: code:addons/doccraft_ai/models/doccraft_document.py:0
+msgid "tax ID"
+msgstr "NIF"
+
+#. module: doccraft_ai
+#: model_terms:ir.ui.view,arch_db:doccraft_ai.doccraft_settings_view_form
+msgid "today."
+msgstr "hoy."
+
+#. module: doccraft_ai
+#. odoo-python
+#: code:addons/doccraft_ai/models/doccraft_document.py:0
+msgid "vendor"
+msgstr "proveedor"
+
+#. module: doccraft_ai
+#. odoo-python
+#: code:addons/doccraft_ai/models/doccraft_document.py:0
+msgid "you"
+msgstr "usted"
