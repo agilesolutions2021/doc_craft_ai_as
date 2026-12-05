@@ -10,7 +10,7 @@
     "author": "Agile Solutions",
     "website": "https://agileitsolution.com",
     "support": "apps@agileitsolution.com",
-    "price": 199.00,
+    "price": 145.00,
     "currency": "USD",
     "images": ["static/description/banner.png"],
     "depends": ["account", "mail"],
