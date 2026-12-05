@@ -7,56 +7,48 @@
         <field name="arch" type="xml">
             <form string="Document" class="o_doccraft_form">
                 <header>
-                    <button name="action_read" string="Read with AI" type="object" class="btn-primary" icon="fa-magic"
-                            invisible="state != 'new'"/>
-                    <button name="action_create" string="Create the bill" type="object" class="btn-primary" icon="fa-check"
-                            invisible="state != 'review' or target != 'in_invoice'"/>
-                    <button name="action_create" string="Create the credit note" type="object" class="btn-primary" icon="fa-check"
-                            invisible="state != 'review' or target != 'in_refund'"/>
-                    <button name="action_create" string="Create the expense" type="object" class="btn-primary" icon="fa-check"
-                            invisible="state != 'review' or target != 'expense'"/>
-                    <button name="action_create" string="Create the quotation" type="object" class="btn-primary" icon="fa-check"
-                            invisible="state != 'review' or target != 'sale'"/>
-                    <button name="action_create" string="Create the purchase order" type="object" class="btn-primary" icon="fa-check"
-                            invisible="state != 'review' or target != 'purchase'"/>
-                    <button name="action_create_partner" string="Create the contact" type="object"
-                            invisible="state != 'review' or partner_id or not issuer_name"/>
-                    <button name="action_create_products" string="Create missing products" type="object"
-                            invisible="state != 'review' or target not in ('sale', 'purchase')"/>
-                    <button name="action_open_result" string="Open the record" type="object" class="btn-primary"
-                            invisible="state != 'done'"/>
+                    <button name="action_read" string="Read with AI" type="object" class="btn-primary" icon="fa-magic" attrs="{'invisible': [('state', '!=', 'new')]}"/>
+                    <button name="action_create" string="Create the bill" type="object" class="btn-primary" icon="fa-check" attrs="{'invisible': ['|', ('state', '!=', 'review'), ('target', '!=', 'in_invoice')]}"/>
+                    <button name="action_create" string="Create the credit note" type="object" class="btn-primary" icon="fa-check" attrs="{'invisible': ['|', ('state', '!=', 'review'), ('target', '!=', 'in_refund')]}"/>
+                    <button name="action_create" string="Create the expense" type="object" class="btn-primary" icon="fa-check" attrs="{'invisible': ['|', ('state', '!=', 'review'), ('target', '!=', 'expense')]}"/>
+                    <button name="action_create" string="Create the quotation" type="object" class="btn-primary" icon="fa-check" attrs="{'invisible': ['|', ('state', '!=', 'review'), ('target', '!=', 'sale')]}"/>
+                    <button name="action_create" string="Create the purchase order" type="object" class="btn-primary" icon="fa-check" attrs="{'invisible': ['|', ('state', '!=', 'review'), ('target', '!=', 'purchase')]}"/>
+                    <button name="action_create_partner" string="Create the contact" type="object" attrs="{'invisible': ['|', '|', ('state', '!=', 'review'), ('partner_id', '!=', False), ('issuer_name', '=', False)]}"/>
+                    <button name="action_create_products" string="Create missing products" type="object" attrs="{'invisible': ['|', ('state', '!=', 'review'), ('target', 'not in', ['sale', 'purchase'])]}"/>
+                    <button name="action_open_result" string="Open the record" type="object" class="btn-primary" attrs="{'invisible': [('state', '!=', 'done')]}"/>
                     <button name="action_read_again" string="Read again" type="object" icon="fa-refresh"
-                            invisible="state not in ('review', 'error')"
-                            confirm="Read the document again? Your corrections on this screen are replaced by the new reading."/>
-                    <button name="action_reset" string="Restore" type="object" invisible="state != 'cancel'"/>
-                    <button name="action_cancel" string="Cancel" type="object" invisible="state in ('done', 'cancel')"/>
+                           
+                            confirm="Read the document again? Your corrections on this screen are replaced by the new reading." attrs="{'invisible': [('state', 'not in', ['review', 'error'])]}"/>
+                    <button name="action_reset" string="Restore" type="object" attrs="{'invisible': [('state', '!=', 'cancel')]}"/>
+                    <button name="action_cancel" string="Cancel" type="object" attrs="{'invisible': [('state', 'in', ['done', 'cancel'])]}"/>
                     <field name="state" widget="statusbar" statusbar_visible="new,review,done"/>
+                    <field name="check_state" invisible="1"/>
+                    <field name="my_check_state" invisible="1"/>
+                    <field name="summary" invisible="1"/>
+                    <field name="company_id" invisible="1"/>
                 </header>
-                <div class="alert alert-danger mb-0" role="alert" invisible="state != 'error'">
+                <div class="alert alert-danger mb-0" role="alert" attrs="{'invisible': [('state', '!=', 'error')]}">
                     <strong>Not read: </strong><field name="error" class="d-inline"/>
                 </div>
-                <div class="alert alert-success mb-0" role="status" invisible="state != 'done'">
+                <div class="alert alert-success mb-0" role="status" attrs="{'invisible': [('state', '!=', 'done')]}">
                     <i class="fa fa-check-circle me-1"/> Recorded as <field name="result_name" class="d-inline fw-bold"/>.
                 </div>
-                <div class="alert alert-info mb-0" role="status" invisible="state != 'review'">
+                <div class="alert alert-info mb-0" role="status" attrs="{'invisible': [('state', '!=', 'review')]}">
                     <strong>Next:</strong> compare the fields with the document beside them and fix anything marked in
                     red. In <strong>Create as</strong>, choose what to create: a vendor bill, a credit note, an expense, a
                     sales quotation or a purchase order. Then press the <strong>Create</strong> button at the top.
                 </div>
                 <sheet>
-                    <widget name="web_ribbon" title="Ready" bg_color="text-bg-success"
-                            invisible="state != 'review' or my_check_state != 'ok'"/>
-                    <widget name="web_ribbon" title="To check" bg_color="text-bg-warning"
-                            invisible="state != 'review' or my_check_state != 'warning'"/>
-                    <widget name="web_ribbon" title="To fix" bg_color="text-bg-danger"
-                            invisible="state != 'review' or my_check_state != 'error'"/>
+                    <widget name="web_ribbon" title="Ready" bg_color="bg-success" attrs="{'invisible': ['|', ('state', '!=', 'review'), ('my_check_state', '!=', 'ok')]}"/>
+                    <widget name="web_ribbon" title="To check" bg_color="bg-warning" attrs="{'invisible': ['|', ('state', '!=', 'review'), ('my_check_state', '!=', 'warning')]}"/>
+                    <widget name="web_ribbon" title="To fix" bg_color="bg-danger" attrs="{'invisible': ['|', ('state', '!=', 'review'), ('my_check_state', '!=', 'error')]}"/>
                     <div class="oe_title">
                         <h2><field name="name" readonly="1"/></h2>
-                        <div class="text-muted" invisible="not summary"><field name="summary" readonly="1"/></div>
+                        <div class="text-muted" attrs="{'invisible': [('summary', '=', False)]}"><field name="summary" readonly="1"/></div>
                     </div>
                     <div class="row">
                         <div class="col-12 col-lg-6">
-                            <div invisible="not checks_html" class="border rounded p-3 mb-3 o_doccraft_checks">
+                            <div class="border rounded p-3 mb-3 o_doccraft_checks" attrs="{'invisible': [('checks_html', '=', False)]}">
                                 <div class="d-flex justify-content-between mb-2">
                                     <strong>Checks</strong>
                                     <field name="check_summary" class="text-muted"/>
@@ -64,33 +56,31 @@
                                 <field name="checks_html" nolabel="1"/>
                             </div>
                             <group string="Document">
-                                <field name="doc_type" readonly="state in ('done', 'cancel')"/>
-                                <field name="target" readonly="state in ('done', 'cancel')" required="state == 'review'"/>
-                                <field name="partner_id" readonly="state in ('done', 'cancel')"
-                                       placeholder="Choose or create the contact"/>
-                                <field name="partner_match" invisible="not partner_id"/>
-                                <field name="issuer_name" readonly="state in ('done', 'cancel')"/>
-                                <field name="ref" readonly="state in ('done', 'cancel')"/>
-                                <field name="invoice_date" readonly="state in ('done', 'cancel')"/>
-                                <field name="date_due" readonly="state in ('done', 'cancel')"
-                                       invisible="target not in ('in_invoice', 'in_refund')"/>
+                                <field name="doc_type" attrs="{'readonly': [('state', 'in', ['done', 'cancel'])]}"/>
+                                <field name="target" attrs="{'readonly': [('state', 'in', ['done', 'cancel'])], 'required': [('state', '=', 'review')]}"/>
+                                <field name="partner_id"
+                                       placeholder="Choose or create the contact" attrs="{'readonly': [('state', 'in', ['done', 'cancel'])]}"/>
+                                <field name="partner_match" attrs="{'invisible': [('partner_id', '=', False)]}"/>
+                                <field name="issuer_name" attrs="{'readonly': [('state', 'in', ['done', 'cancel'])]}"/>
+                                <field name="ref" attrs="{'readonly': [('state', 'in', ['done', 'cancel'])]}"/>
+                                <field name="invoice_date" attrs="{'readonly': [('state', 'in', ['done', 'cancel'])]}"/>
+                                <field name="date_due" attrs="{'readonly': [('state', 'in', ['done', 'cancel'])], 'invisible': [('target', 'not in', ['in_invoice', 'in_refund'])]}"/>
                                 <label for="currency_id"/>
                                 <div class="o_row">
-                                    <field name="currency_id" readonly="state in ('done', 'cancel')"
-                                           context="{'active_test': False}"/>
+                                    <field name="currency_id"
+                                           context="{'active_test': False}" attrs="{'readonly': [('state', 'in', ['done', 'cancel'])]}"/>
                                     <field name="currency_active" invisible="1"/>
                                     <button name="action_activate_currency" type="object" string="Activate" class="btn-link p-0"
-                                            icon="fa-power-off" groups="account.group_account_manager"
-                                            invisible="currency_active or not currency_id or state != 'review'"/>
+                                            icon="fa-power-off" groups="account.group_account_manager" attrs="{'invisible': ['|', '|', ('currency_active', '!=', False), ('currency_id', '=', False), ('state', '!=', 'review')]}"/>
                                 </div>
-                                <field name="order_reference" readonly="state in ('done', 'cancel')" invisible="not order_reference"/>
-                                <field name="company_id" groups="base.group_multi_company" readonly="state != 'new'"/>
+                                <field name="order_reference" attrs="{'readonly': [('state', 'in', ['done', 'cancel'])], 'invisible': [('order_reference', '=', False)]}"/>
+                                <field name="company_id" groups="base.group_multi_company" attrs="{'readonly': [('state', '!=', 'new')]}"/>
                             </group>
                             <group string="Amounts">
                                 <group>
-                                    <field name="amount_untaxed" string="Subtotal" readonly="state in ('done', 'cancel')"/>
-                                    <field name="amount_tax" string="Tax" readonly="state in ('done', 'cancel')"/>
-                                    <field name="amount_total" string="Total" readonly="state in ('done', 'cancel')" class="fw-bold"/>
+                                    <field name="amount_untaxed" string="Subtotal" attrs="{'readonly': [('state', 'in', ['done', 'cancel'])]}"/>
+                                    <field name="amount_tax" string="Tax" attrs="{'readonly': [('state', 'in', ['done', 'cancel'])]}"/>
+                                    <field name="amount_total" string="Total" class="fw-bold" attrs="{'readonly': [('state', 'in', ['done', 'cancel'])]}"/>
                                 </group>
                                 <group>
                                     <field name="lines_untaxed" string="Lines" />
@@ -100,18 +90,19 @@
                         </div>
                         <div class="col-12 col-lg-6 o_doccraft_preview">
                             <field name="is_pdf" invisible="1"/>
-                            <field name="file" widget="pdf_viewer" invisible="not is_pdf" readonly="1" nolabel="1"/>
-                            <field name="preview_image" widget="image" invisible="is_pdf" readonly="1" nolabel="1"/>
+                            <field name="file" widget="pdf_viewer" readonly="1" nolabel="1" attrs="{'invisible': [('is_pdf', '=', False)]}"/>
+                            <field name="preview_image" widget="image" readonly="1" nolabel="1" attrs="{'invisible': [('is_pdf', '!=', False)]}"/>
                         </div>
                     </div>
                     <notebook>
                         <page string="Lines" name="lines">
                             <field name="tax_use" invisible="1"/>
-                            <field name="line_ids" readonly="state != 'review'">
-                                <list editable="bottom" decoration-warning="not product_id and parent.target in ('sale', 'purchase')">
+                            <field name="target" invisible="1"/>
+                            <field name="line_ids" attrs="{'readonly': [('state', '!=', 'review')]}">
+                                <tree editable="bottom">
                                     <field name="sequence" widget="handle"/>
-                                    <field name="company_id" column_invisible="1"/>
-                                    <field name="currency_id" column_invisible="1"/>
+                                    <field name="company_id" invisible="1"/>
+                                    <field name="currency_id" invisible="1"/>
                                     <field name="product_code" optional="show"/>
                                     <field name="name"/>
                                     <field name="product_id" optional="show"/>
@@ -123,33 +114,32 @@
                                     <field name="tax_rate" optional="show"/>
                                     <field name="tax_ids" widget="many2many_tags" domain="[('type_tax_use', '=', parent.tax_use)]"
                                            options="{'no_create': True}"/>
-                                    <field name="account_id" optional="show" options="{'no_create': True}"
-                                           column_invisible="parent.target not in ('in_invoice', 'in_refund')"/>
+                                    <field name="account_id" optional="show" options="{'no_create': True}" attrs="{'column_invisible': [('parent.target', 'not in', ['in_invoice', 'in_refund'])]}"/>
                                     <field name="price_subtotal" sum="Total"/>
-                                </list>
+                                </tree>
                             </field>
                         </page>
                         <page string="Contact details read" name="issuer">
                             <group>
                                 <group>
-                                    <field name="issuer_name" readonly="state in ('done', 'cancel')"/>
-                                    <field name="issuer_vat" readonly="state in ('done', 'cancel')"/>
-                                    <field name="issuer_email" readonly="state in ('done', 'cancel')"/>
-                                    <field name="issuer_phone" readonly="state in ('done', 'cancel')"/>
-                                    <field name="issuer_website" readonly="state in ('done', 'cancel')"/>
-                                    <field name="issuer_iban" readonly="state in ('done', 'cancel')"/>
+                                    <field name="issuer_name" attrs="{'readonly': [('state', 'in', ['done', 'cancel'])]}"/>
+                                    <field name="issuer_vat" attrs="{'readonly': [('state', 'in', ['done', 'cancel'])]}"/>
+                                    <field name="issuer_email" attrs="{'readonly': [('state', 'in', ['done', 'cancel'])]}"/>
+                                    <field name="issuer_phone" attrs="{'readonly': [('state', 'in', ['done', 'cancel'])]}"/>
+                                    <field name="issuer_website" attrs="{'readonly': [('state', 'in', ['done', 'cancel'])]}"/>
+                                    <field name="issuer_iban" attrs="{'readonly': [('state', 'in', ['done', 'cancel'])]}"/>
                                 </group>
                                 <group>
-                                    <field name="issuer_street" readonly="state in ('done', 'cancel')"/>
-                                    <field name="issuer_zip" readonly="state in ('done', 'cancel')"/>
-                                    <field name="issuer_city" readonly="state in ('done', 'cancel')"/>
-                                    <field name="issuer_country_id" readonly="state in ('done', 'cancel')"/>
-                                    <field name="recipient_name" readonly="state in ('done', 'cancel')"/>
-                                    <field name="recipient_vat" readonly="state in ('done', 'cancel')"/>
+                                    <field name="issuer_street" attrs="{'readonly': [('state', 'in', ['done', 'cancel'])]}"/>
+                                    <field name="issuer_zip" attrs="{'readonly': [('state', 'in', ['done', 'cancel'])]}"/>
+                                    <field name="issuer_city" attrs="{'readonly': [('state', 'in', ['done', 'cancel'])]}"/>
+                                    <field name="issuer_country_id" attrs="{'readonly': [('state', 'in', ['done', 'cancel'])]}"/>
+                                    <field name="recipient_name" attrs="{'readonly': [('state', 'in', ['done', 'cancel'])]}"/>
+                                    <field name="recipient_vat" attrs="{'readonly': [('state', 'in', ['done', 'cancel'])]}"/>
                                 </group>
                                 <group>
-                                    <field name="payment_reference" readonly="state in ('done', 'cancel')"/>
-                                    <field name="payment_terms" readonly="state in ('done', 'cancel')"/>
+                                    <field name="payment_reference" attrs="{'readonly': [('state', 'in', ['done', 'cancel'])]}"/>
+                                    <field name="payment_terms" attrs="{'readonly': [('state', 'in', ['done', 'cancel'])]}"/>
                                     <field name="currency_code" readonly="1"/>
                                     <field name="language" readonly="1"/>
                                 </group>
@@ -161,7 +151,7 @@
                                     <field name="read_by"/>
                                     <field name="read_date"/>
                                     <field name="read_seconds"/>
-                                    <field name="uncertain" invisible="not uncertain"/>
+                                    <field name="uncertain" attrs="{'invisible': [('uncertain', '=', False)]}"/>
                                 </group>
                                 <group>
                                     <field name="source"/>
@@ -171,13 +161,17 @@
                                 </group>
                             </group>
                             <field name="text_layer" groups="account.group_account_manager" readonly="1"
-                                   class="font-monospace small" invisible="not text_layer"/>
+                                   class="font-monospace small" attrs="{'invisible': [('text_layer', '=', False)]}"/>
                             <field name="answer" groups="account.group_account_manager" readonly="1"
-                                   class="font-monospace small" invisible="not answer"/>
+                                   class="font-monospace small" attrs="{'invisible': [('answer', '=', False)]}"/>
                         </page>
                     </notebook>
                 </sheet>
-                <chatter/>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
             </form>
         </field>
     </record>
@@ -186,7 +180,7 @@
         <field name="name">doccraft.document.list</field>
         <field name="model">doccraft.document</field>
         <field name="arch" type="xml">
-            <list string="Documents" decoration-muted="state == 'cancel'" decoration-danger="state == 'error'"
+            <tree string="Documents" decoration-muted="state == 'cancel'" decoration-danger="state == 'error'"
                   create="false" sample="1">
                 <field name="create_date" string="Received" optional="show"/>
                 <field name="name"/>
@@ -195,7 +189,7 @@
                 <field name="target" optional="hide"/>
                 <field name="ref" optional="hide"/>
                 <field name="invoice_date" optional="show"/>
-                <field name="currency_id" column_invisible="1"/>
+                <field name="currency_id" invisible="1"/>
                 <field name="amount_total" sum="Total" optional="show"/>
                 <field name="source" optional="hide"/>
                 <field name="user_id" optional="hide" widget="many2one_avatar_user"/>
@@ -206,7 +200,7 @@
                 <field name="state" widget="badge" decoration-info="state == 'new'" decoration-warning="state == 'review'"
                        decoration-success="state == 'done'" decoration-danger="state == 'error'"/>
                 <field name="result_name" optional="show"/>
-            </list>
+            </tree>
         </field>
     </record>
 
@@ -217,32 +211,34 @@
             <kanban class="o_doccraft_kanban" on_create="doccraft_ai.action_doccraft_upload" quick_create="false" default_group_by="state" group_create="false"
                     group_delete="false" group_edit="false" records_draggable="false" sample="1">
                 <field name="id"/>
+                <field name="thumbnail"/>
+                <field name="amount_total"/>
                 <field name="is_pdf"/>
                 <field name="currency_id"/>
                 <field name="check_state"/>
                 <field name="state"/>
                 <progressbar field="check_state" colors='{"ok": "success", "warning": "warning", "error": "danger"}'/>
                 <templates>
-                    <t t-name="card" class="flex-row">
-                        <aside class="o_doccraft_thumb me-2">
-                            <field name="thumbnail" widget="image" t-if="!record.is_pdf.raw_value" alt="Document"/>
-                            <span t-else="" class="o_doccraft_pdf"><i class="fa fa-file-pdf-o" title="PDF"/></span>
-                        </aside>
-                        <main>
-                            <field name="name" class="fw-bold text-truncate"/>
-                            <field name="summary" class="text-muted small text-truncate"/>
-                            <div class="d-flex justify-content-between align-items-center mt-1">
-                                <field name="doc_type" class="small"/>
-                                <field name="amount_total" class="fw-bold"/>
+                    <t t-name="kanban-box">
+                        <div class="oe_kanban_global_click o_kanban_record_has_image_fill d-flex">
+                            <div class="o_doccraft_thumb me-2 mr-2">
+                                <field name="thumbnail" widget="image" t-if="!record.is_pdf.raw_value" alt="Document"/>
+                                <span t-else="" class="o_doccraft_pdf"><i class="fa fa-file-pdf-o" title="PDF"/></span>
                             </div>
-                            <footer class="pt-1">
-                                <field name="invoice_date" class="small text-muted"/>
-                                <div class="ms-auto">
+                            <div class="flex-grow-1 o_doccraft_card_body" style="min-width: 0;">
+                                <div class="fw-bold font-weight-bold text-truncate"><field name="name"/></div>
+                                <div class="text-muted small text-truncate"><field name="summary"/></div>
+                                <div class="d-flex justify-content-between align-items-center mt-1">
+                                    <span class="small"><field name="doc_type"/></span>
+                                    <strong><field name="amount_total"/></strong>
+                                </div>
+                                <div class="d-flex justify-content-between align-items-center pt-1">
+                                    <span class="small text-muted"><field name="invoice_date"/></span>
                                     <field name="check_state" widget="badge" decoration-success="check_state == 'ok'"
                                            decoration-warning="check_state == 'warning'" decoration-danger="check_state == 'error'"/>
                                 </div>
-                            </footer>
-                        </main>
+                            </div>
+                        </div>
                     </t>
                 </templates>
             </kanban>
@@ -312,7 +308,7 @@
     <record id="action_doccraft_document" model="ir.actions.act_window">
         <field name="name">Documents</field>
         <field name="res_model">doccraft.document</field>
-        <field name="view_mode">kanban,list,form,graph,pivot</field>
+        <field name="view_mode">kanban,tree,form,graph,pivot</field>
         <field name="context">{'search_default_open': 1}</field>
         <field name="help" type="html">
             <p class="o_view_nocontent_smiling_face">Drop your first bill, receipt or order</p>
@@ -325,6 +321,6 @@
     <record id="action_doccraft_document_analysis" model="ir.actions.act_window">
         <field name="name">Documents analysis</field>
         <field name="res_model">doccraft.document</field>
-        <field name="view_mode">graph,pivot,list,form</field>
+        <field name="view_mode">graph,pivot,tree,form</field>
     </record>
 </odoo>

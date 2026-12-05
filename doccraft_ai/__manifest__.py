@@ -4,7 +4,7 @@
     "credit notes and customer orders; AI reads vendor, lines, taxes and totals, checks them and "
     "creates draft bills, expenses and orders. ChatGPT, Claude or Gemini with your own key. "
     "Community and Enterprise, Odoo 14 to 20.",
-    "version": "19.0.1.0.0",
+    "version": "15.0.1.0.0",
     "category": "Accounting/Accounting",
     "license": "Other proprietary",
     "author": "Agile Solutions",

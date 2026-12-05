@@ -1193,7 +1193,7 @@ class DoccraftDocument(models.Model):
             "type": "ir.actions.act_window",
             "name": _("Documents"),
             "res_model": "doccraft.document",
-            "views": [(False, "kanban"), (False, "list"), (False, "form")],
+            "views": [(False, "kanban"), (False, "tree"), (False, "form")],
             "target": "current",
         }
 
