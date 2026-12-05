@@ -76,6 +76,7 @@ class DoccraftDocument(models.Model):
     mimetype = fields.Char(compute="_compute_file_info", store=True)
     is_pdf = fields.Boolean(compute="_compute_file_info", store=True)
     file_hash = fields.Char(compute="_compute_file_info", store=True, index=True)
+    preview_image = fields.Binary(string="Picture", compute="_compute_preview_image")
     thumbnail = fields.Image(compute="_compute_thumbnail", store=True, attachment=True, max_width=320, max_height=320)
 
     # --- the reading ---
@@ -160,6 +161,12 @@ class DoccraftDocument(models.Model):
             doc.mimetype = doc_files.sniff(raw, doc.filename) if raw else False
             doc.is_pdf = doc.mimetype == doc_files.PDF
             doc.file_hash = hashlib.sha1(raw).hexdigest() if raw else False
+
+    @api.depends("file", "is_pdf")
+    def _compute_preview_image(self):
+        # a field of its own: Odoo 14 and 15 show a field once, with one widget
+        for doc in self:
+            doc.preview_image = doc.file if doc.file and not doc.is_pdf else False
 
     @api.depends("file")
     def _compute_thumbnail(self):

@@ -96,7 +96,7 @@
                         <div class="col-12 col-lg-6 o_doccraft_preview">
                             <field name="is_pdf" invisible="1"/>
                             <field name="file" widget="pdf_viewer" invisible="not is_pdf" readonly="1" nolabel="1"/>
-                            <field name="file" widget="image" invisible="is_pdf" readonly="1" nolabel="1"/>
+                            <field name="preview_image" widget="image" invisible="is_pdf" readonly="1" nolabel="1"/>
                         </div>
                     </div>
                     <notebook>
