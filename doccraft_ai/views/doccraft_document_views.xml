@@ -1,0 +1,323 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Review screen: what the AI read next to the document itself -->
+    <record id="doccraft_document_view_form" model="ir.ui.view">
+        <field name="name">doccraft.document.form</field>
+        <field name="model">doccraft.document</field>
+        <field name="arch" type="xml">
+            <form string="Document" class="o_doccraft_form">
+                <header>
+                    <button name="action_read" string="Read with AI" type="object" class="btn-primary" icon="fa-magic"
+                            invisible="state != 'new'"/>
+                    <button name="action_create" string="Create the bill" type="object" class="btn-primary" icon="fa-check"
+                            invisible="state != 'review' or target != 'in_invoice'"/>
+                    <button name="action_create" string="Create the credit note" type="object" class="btn-primary" icon="fa-check"
+                            invisible="state != 'review' or target != 'in_refund'"/>
+                    <button name="action_create" string="Create the expense" type="object" class="btn-primary" icon="fa-check"
+                            invisible="state != 'review' or target != 'expense'"/>
+                    <button name="action_create" string="Create the quotation" type="object" class="btn-primary" icon="fa-check"
+                            invisible="state != 'review' or target != 'sale'"/>
+                    <button name="action_create" string="Create the purchase order" type="object" class="btn-primary" icon="fa-check"
+                            invisible="state != 'review' or target != 'purchase'"/>
+                    <button name="action_create_partner" string="Create the contact" type="object"
+                            invisible="state != 'review' or partner_id or not issuer_name"/>
+                    <button name="action_create_products" string="Create missing products" type="object"
+                            invisible="state != 'review' or target not in ('sale', 'purchase')"/>
+                    <button name="action_open_result" string="Open the record" type="object" class="btn-primary"
+                            invisible="state != 'done'"/>
+                    <button name="action_read_again" string="Read again" type="object" icon="fa-refresh"
+                            invisible="state not in ('review', 'error')"
+                            confirm="Read the document again? Your corrections on this screen are replaced by the new reading."/>
+                    <button name="action_reset" string="Restore" type="object" invisible="state != 'cancel'"/>
+                    <button name="action_cancel" string="Cancel" type="object" invisible="state in ('done', 'cancel')"/>
+                    <field name="state" widget="statusbar" statusbar_visible="new,review,done"/>
+                </header>
+                <div class="alert alert-danger mb-0" role="alert" invisible="state != 'error'">
+                    <strong>Not read: </strong><field name="error" class="d-inline"/>
+                </div>
+                <div class="alert alert-success mb-0" role="status" invisible="state != 'done'">
+                    <i class="fa fa-check-circle me-1"/> Recorded as <field name="result_name" class="d-inline fw-bold"/>.
+                </div>
+                <sheet>
+                    <widget name="web_ribbon" title="Ready" bg_color="text-bg-success"
+                            invisible="state != 'review' or check_state != 'ok'"/>
+                    <widget name="web_ribbon" title="To check" bg_color="text-bg-warning"
+                            invisible="state != 'review' or check_state != 'warning'"/>
+                    <widget name="web_ribbon" title="To fix" bg_color="text-bg-danger"
+                            invisible="state != 'review' or check_state != 'error'"/>
+                    <div class="oe_title">
+                        <h2><field name="name" readonly="1"/></h2>
+                        <div class="text-muted" invisible="not summary"><field name="summary" readonly="1"/></div>
+                    </div>
+                    <div class="row">
+                        <div class="col-12 col-lg-6">
+                            <div invisible="not checks_html" class="border rounded p-3 mb-3 o_doccraft_checks">
+                                <div class="d-flex justify-content-between mb-2">
+                                    <strong>Checks</strong>
+                                    <field name="check_summary" class="text-muted"/>
+                                </div>
+                                <field name="checks_html" nolabel="1"/>
+                            </div>
+                            <group string="Document">
+                                <field name="doc_type" readonly="state in ('done', 'cancel')"/>
+                                <field name="target" readonly="state in ('done', 'cancel')" required="state == 'review'"/>
+                                <field name="partner_id" readonly="state in ('done', 'cancel')"
+                                       placeholder="Choose or create the contact"/>
+                                <field name="partner_match" invisible="not partner_id"/>
+                                <field name="issuer_name" readonly="state in ('done', 'cancel')"/>
+                                <field name="ref" readonly="state in ('done', 'cancel')"/>
+                                <field name="invoice_date" readonly="state in ('done', 'cancel')"/>
+                                <field name="date_due" readonly="state in ('done', 'cancel')"
+                                       invisible="target not in ('in_invoice', 'in_refund')"/>
+                                <label for="currency_id"/>
+                                <div class="o_row">
+                                    <field name="currency_id" readonly="state in ('done', 'cancel')"
+                                           context="{'active_test': False}"/>
+                                    <field name="currency_active" invisible="1"/>
+                                    <button name="action_activate_currency" type="object" string="Activate" class="btn-link p-0"
+                                            icon="fa-power-off" groups="account.group_account_manager"
+                                            invisible="currency_active or not currency_id or state != 'review'"/>
+                                </div>
+                                <field name="order_reference" readonly="state in ('done', 'cancel')" invisible="not order_reference"/>
+                                <field name="company_id" groups="base.group_multi_company" readonly="state != 'new'"/>
+                            </group>
+                            <group string="Amounts">
+                                <group>
+                                    <field name="amount_untaxed" string="Subtotal" readonly="state in ('done', 'cancel')"/>
+                                    <field name="amount_tax" string="Tax" readonly="state in ('done', 'cancel')"/>
+                                    <field name="amount_total" string="Total" readonly="state in ('done', 'cancel')" class="fw-bold"/>
+                                </group>
+                                <group>
+                                    <field name="lines_untaxed" string="Lines" />
+                                    <field name="lines_tax" string="Lines tax"/>
+                                </group>
+                            </group>
+                        </div>
+                        <div class="col-12 col-lg-6 o_doccraft_preview">
+                            <field name="is_pdf" invisible="1"/>
+                            <field name="file" widget="pdf_viewer" invisible="not is_pdf" readonly="1" nolabel="1"/>
+                            <field name="file" widget="image" invisible="is_pdf" readonly="1" nolabel="1"/>
+                        </div>
+                    </div>
+                    <notebook>
+                        <page string="Lines" name="lines">
+                            <field name="tax_use" invisible="1"/>
+                            <field name="line_ids" readonly="state != 'review'">
+                                <list editable="bottom" decoration-warning="not product_id and parent.target in ('sale', 'purchase')">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="company_id" column_invisible="1"/>
+                                    <field name="currency_id" column_invisible="1"/>
+                                    <field name="product_code" optional="show"/>
+                                    <field name="name"/>
+                                    <field name="product_id" optional="show"/>
+                                    <field name="match_note" optional="show" class="text-muted"/>
+                                    <field name="quantity"/>
+                                    <field name="unit" optional="hide"/>
+                                    <field name="price_unit"/>
+                                    <field name="discount" optional="hide"/>
+                                    <field name="tax_rate" optional="show"/>
+                                    <field name="tax_ids" widget="many2many_tags" domain="[('type_tax_use', '=', parent.tax_use)]"
+                                           options="{'no_create': True}"/>
+                                    <field name="account_id" optional="show" options="{'no_create': True}"
+                                           column_invisible="parent.target not in ('in_invoice', 'in_refund')"/>
+                                    <field name="price_subtotal" sum="Total"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Contact details read" name="issuer">
+                            <group>
+                                <group>
+                                    <field name="issuer_name" readonly="state in ('done', 'cancel')"/>
+                                    <field name="issuer_vat" readonly="state in ('done', 'cancel')"/>
+                                    <field name="issuer_email" readonly="state in ('done', 'cancel')"/>
+                                    <field name="issuer_phone" readonly="state in ('done', 'cancel')"/>
+                                    <field name="issuer_website" readonly="state in ('done', 'cancel')"/>
+                                    <field name="issuer_iban" readonly="state in ('done', 'cancel')"/>
+                                </group>
+                                <group>
+                                    <field name="issuer_street" readonly="state in ('done', 'cancel')"/>
+                                    <field name="issuer_zip" readonly="state in ('done', 'cancel')"/>
+                                    <field name="issuer_city" readonly="state in ('done', 'cancel')"/>
+                                    <field name="issuer_country_id" readonly="state in ('done', 'cancel')"/>
+                                    <field name="recipient_name" readonly="state in ('done', 'cancel')"/>
+                                    <field name="recipient_vat" readonly="state in ('done', 'cancel')"/>
+                                </group>
+                                <group>
+                                    <field name="payment_reference" readonly="state in ('done', 'cancel')"/>
+                                    <field name="payment_terms" readonly="state in ('done', 'cancel')"/>
+                                    <field name="currency_code" readonly="1"/>
+                                    <field name="language" readonly="1"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Reading" name="reading">
+                            <group>
+                                <group>
+                                    <field name="read_by"/>
+                                    <field name="read_date"/>
+                                    <field name="read_seconds"/>
+                                    <field name="uncertain" invisible="not uncertain"/>
+                                </group>
+                                <group>
+                                    <field name="source"/>
+                                    <field name="filename" readonly="1"/>
+                                    <field name="user_id" readonly="1"/>
+                                    <field name="create_date" string="Received on"/>
+                                </group>
+                            </group>
+                            <field name="answer" groups="account.group_account_manager" readonly="1"
+                                   class="font-monospace small" invisible="not answer"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="doccraft_document_view_list" model="ir.ui.view">
+        <field name="name">doccraft.document.list</field>
+        <field name="model">doccraft.document</field>
+        <field name="arch" type="xml">
+            <list string="Documents" decoration-muted="state == 'cancel'" decoration-danger="state == 'error'"
+                  create="false" sample="1">
+                <field name="create_date" string="Received" widget="date" optional="show"/>
+                <field name="name"/>
+                <field name="partner_id" optional="show"/>
+                <field name="doc_type" optional="show"/>
+                <field name="target" optional="hide"/>
+                <field name="ref" optional="hide"/>
+                <field name="invoice_date" optional="show"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="amount_total" sum="Total" optional="show"/>
+                <field name="source" optional="hide"/>
+                <field name="user_id" optional="hide" widget="many2one_avatar_user"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+                <field name="check_state" widget="badge" optional="show"
+                       decoration-success="check_state == 'ok'" decoration-warning="check_state == 'warning'"
+                       decoration-danger="check_state == 'error'"/>
+                <field name="state" widget="badge" decoration-info="state == 'new'" decoration-warning="state == 'review'"
+                       decoration-success="state == 'done'" decoration-danger="state == 'error'"/>
+                <field name="result_name" optional="show"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="doccraft_document_view_kanban" model="ir.ui.view">
+        <field name="name">doccraft.document.kanban</field>
+        <field name="model">doccraft.document</field>
+        <field name="arch" type="xml">
+            <kanban class="o_doccraft_kanban" on_create="doccraft_ai.action_doccraft_upload" quick_create="false" default_group_by="state" group_create="false"
+                    group_delete="false" group_edit="false" records_draggable="false" sample="1">
+                <field name="id"/>
+                <field name="is_pdf"/>
+                <field name="currency_id"/>
+                <field name="check_state"/>
+                <field name="state"/>
+                <progressbar field="check_state" colors='{"ok": "success", "warning": "warning", "error": "danger"}'/>
+                <templates>
+                    <t t-name="card" class="flex-row">
+                        <aside class="o_doccraft_thumb me-2">
+                            <field name="thumbnail" widget="image" t-if="!record.is_pdf.raw_value" alt="Document"/>
+                            <span t-else="" class="o_doccraft_pdf"><i class="fa fa-file-pdf-o" title="PDF"/></span>
+                        </aside>
+                        <main>
+                            <field name="name" class="fw-bold text-truncate"/>
+                            <field name="summary" class="text-muted small text-truncate"/>
+                            <div class="d-flex justify-content-between align-items-center mt-1">
+                                <field name="doc_type" class="small"/>
+                                <field name="amount_total" class="fw-bold"/>
+                            </div>
+                            <footer class="pt-1">
+                                <field name="invoice_date" class="small text-muted"/>
+                                <div class="ms-auto">
+                                    <field name="check_state" widget="badge" decoration-success="check_state == 'ok'"
+                                           decoration-warning="check_state == 'warning'" decoration-danger="check_state == 'error'"/>
+                                </div>
+                            </footer>
+                        </main>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="doccraft_document_view_search" model="ir.ui.view">
+        <field name="name">doccraft.document.search</field>
+        <field name="model">doccraft.document</field>
+        <field name="arch" type="xml">
+            <search string="Documents">
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="ref"/>
+                <field name="issuer_name"/>
+                <filter name="to_read" string="To read" domain="[('state', '=', 'new')]"/>
+                <filter name="to_review" string="To review" domain="[('state', '=', 'review')]"/>
+                <filter name="ready" string="Ready" domain="[('state', '=', 'review'), ('check_state', '=', 'ok')]"/>
+                <filter name="attention" string="Needs attention"
+                        domain="['|', ('state', '=', 'error'), '&amp;', ('state', '=', 'review'), ('check_state', '!=', 'ok')]"/>
+                <filter name="done" string="Done" domain="[('state', '=', 'done')]"/>
+                <separator/>
+                <filter name="open" string="Open" domain="[('state', 'not in', ('done', 'cancel'))]"/>
+                <filter name="mine" string="My uploads" domain="[('user_id', '=', uid)]"/>
+                <separator/>
+                <filter name="bills" string="Bills and credit notes" domain="[('target', 'in', ('in_invoice', 'in_refund'))]"/>
+                <filter name="receipts" string="Receipts" domain="[('doc_type', '=', 'receipt')]"/>
+                <filter name="orders" string="Orders" domain="[('target', 'in', ('sale', 'purchase'))]"/>
+                <separator/>
+                <filter name="from_email" string="Received by email" domain="[('source', '=', 'email')]"/>
+                <filter name="received" string="Received" date="create_date"/>
+                <filter name="date" string="Document date" date="invoice_date"/>
+                <group>
+                    <filter name="by_state" string="Status" context="{'group_by': 'state'}"/>
+                    <filter name="by_partner" string="Partner" context="{'group_by': 'partner_id'}"/>
+                    <filter name="by_type" string="Document type" context="{'group_by': 'doc_type'}"/>
+                    <filter name="by_user" string="Uploaded by" context="{'group_by': 'user_id'}"/>
+                    <filter name="by_month" string="Received" context="{'group_by': 'create_date:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="doccraft_document_view_graph" model="ir.ui.view">
+        <field name="name">doccraft.document.graph</field>
+        <field name="model">doccraft.document</field>
+        <field name="arch" type="xml">
+            <graph string="Documents" type="bar" stacked="1">
+                <field name="create_date" interval="month"/>
+                <field name="state"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="doccraft_document_view_pivot" model="ir.ui.view">
+        <field name="name">doccraft.document.pivot</field>
+        <field name="model">doccraft.document</field>
+        <field name="arch" type="xml">
+            <pivot string="Documents">
+                <field name="partner_id" type="row"/>
+                <field name="state" type="col"/>
+                <field name="amount_total" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="action_doccraft_document" model="ir.actions.act_window">
+        <field name="name">Documents</field>
+        <field name="res_model">doccraft.document</field>
+        <field name="view_mode">kanban,list,form,graph,pivot</field>
+        <field name="context">{'search_default_open': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Drop your first bill, receipt or order</p>
+            <p>Press <b>Upload</b>, choose PDFs or photos, and DocCraft AI reads them: vendor, number, dates,
+                lines, taxes and totals. You check, then create the bill in one click.</p>
+            <p>No document at hand? The upload window offers three samples.</p>
+        </field>
+    </record>
+
+    <record id="action_doccraft_document_analysis" model="ir.actions.act_window">
+        <field name="name">Documents analysis</field>
+        <field name="res_model">doccraft.document</field>
+        <field name="view_mode">graph,pivot,list,form</field>
+    </record>
+</odoo>

@@ -1,0 +1,82 @@
+{
+ "document_type": "vendor_bill",
+ "language": "en",
+ "issuer": {
+  "name": "Northwind Office Supplies GmbH",
+  "vat": "DE811234567",
+  "email": "billing@northwind-supplies.example",
+  "phone": "+49 40 555 0192",
+  "street": "Hafenstraße 12",
+  "city": "Hamburg",
+  "zip": "20457",
+  "country_code": "DE",
+  "iban": "DE89370400440532013000",
+  "website": ""
+ },
+ "recipient": {
+  "name": "Your Company",
+  "vat": ""
+ },
+ "number": "NW-2026-04817",
+ "date": "2026-11-24",
+ "due_date": "2026-12-24",
+ "currency": "EUR",
+ "order_reference": "P00042",
+ "payment_reference": "NW-2026-04817",
+ "payment_terms": "30 days net",
+ "prices_include_tax": false,
+ "subtotal": 602.5,
+ "tax_total": 114.48,
+ "total": 716.98,
+ "lines": [
+  {
+   "description": "A4 copy paper 80 g, box of 5 reams",
+   "product_code": "NW-1001",
+   "quantity": 5,
+   "unit": "",
+   "unit_price": 24.9,
+   "discount_percent": 0,
+   "tax_rate": 19,
+   "line_total": 124.5
+  },
+  {
+   "description": "Ergonomic office chair Aero",
+   "product_code": "NW-2040",
+   "quantity": 2,
+   "unit": "",
+   "unit_price": 189.0,
+   "discount_percent": 0,
+   "tax_rate": 19,
+   "line_total": 378.0
+  },
+  {
+   "description": "Whiteboard markers, set of 12",
+   "product_code": "NW-0312",
+   "quantity": 10,
+   "unit": "",
+   "unit_price": 8.5,
+   "discount_percent": 0,
+   "tax_rate": 19,
+   "line_total": 85.0
+  },
+  {
+   "description": "Delivery",
+   "product_code": "",
+   "quantity": 1,
+   "unit": "",
+   "unit_price": 15.0,
+   "discount_percent": 0,
+   "tax_rate": 19,
+   "line_total": 15.0
+  }
+ ],
+ "taxes": [
+  {
+   "rate": 19,
+   "base": 602.5,
+   "amount": 114.48
+  }
+ ],
+ "summary": "Office supplies invoice from Northwind: paper, two chairs, markers and delivery.",
+ "uncertain": []
+}

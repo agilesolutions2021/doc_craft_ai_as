@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Upload -->
+    <record id="action_doccraft_samples" model="ir.actions.server">
+        <field name="name">Try three samples</field>
+        <field name="model_id" ref="model_doccraft_document"/>
+        <field name="state">code</field>
+        <field name="code">action = model.action_load_samples()</field>
+    </record>
+
+    <record id="doccraft_upload_view_form" model="ir.ui.view">
+        <field name="name">doccraft.upload.form</field>
+        <field name="model">doccraft.upload</field>
+        <field name="arch" type="xml">
+            <form string="Upload documents">
+                <div class="o_doccraft_upload">
+                    <p class="lead mb-2">Bills, credit notes, receipts and orders: PDF files or photos, in any language.</p>
+                    <field name="attachment_ids" widget="many2many_binary" nolabel="1"/>
+                    <p class="text-muted small mt-3 mb-0">
+                        DocCraft AI sends each file to the AI provider chosen in the settings, reads the vendor, number,
+                        dates, lines, taxes and totals, and checks them against your records. Nothing is recorded until you
+                        press <b>Create</b>. More than three files are read in the background.
+                    </p>
+                    <field name="company_id" groups="base.group_multi_company" class="mt-2"/>
+                </div>
+                <footer>
+                    <button name="action_upload" string="Read with AI" type="object" class="btn-primary" icon="fa-magic"/>
+                    <button name="%(doccraft_ai.action_doccraft_samples)d" string="Try three samples" type="action"
+                            class="btn-secondary" icon="fa-flask"/>
+                    <button string="Cancel" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_doccraft_upload" model="ir.actions.act_window">
+        <field name="name">Upload documents</field>
+        <field name="res_model">doccraft.upload</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <record id="action_doccraft_bulk_create" model="ir.actions.server">
+        <field name="name">Create the records (documents ready)</field>
+        <field name="model_id" ref="model_doccraft_document"/>
+        <field name="binding_model_id" ref="model_doccraft_document"/>
+        <field name="binding_view_types">list,kanban</field>
+        <field name="state">code</field>
+        <field name="code">action = records.action_create_ready()</field>
+    </record>
+
+    <record id="action_doccraft_bulk_read" model="ir.actions.server">
+        <field name="name">Read with AI</field>
+        <field name="model_id" ref="model_doccraft_document"/>
+        <field name="binding_model_id" ref="model_doccraft_document"/>
+        <field name="binding_view_types">list,kanban</field>
+        <field name="state">code</field>
+        <field name="code">records.filtered(lambda d: d.state in ('new', 'error')).action_read()</field>
+    </record>
+
+    <!-- Settings -->
+    <record id="doccraft_settings_view_form" model="ir.ui.view">
+        <field name="name">doccraft.settings.form</field>
+        <field name="model">doccraft.settings</field>
+        <field name="arch" type="xml">
+            <form string="DocCraft AI Settings">
+                <header>
+                    <button name="action_save" string="Save" type="object" class="btn-primary"/>
+                    <button name="action_test" string="Save and test the connection" type="object" icon="fa-plug"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>DocCraft AI</h1>
+                        <p class="text-muted">
+                            <field name="documents_read" class="d-inline fw-bold"/> documents read so far,
+                            <field name="requests_today" class="d-inline fw-bold"/> today.
+                        </p>
+                    </div>
+                    <group>
+                        <group string="AI provider">
+                            <div colspan="2" class="mb-3 o_doccraft_providers">
+                                <img src="/doccraft_ai/static/description/providers/claude.png" alt="Claude logo"/> Claude
+                                <img src="/doccraft_ai/static/description/providers/chatgpt.png" alt="ChatGPT logo"/> ChatGPT
+                                <img src="/doccraft_ai/static/description/providers/gemini.png" alt="Gemini logo"/> Gemini
+                            </div>
+                            <field name="provider" widget="radio"/>
+                            <field name="model" placeholder="Leave empty for the default model"/>
+                            <field name="key_hint"/>
+                            <field name="new_key" password="True" placeholder="Paste a new key"/>
+                            <div colspan="2">
+                                <button name="action_forget_key" string="Forget the saved key" type="object" class="btn-link p-0"
+                                        confirm="Remove the saved key? Documents are not read until a new key is entered."/>
+                            </div>
+                            <field name="base_url" placeholder="https://... (optional)"/>
+                        </group>
+                        <group string="Recording">
+                            <field name="auto_create"/>
+                            <field name="create_partners"/>
+                            <field name="receipts" widget="radio"/>
+                            <field name="daily_limit"/>
+                        </group>
+                        <group string="Email">
+                            <label for="alias_name"/>
+                            <div class="o_row">
+                                <field name="alias_name" placeholder="bills"/>
+                                <span invisible="not alias_domain">@<field name="alias_domain" class="d-inline"/></span>
+                            </div>
+                            <div colspan="2" class="text-muted small">
+                                Vendors and colleagues email PDFs or photos to this address; DocCraft AI reads every attachment.
+                                Incoming email must be configured in Odoo.
+                            </div>
+                        </group>
+                        <group string="Privacy">
+                            <div colspan="2" class="text-muted">
+                                The document's file goes to the provider you choose, with your company's name and tax ID so the
+                                AI knows who received it. No other record of your database is sent: vendors, products, taxes and
+                                accounts are matched inside Odoo. The key stays on the server and is never sent to browsers.
+                            </div>
+                            <div colspan="2" class="mt-2">
+                                <button name="action_open_log" string="AI requests" type="object" icon="fa-list" class="btn-link p-0"/>
+                            </div>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_doccraft_settings" model="ir.actions.server">
+        <field name="name">Settings</field>
+        <field name="model_id" ref="model_doccraft_settings"/>
+        <field name="state">code</field>
+        <field name="code">action = model.action_open()</field>
+    </record>
+
+    <!-- AI request log -->
+    <record id="doccraft_ai_log_view_list" model="ir.ui.view">
+        <field name="name">doccraft.ai.log.list</field>
+        <field name="model">doccraft.ai.log</field>
+        <field name="arch" type="xml">
+            <list string="AI requests" create="false" edit="false" decoration-danger="not success">
+                <field name="create_date" string="Date"/>
+                <field name="user_id"/>
+                <field name="feature"/>
+                <field name="document_name"/>
+                <field name="provider"/>
+                <field name="model_name"/>
+                <field name="duration"/>
+                <field name="input_tokens" sum="Input"/>
+                <field name="output_tokens" sum="Output"/>
+                <field name="success"/>
+                <field name="error" optional="show"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="doccraft_ai_log_view_search" model="ir.ui.view">
+        <field name="name">doccraft.ai.log.search</field>
+        <field name="model">doccraft.ai.log</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="user_id"/>
+                <field name="document_name"/>
+                <filter name="failed" string="Failed" domain="[('success', '=', False)]"/>
+                <filter name="date" string="Date" date="create_date"/>
+                <group>
+                    <filter name="by_day" string="Day" context="{'group_by': 'create_date:day'}"/>
+                    <filter name="by_provider" string="Provider" context="{'group_by': 'provider'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_doccraft_ai_log" model="ir.actions.act_window">
+        <field name="name">AI requests</field>
+        <field name="res_model">doccraft.ai.log</field>
+        <field name="view_mode">list</field>
+    </record>
+
+    <!-- Menus -->
+    <menuitem id="menu_doccraft_root" name="DocCraft AI" sequence="46"
+              web_icon="doccraft_ai,static/description/icon.png"
+              groups="account.group_account_invoice"/>
+    <menuitem id="menu_doccraft_documents" name="Documents" parent="menu_doccraft_root"
+              action="action_doccraft_document" sequence="1"/>
+    <menuitem id="menu_doccraft_upload" name="Upload" parent="menu_doccraft_root"
+              action="action_doccraft_upload" sequence="2"/>
+    <menuitem id="menu_doccraft_reporting" name="Reporting" parent="menu_doccraft_root" sequence="50"/>
+    <menuitem id="menu_doccraft_analysis" name="Documents analysis" parent="menu_doccraft_reporting"
+              action="action_doccraft_document_analysis" sequence="1"/>
+    <menuitem id="menu_doccraft_config" name="Configuration" parent="menu_doccraft_root" sequence="90"
+              groups="account.group_account_manager"/>
+    <menuitem id="menu_doccraft_settings" name="Settings" parent="menu_doccraft_config"
+              action="action_doccraft_settings" sequence="1"/>
+    <menuitem id="menu_doccraft_log" name="AI requests" parent="menu_doccraft_config"
+              action="action_doccraft_ai_log" sequence="5"/>
+    <!-- in Accounting, next to the vendor bills -->
+    <menuitem id="menu_doccraft_account_upload" name="Read bills with AI" parent="account.menu_finance_payables"
+              action="action_doccraft_upload" sequence="2"/>
+</odoo>

@@ -1,0 +1,66 @@
+{
+ "document_type": "customer_order",
+ "language": "en",
+ "issuer": {
+  "name": "Bluewave Retail LLC",
+  "vat": "74-1234567",
+  "email": "purchasing@bluewave-retail.example",
+  "phone": "+1 512 555 0147",
+  "street": "800 Congress Avenue",
+  "city": "Austin",
+  "zip": "78701",
+  "country_code": "US",
+  "iban": "",
+  "website": ""
+ },
+ "recipient": {
+  "name": "Your Company",
+  "vat": ""
+ },
+ "number": "PO-7781",
+ "date": "2026-11-26",
+ "due_date": "",
+ "currency": "USD",
+ "order_reference": "",
+ "payment_reference": "",
+ "payment_terms": "Net 30",
+ "prices_include_tax": false,
+ "subtotal": 4561.0,
+ "tax_total": 0,
+ "total": 4561.0,
+ "lines": [
+  {
+   "description": "Office Chair",
+   "product_code": "FURN_7777",
+   "quantity": 6,
+   "unit": "",
+   "unit_price": 120.5,
+   "discount_percent": 0,
+   "tax_rate": 0,
+   "line_total": 723.0
+  },
+  {
+   "description": "Large Meeting Table",
+   "product_code": "FURN_6741",
+   "quantity": 2,
+   "unit": "",
+   "unit_price": 1799.0,
+   "discount_percent": 0,
+   "tax_rate": 0,
+   "line_total": 3598.0
+  },
+  {
+   "description": "Office Lamp",
+   "product_code": "FURN_8888",
+   "quantity": 6,
+   "unit": "",
+   "unit_price": 40.0,
+   "discount_percent": 0,
+   "tax_rate": 0,
+   "line_total": 240.0
+  }
+ ],
+ "taxes": [],
+ "summary": "Purchase order from Bluewave Retail for chairs, desks and lamps.",
+ "uncertain": []
+}

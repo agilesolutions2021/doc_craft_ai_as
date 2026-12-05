@@ -1,0 +1,56 @@
+Agile Solutions Proprietary License v1.0
+
+Copyright (c) 2026 Agile Solutions (https://agileitsolution.com).
+All rights reserved.
+
+This software, DocCraft AI, and all associated files, including its source
+code, documentation, images, screenshots, texts and data files (the
+"Software"), are the property of Agile Solutions.
+
+1. Licence to use
+
+   The Software may only be used (executed, and modified for your own use)
+   if you have purchased a valid licence from Agile Solutions, typically via
+   the Odoo Apps Store (https://apps.odoo.com), or if you have received a
+   written agreement from Agile Solutions.
+
+   Each purchase entitles the purchaser to use the Software on ONE (1) Odoo
+   database. Using the Software on any additional database requires an
+   additional purchase. Copies of that same database used only for backup,
+   testing or staging are covered by the same purchase.
+
+2. Restrictions
+
+   Without the prior written permission of Agile Solutions, you may not:
+
+   a) copy, reproduce or reuse the Software, or any part of its source code,
+      design, documentation, images or other content, in any other software,
+      module, product or publication;
+   b) publish, distribute, sublicense, rent, lend, share, sell or otherwise
+      make available copies of the Software or of modified versions of it;
+   c) use the Software on more databases than the number of licences
+      purchased;
+   d) remove or alter this licence, the copyright notice or any other notice
+      of ownership.
+
+   You may develop Odoo modules that depend on the Software and use it as a
+   library (by depending on it, importing it and using its resources) for
+   databases that hold a valid licence, provided that those modules do not
+   copy any source code or material from the Software.
+
+3. Notices
+
+   The above copyright notice and this licence must be included in all
+   copies or substantial portions of the Software.
+
+4. No warranty
+
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+   FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL
+   AGILE SOLUTIONS OR ANY COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR
+   OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,
+   ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+   DEALINGS IN THE SOFTWARE.
+
+Licensing questions and permission requests: apps@agileitsolution.com

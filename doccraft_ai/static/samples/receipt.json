@@ -1,0 +1,72 @@
+{
+ "document_type": "receipt",
+ "language": "fr",
+ "issuer": {
+  "name": "Café Lumière",
+  "vat": "FR40812345678",
+  "email": "",
+  "phone": "",
+  "street": "14 rue des Lilas",
+  "city": "Paris",
+  "zip": "75011",
+  "country_code": "FR",
+  "iban": "",
+  "website": ""
+ },
+ "recipient": {
+  "name": "",
+  "vat": ""
+ },
+ "number": "0458",
+ "date": "2026-11-27",
+ "due_date": "",
+ "currency": "EUR",
+ "order_reference": "",
+ "payment_reference": "",
+ "payment_terms": "Paid by card",
+ "prices_include_tax": true,
+ "subtotal": 42.82,
+ "tax_total": 4.28,
+ "total": 47.1,
+ "lines": [
+  {
+   "description": "Menu du jour",
+   "product_code": "",
+   "quantity": 2,
+   "unit": "",
+   "unit_price": 18.5,
+   "discount_percent": 0,
+   "tax_rate": 10,
+   "line_total": 37.0
+  },
+  {
+   "description": "Eau pétillante 75cl",
+   "product_code": "",
+   "quantity": 1,
+   "unit": "",
+   "unit_price": 4.5,
+   "discount_percent": 0,
+   "tax_rate": 10,
+   "line_total": 4.5
+  },
+  {
+   "description": "Café",
+   "product_code": "",
+   "quantity": 2,
+   "unit": "",
+   "unit_price": 2.8,
+   "discount_percent": 0,
+   "tax_rate": 10,
+   "line_total": 5.6
+  }
+ ],
+ "taxes": [
+  {
+   "rate": 10,
+   "base": 42.82,
+   "amount": 4.28
+  }
+ ],
+ "summary": "Restaurant receipt from Café Lumière in Paris: lunch for two, paid by card.",
+ "uncertain": []
+}
