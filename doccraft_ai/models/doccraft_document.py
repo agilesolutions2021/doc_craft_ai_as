@@ -368,6 +368,10 @@ class DoccraftDocument(models.Model):
     # ------------------------------------------------------------------
     # Matching with Odoo's records
     # ------------------------------------------------------------------
+    def _acc_field(self):
+        """Bank account number field: account_number on Odoo 20, acc_number before."""
+        return "account_number" if "account_number" in self.env["res.partner.bank"]._fields else "acc_number"
+
     def _partner_domain(self):
         return [("company_id", "in", [False, self.company_id.id])]
 
@@ -385,9 +389,9 @@ class DoccraftDocument(models.Model):
                 partner, how = found[0].commercial_partner_id, _("tax ID")
         if not partner and self.issuer_iban and len(matching.account_key(self.issuer_iban)) >= 6:
             banks = self.env["res.partner.bank"].search(
-                [("acc_number", "ilike", matching.account_key(self.issuer_iban)[-6:])], limit=20)
+                [(self._acc_field(), "ilike", matching.account_key(self.issuer_iban)[-6:])], limit=20)
             banks = banks.filtered(
-                lambda b: matching.account_key(b.acc_number) == matching.account_key(self.issuer_iban)
+                lambda b: matching.account_key(b[self._acc_field()]) == matching.account_key(self.issuer_iban)
                 and b.partner_id.active and b.partner_id.commercial_partner_id != own
                 and (not b.partner_id.company_id or b.partner_id.company_id == self.company_id))
             if banks:
@@ -588,7 +592,7 @@ class DoccraftDocument(models.Model):
         # bank account changed: a classic fraud
         if self.target in ("in_invoice", "in_refund") and self.partner_id and self.issuer_iban:
             known = self.partner_id.commercial_partner_id.bank_ids
-            if known and not any(matching.account_key(b.acc_number) == matching.account_key(self.issuer_iban)
+            if known and not any(matching.account_key(b[self._acc_field()]) == matching.account_key(self.issuer_iban)
                                  for b in known):
                 add("warning", _(
                     "The bank account on the document (%s) is not one of this vendor's known accounts. "
@@ -768,7 +772,7 @@ class DoccraftDocument(models.Model):
             if doc.issuer_iban and doc.target != "sale":
                 try:
                     with self.env.cr.savepoint():
-                        self.env["res.partner.bank"].create({"partner_id": partner.id, "acc_number": doc.issuer_iban})
+                        self.env["res.partner.bank"].create({"partner_id": partner.id, doc._acc_field(): doc.issuer_iban})
                 except Exception:  # an account number Odoo refuses: the vendor is still useful
                     _logger.info("DocCraft AI: bank account %s not created", doc.issuer_iban)
             doc.write({"partner_id": partner.id, "partner_match": _("created from the document")})
@@ -878,7 +882,7 @@ class DoccraftDocument(models.Model):
             vals["invoice_date_due"] = self.date_due
             vals["invoice_payment_term_id"] = False
         bank = self.issuer_iban and self.partner_id.commercial_partner_id.bank_ids.filtered(
-            lambda b: matching.account_key(b.acc_number) == matching.account_key(self.issuer_iban))
+            lambda b: matching.account_key(b[self._acc_field()]) == matching.account_key(self.issuer_iban))
         if bank and "partner_bank_id" in Move._fields:
             vals["partner_bank_id"] = bank[0].id
         for line in self.line_ids:

@@ -123,7 +123,7 @@ class TestDocCraft(TransactionCase):
         doc2 = self._doc()
         self._read(doc2, data)
         self.assertEqual(doc2.partner_id, vendor)  # similar name, without "GmbH"
-        self.env["res.partner.bank"].create({"partner_id": vendor.id, "acc_number": "DE89 3704 0044 0532 0130 00"})
+        self.env["res.partner.bank"].create({"partner_id": vendor.id, self.Document._acc_field(): "DE89 3704 0044 0532 0130 00"})
         data["issuer"]["name"] = "NW Supplies"
         doc3 = self._doc()
         self._read(doc3, data)
@@ -132,7 +132,7 @@ class TestDocCraft(TransactionCase):
 
     def test_changed_bank_account_warns(self):
         vendor = self.env["res.partner"].create({"name": "Northwind Office Supplies GmbH", "vat": "DE811234567"})
-        self.env["res.partner.bank"].create({"partner_id": vendor.id, "acc_number": "DE02120300000000202051"})
+        self.env["res.partner.bank"].create({"partner_id": vendor.id, self.Document._acc_field(): "DE02120300000000202051"})
         doc = self._doc()
         self._read(doc, answer("bill"))
         self.assertEqual(doc.check_state, "warning")
