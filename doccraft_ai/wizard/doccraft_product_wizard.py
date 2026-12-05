@@ -92,11 +92,17 @@ class DoccraftProductWizardLine(models.TransientModel):
                             help="Goods tracked in inventory need the Inventory app; they get stock moves and quantities "
                                  "on hand. Goods not tracked and services are only bought and sold.")
     categ_id = fields.Many2one("product.category", string="Category",
-                               default=lambda self: self._default_category())
+                               default=lambda self: self._default_category(self.env.context.get("default_kind")))
     price = fields.Float(string="Price", digits="Product Price")
 
     @api.model
-    def _default_category(self):
-        # "All" up to Odoo 18; later versions may have other default categories
-        return self.env.ref("product.product_category_all", raise_if_not_found=False) \
+    def _default_category(self, kind=None):
+        """Goods or Services (Odoo 19 and later), else "All"."""
+        xmlid = "product.product_category_services" if kind == "service" else "product.product_category_goods"
+        return self.env.ref(xmlid, raise_if_not_found=False) \
+            or self.env.ref("product.product_category_all", raise_if_not_found=False) \
             or self.env["product.category"].search([("parent_id", "=", False)], limit=1)
+
+    @api.onchange("kind")
+    def _onchange_kind(self):
+        self.categ_id = self._default_category(self.kind)

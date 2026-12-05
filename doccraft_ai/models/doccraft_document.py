@@ -872,6 +872,7 @@ class DoccraftDocument(models.Model):
                 "name": line.name.split("\n")[0][:120],
                 "default_code": line.product_code or False,
                 "kind": Wizard._default_kind(line.name),
+                "categ_id": self.env["doccraft.product.wizard.line"]._default_category(Wizard._default_kind(line.name)).id,
                 "price": line.price_unit,
             }) for line in lines],
         })
