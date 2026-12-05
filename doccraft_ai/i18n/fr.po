@@ -242,6 +242,7 @@ msgstr ""
 
 #. module: doccraft_ai
 #: model_terms:ir.ui.view,arch_db:doccraft_ai.doccraft_document_view_form
+#: model_terms:ir.ui.view,arch_db:doccraft_ai.doccraft_product_wizard_view_form
 #: model_terms:ir.ui.view,arch_db:doccraft_ai.doccraft_upload_view_form
 msgid "Cancel"
 msgstr "Annuler"
@@ -250,6 +251,11 @@ msgstr "Annuler"
 #: model:ir.model.fields.selection,name:doccraft_ai.selection__doccraft_document__state__cancel
 msgid "Cancelled"
 msgstr "Annulé"
+
+#. module: doccraft_ai
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_product_wizard_line__categ_id
+msgid "Category"
+msgstr "Catégorie"
 
 #. module: doccraft_ai
 #: model:ir.model.fields.selection,name:doccraft_ai.selection__doccraft_ai_log__provider__openai
@@ -358,6 +364,11 @@ msgid "Country"
 msgstr "Pays"
 
 #. module: doccraft_ai
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_product_wizard_line__create_product
+msgid "Create"
+msgstr "Créer"
+
+#. module: doccraft_ai
 #: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document__target
 msgid "Create as"
 msgstr "Créer comme"
@@ -378,6 +389,18 @@ msgid "Create new vendors"
 msgstr "Créer les nouveaux fournisseurs"
 
 #. module: doccraft_ai
+#. odoo-python
+#: code:addons/doccraft_ai/models/doccraft_document.py:0
+#: model_terms:ir.ui.view,arch_db:doccraft_ai.doccraft_product_wizard_view_form
+msgid "Create products"
+msgstr "Créer les produits"
+
+#. module: doccraft_ai
+#: model:ir.model,name:doccraft_ai.model_doccraft_product_wizard
+msgid "Create products from a document"
+msgstr "Créer des produits depuis un document"
+
+#. module: doccraft_ai
 #: model_terms:ir.ui.view,arch_db:doccraft_ai.doccraft_document_view_form
 msgid "Create the bill"
 msgstr "Créer la facture"
@@ -396,6 +419,11 @@ msgstr "Créer l'avoir"
 #: model_terms:ir.ui.view,arch_db:doccraft_ai.doccraft_document_view_form
 msgid "Create the expense"
 msgstr "Créer la note de frais"
+
+#. module: doccraft_ai
+#: model_terms:ir.ui.view,arch_db:doccraft_ai.doccraft_product_wizard_view_form
+msgid "Create the products"
+msgstr "Créer les produits"
 
 #. module: doccraft_ai
 #: model_terms:ir.ui.view,arch_db:doccraft_ai.doccraft_document_view_form
@@ -422,6 +450,8 @@ msgstr "Créé"
 #: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_ai_log__create_uid
 #: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document__create_uid
 #: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document_line__create_uid
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_product_wizard__create_uid
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_product_wizard_line__create_uid
 #: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_settings__create_uid
 #: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_upload__create_uid
 msgid "Created by"
@@ -437,6 +467,8 @@ msgstr "Créé par DocCraft AI à partir de %s."
 #: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_ai_log__create_date
 #: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document__create_date
 #: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document_line__create_date
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_product_wizard__create_date
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_product_wizard_line__create_date
 #: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_settings__create_date
 #: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_upload__create_date
 msgid "Created on"
@@ -490,10 +522,17 @@ msgstr "Rem. %"
 #: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_ai_log__display_name
 #: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document__display_name
 #: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document_line__display_name
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_product_wizard__display_name
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_product_wizard_line__display_name
 #: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_settings__display_name
 #: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_upload__display_name
 msgid "Display Name"
 msgstr "Nom d'affichage"
+
+#. module: doccraft_ai
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_product_wizard_line__doc_line_id
+msgid "Doc Line"
+msgstr "Ligne du document"
 
 #. module: doccraft_ai
 #. odoo-python
@@ -567,6 +606,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_ai_log__document_name
 #: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document__name
 #: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document_line__document_id
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_product_wizard__document_id
 #: model_terms:ir.ui.view,arch_db:doccraft_ai.doccraft_document_view_form
 #: model_terms:ir.ui.view,arch_db:doccraft_ai.doccraft_document_view_kanban
 msgid "Document"
@@ -679,6 +719,12 @@ msgstr "Erreur"
 #. module: doccraft_ai
 #. odoo-python
 #: code:addons/doccraft_ai/models/doccraft_document.py:0
+msgid "Every line already has a product."
+msgstr "Chaque ligne a déjà un produit."
+
+#. module: doccraft_ai
+#. odoo-python
+#: code:addons/doccraft_ai/models/doccraft_document.py:0
 msgid "Every line matched to one of your products."
 msgstr "Chaque ligne est associée à l'un de vos produits."
 
@@ -785,6 +831,26 @@ msgid "Gemini logo"
 msgstr "Logo Gemini"
 
 #. module: doccraft_ai
+#: model:ir.model.fields,help:doccraft_ai.field_doccraft_product_wizard_line__kind
+msgid ""
+"Goods tracked in inventory need the Inventory app; they get stock moves and "
+"quantities on hand. Goods not tracked and services are only bought and sold."
+msgstr ""
+"Les biens suivis en stock nécessitent l'application Inventaire ; ils ont des"
+" mouvements de stock et des quantités en stock. Les biens non suivis et les "
+"services sont seulement achetés et vendus."
+
+#. module: doccraft_ai
+#: model:ir.model.fields.selection,name:doccraft_ai.selection__doccraft_product_wizard_line__kind__consu
+msgid "Goods, not tracked"
+msgstr "Biens, non suivis"
+
+#. module: doccraft_ai
+#: model:ir.model.fields.selection,name:doccraft_ai.selection__doccraft_product_wizard_line__kind__storable
+msgid "Goods, tracked in inventory"
+msgstr "Biens, suivis en stock"
+
+#. module: doccraft_ai
 #: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document__has_message
 msgid "Has Message"
 msgstr "A un message"
@@ -794,6 +860,8 @@ msgstr "A un message"
 #: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_ai_log__id
 #: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document__id
 #: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document_line__id
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_product_wizard__id
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_product_wizard_line__id
 #: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_settings__id
 #: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_upload__id
 msgid "ID"
@@ -837,6 +905,28 @@ msgid "Install the %s app to create this kind of record."
 msgstr "Installez l'application %s pour créer ce type d'enregistrement."
 
 #. module: doccraft_ai
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_product_wizard_line__default_code
+msgid "Internal reference"
+msgstr "Référence interne"
+
+#. module: doccraft_ai
+#: model_terms:ir.ui.view,arch_db:doccraft_ai.doccraft_product_wizard_view_form
+msgid "Inventory is not installed: products cannot be tracked in stock."
+msgstr ""
+"L'application Inventaire n'est pas installée : les produits ne peuvent pas "
+"être suivis en stock."
+
+#. module: doccraft_ai
+#. odoo-python
+#: code:addons/doccraft_ai/wizard/doccraft_product_wizard.py:0
+msgid ""
+"Inventory is not installed: products cannot be tracked. Choose \"Goods, not "
+"tracked\" or \"Service\"."
+msgstr ""
+"L'application Inventaire n'est pas installée : les produits ne peuvent pas "
+"être suivis. Choisissez « Biens, non suivis » ou « Service »."
+
+#. module: doccraft_ai
 #. odoo-python
 #: code:addons/doccraft_ai/models/doccraft_document.py:0
 msgid "Invoicing"
@@ -861,6 +951,8 @@ msgstr "Langue"
 #: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_ai_log__write_uid
 #: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document__write_uid
 #: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document_line__write_uid
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_product_wizard__write_uid
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_product_wizard_line__write_uid
 #: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_settings__write_uid
 #: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_upload__write_uid
 msgid "Last Updated by"
@@ -870,6 +962,8 @@ msgstr "Dernière mise à jour par"
 #: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_ai_log__write_date
 #: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document__write_date
 #: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document_line__write_date
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_product_wizard__write_date
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_product_wizard_line__write_date
 #: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_settings__write_date
 #: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_upload__write_date
 msgid "Last Updated on"
@@ -1218,6 +1312,11 @@ msgstr ""
 "vérifiez, puis créez la facture en un clic."
 
 #. module: doccraft_ai
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_product_wizard_line__price
+msgid "Price"
+msgstr "Prix"
+
+#. module: doccraft_ai
 #: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document_line__price_tax
 msgid "Price Tax"
 msgstr "Taxe sur le prix"
@@ -1234,8 +1333,30 @@ msgstr "Confidentialité"
 
 #. module: doccraft_ai
 #: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document_line__product_id
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_product_wizard_line__name
 msgid "Product"
 msgstr "Produit"
+
+#. module: doccraft_ai
+#: model:ir.model,name:doccraft_ai.model_doccraft_product_wizard_line
+msgid "Product to create from a document"
+msgstr "Produit à créer depuis un document"
+
+#. module: doccraft_ai
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_product_wizard_line__kind
+msgid "Product type"
+msgstr "Type de produit"
+
+#. module: doccraft_ai
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_product_wizard__line_ids
+msgid "Products"
+msgstr "Produits"
+
+#. module: doccraft_ai
+#. odoo-python
+#: code:addons/doccraft_ai/wizard/doccraft_product_wizard.py:0
+msgid "Products created: %s"
+msgstr "Produits créés : %s"
 
 #. module: doccraft_ai
 #: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_ai_log__provider
@@ -1468,6 +1589,11 @@ msgid "Sequence"
 msgstr "Séquence"
 
 #. module: doccraft_ai
+#: model:ir.model.fields.selection,name:doccraft_ai.selection__doccraft_product_wizard_line__kind__service
+msgid "Service"
+msgstr "Service"
+
+#. module: doccraft_ai
 #. odoo-python
 #: code:addons/doccraft_ai/models/doccraft_settings.py:0
 #: model:ir.actions.server,name:doccraft_ai.action_doccraft_settings
@@ -1508,6 +1634,11 @@ msgstr ""
 "En retard : la date d'échéance est déjà dépassée\n"
 "Aujourd'hui : la date de l'activité est aujourd'hui\n"
 "Planifiée : activités futures."
+
+#. module: doccraft_ai
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_product_wizard__stock_installed
+msgid "Stock Installed"
+msgstr "Inventaire installé"
 
 #. module: doccraft_ai
 #: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document__issuer_street
@@ -1753,6 +1884,19 @@ msgid "Their tax ID"
 msgstr "Leur n° de TVA"
 
 #. module: doccraft_ai
+#: model_terms:ir.ui.view,arch_db:doccraft_ai.doccraft_product_wizard_view_form
+msgid ""
+"These lines have no product in Odoo. Check each product before it is created: its name,\n"
+"                    reference, category and above all its type. <b>Goods, tracked in inventory</b> get quantities on hand\n"
+"                    and stock moves (Inventory app); <b>Goods, not tracked</b> and <b>Services</b> are only bought and sold."
+msgstr ""
+"Ces lignes n'ont pas de produit dans Odoo. Vérifiez chaque produit avant sa "
+"création : nom, référence, catégorie et surtout type. Les <b>biens suivis en"
+" stock</b> ont des quantités en stock et des mouvements (app Inventaire) ; "
+"les <b>biens non suivis</b> et les <b>services</b> sont seulement achetés et"
+" vendus."
+
+#. module: doccraft_ai
 #. odoo-python
 #: code:addons/doccraft_ai/models/doccraft_document.py:0
 msgid ""
@@ -1781,6 +1925,12 @@ msgstr "Ce fichier"
 #: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document__thumbnail
 msgid "Thumbnail"
 msgstr "Miniature"
+
+#. module: doccraft_ai
+#. odoo-python
+#: code:addons/doccraft_ai/wizard/doccraft_product_wizard.py:0
+msgid "Tick at least one product to create, or close this window."
+msgstr "Cochez au moins un produit à créer, ou fermez cette fenêtre."
 
 #. module: doccraft_ai
 #: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_settings__title
@@ -1983,6 +2133,11 @@ msgid "With taxes, Odoo's total would be %(odoo)s; the document says %(doc)s."
 msgstr ""
 "Taxes comprises, le total d'Odoo serait %(odoo)s ; le document indique "
 "%(doc)s."
+
+#. module: doccraft_ai
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_product_wizard_line__wizard_id
+msgid "Wizard"
+msgstr "Assistant"
 
 #. module: doccraft_ai
 #. odoo-python

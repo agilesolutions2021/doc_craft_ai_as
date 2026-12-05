@@ -212,8 +212,19 @@ class TestDocCraft(TransactionCase):
         with self.assertRaises(UserError):
             doc.action_create()
         doc.action_create_partner()
-        doc.action_create_products()
+        action = doc.action_create_products()
+        wizard = self.env[action["res_model"]].browse(action["res_id"])
+        self.assertEqual(len(wizard.line_ids), 3)
+        tracked = "stock.quant" in self.env
+        self.assertEqual(set(wizard.line_ids.mapped("kind")), {"storable" if tracked else "consu"})
+        wizard.line_ids[1].kind = "service"
+        wizard.action_confirm()
         self.assertTrue(all(doc.line_ids.mapped("product_id")))
+        products = doc.line_ids.mapped("product_id")
+        self.assertEqual(products[1].type, "service")
+        if tracked:
+            first = products[0]
+            self.assertTrue(first.is_storable if "is_storable" in first._fields else first.type == "product")
         doc.action_create()
         self.assertEqual(doc.state, "done")
 

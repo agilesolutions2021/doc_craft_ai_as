@@ -856,33 +856,33 @@ class DoccraftDocument(models.Model):
         return True
 
     def action_create_products(self):
-        """Create a product for each line that has none, from its description and code."""
-        Product = self.env["product.product"]
+        """Lines without a product: open a window to confirm the products to create (type, category, reference)."""
+        self.ensure_one()
         if not self._doccraft_can_create("product.product"):
             raise UserError(_("You may not create products. Choose existing products on the lines, or ask an "
                               "administrator for the rights to create them."))
-        for doc in self:
-            for line in doc.line_ids.filtered(lambda l: not l.product_id):
-                vals = {
-                    "name": line.name.split("\n")[0][:120],
-                    "default_code": line.product_code or False,
-                    "sale_ok": True,
-                    "purchase_ok": True,
-                }
-                if doc.target == "sale":
-                    vals["list_price"] = line.price_unit
-                else:
-                    vals["standard_price"] = line.price_unit
-                product = Product.create(vals)
-                if doc.partner_id and doc.target != "sale":
-                    Info = self.env["product.supplierinfo"]
-                    partner_field = "partner_id" if Info._fields.get("partner_id") and \
-                        Info._fields["partner_id"].comodel_name == "res.partner" else "name"
-                    Info.create({partner_field: doc.partner_id.commercial_partner_id.id,
-                                 "product_tmpl_id": product.product_tmpl_id.id,
-                                 "product_code": line.product_code or False, "price": line.price_unit})
-                line.write({"product_id": product.id, "match_note": "created"})
-        return True
+        lines = self.line_ids.filtered(lambda l: not l.product_id)
+        if not lines:
+            raise UserError(_("Every line already has a product."))
+        Wizard = self.env["doccraft.product.wizard"]
+        wizard = Wizard.create({
+            "document_id": self.id,
+            "line_ids": [(0, 0, {
+                "doc_line_id": line.id,
+                "name": line.name.split("\n")[0][:120],
+                "default_code": line.product_code or False,
+                "kind": Wizard._default_kind(line.name),
+                "price": line.price_unit,
+            }) for line in lines],
+        })
+        return {
+            "type": "ir.actions.act_window",
+            "name": _("Create products"),
+            "res_model": wizard._name,
+            "res_id": wizard.id,
+            "views": [(False, "form")],
+            "target": "new",
+        }
 
     def action_create(self):
         """Create the bill, credit note, expense or order from the reviewed document."""

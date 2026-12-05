@@ -243,6 +243,7 @@ msgstr ""
 
 #. module: doccraft_ai
 #: model_terms:ir.ui.view,arch_db:doccraft_ai.doccraft_document_view_form
+#: model_terms:ir.ui.view,arch_db:doccraft_ai.doccraft_product_wizard_view_form
 #: model_terms:ir.ui.view,arch_db:doccraft_ai.doccraft_upload_view_form
 msgid "Cancel"
 msgstr "İptal"
@@ -251,6 +252,11 @@ msgstr "İptal"
 #: model:ir.model.fields.selection,name:doccraft_ai.selection__doccraft_document__state__cancel
 msgid "Cancelled"
 msgstr "İptal edildi"
+
+#. module: doccraft_ai
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_product_wizard_line__categ_id
+msgid "Category"
+msgstr "Kategori"
 
 #. module: doccraft_ai
 #: model:ir.model.fields.selection,name:doccraft_ai.selection__doccraft_ai_log__provider__openai
@@ -359,6 +365,11 @@ msgid "Country"
 msgstr "Ülke"
 
 #. module: doccraft_ai
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_product_wizard_line__create_product
+msgid "Create"
+msgstr "Oluştur"
+
+#. module: doccraft_ai
 #: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document__target
 msgid "Create as"
 msgstr "Şu olarak oluştur"
@@ -379,6 +390,18 @@ msgid "Create new vendors"
 msgstr "Yeni tedarikçileri oluştur"
 
 #. module: doccraft_ai
+#. odoo-python
+#: code:addons/doccraft_ai/models/doccraft_document.py:0
+#: model_terms:ir.ui.view,arch_db:doccraft_ai.doccraft_product_wizard_view_form
+msgid "Create products"
+msgstr "Ürünleri oluştur"
+
+#. module: doccraft_ai
+#: model:ir.model,name:doccraft_ai.model_doccraft_product_wizard
+msgid "Create products from a document"
+msgstr "Belgeden ürün oluştur"
+
+#. module: doccraft_ai
 #: model_terms:ir.ui.view,arch_db:doccraft_ai.doccraft_document_view_form
 msgid "Create the bill"
 msgstr "Faturayı oluştur"
@@ -397,6 +420,11 @@ msgstr "İade faturasını oluştur"
 #: model_terms:ir.ui.view,arch_db:doccraft_ai.doccraft_document_view_form
 msgid "Create the expense"
 msgstr "Masrafı oluştur"
+
+#. module: doccraft_ai
+#: model_terms:ir.ui.view,arch_db:doccraft_ai.doccraft_product_wizard_view_form
+msgid "Create the products"
+msgstr "Ürünleri oluştur"
 
 #. module: doccraft_ai
 #: model_terms:ir.ui.view,arch_db:doccraft_ai.doccraft_document_view_form
@@ -423,6 +451,8 @@ msgstr "Oluşturuldu"
 #: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_ai_log__create_uid
 #: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document__create_uid
 #: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document_line__create_uid
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_product_wizard__create_uid
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_product_wizard_line__create_uid
 #: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_settings__create_uid
 #: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_upload__create_uid
 msgid "Created by"
@@ -438,6 +468,8 @@ msgstr "DocCraft AI tarafından %s belgesinden oluşturuldu."
 #: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_ai_log__create_date
 #: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document__create_date
 #: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document_line__create_date
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_product_wizard__create_date
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_product_wizard_line__create_date
 #: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_settings__create_date
 #: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_upload__create_date
 msgid "Created on"
@@ -491,10 +523,17 @@ msgstr "İnd. %"
 #: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_ai_log__display_name
 #: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document__display_name
 #: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document_line__display_name
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_product_wizard__display_name
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_product_wizard_line__display_name
 #: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_settings__display_name
 #: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_upload__display_name
 msgid "Display Name"
 msgstr "Görünen Ad"
+
+#. module: doccraft_ai
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_product_wizard_line__doc_line_id
+msgid "Doc Line"
+msgstr "Belge satırı"
 
 #. module: doccraft_ai
 #. odoo-python
@@ -567,6 +606,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_ai_log__document_name
 #: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document__name
 #: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document_line__document_id
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_product_wizard__document_id
 #: model_terms:ir.ui.view,arch_db:doccraft_ai.doccraft_document_view_form
 #: model_terms:ir.ui.view,arch_db:doccraft_ai.doccraft_document_view_kanban
 msgid "Document"
@@ -679,6 +719,12 @@ msgstr "Hata"
 #. module: doccraft_ai
 #. odoo-python
 #: code:addons/doccraft_ai/models/doccraft_document.py:0
+msgid "Every line already has a product."
+msgstr "Her satırın zaten bir ürünü var."
+
+#. module: doccraft_ai
+#. odoo-python
+#: code:addons/doccraft_ai/models/doccraft_document.py:0
 msgid "Every line matched to one of your products."
 msgstr "Her satır ürünlerinizden biriyle eşleşti."
 
@@ -785,6 +831,26 @@ msgid "Gemini logo"
 msgstr "Gemini logosu"
 
 #. module: doccraft_ai
+#: model:ir.model.fields,help:doccraft_ai.field_doccraft_product_wizard_line__kind
+msgid ""
+"Goods tracked in inventory need the Inventory app; they get stock moves and "
+"quantities on hand. Goods not tracked and services are only bought and sold."
+msgstr ""
+"Stokta izlenen mallar Envanter uygulamasını gerektirir; stok hareketleri ve "
+"eldeki miktarları olur. İzlenmeyen mallar ve hizmetler yalnızca alınıp "
+"satılır."
+
+#. module: doccraft_ai
+#: model:ir.model.fields.selection,name:doccraft_ai.selection__doccraft_product_wizard_line__kind__consu
+msgid "Goods, not tracked"
+msgstr "Mal, izlenmiyor"
+
+#. module: doccraft_ai
+#: model:ir.model.fields.selection,name:doccraft_ai.selection__doccraft_product_wizard_line__kind__storable
+msgid "Goods, tracked in inventory"
+msgstr "Mal, stokta izlenir"
+
+#. module: doccraft_ai
 #: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document__has_message
 msgid "Has Message"
 msgstr "Mesajı Var"
@@ -794,6 +860,8 @@ msgstr "Mesajı Var"
 #: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_ai_log__id
 #: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document__id
 #: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document_line__id
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_product_wizard__id
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_product_wizard_line__id
 #: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_settings__id
 #: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_upload__id
 msgid "ID"
@@ -837,6 +905,26 @@ msgid "Install the %s app to create this kind of record."
 msgstr "Bu tür bir kayıt oluşturmak için %s uygulamasını kurun."
 
 #. module: doccraft_ai
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_product_wizard_line__default_code
+msgid "Internal reference"
+msgstr "Dahili referans"
+
+#. module: doccraft_ai
+#: model_terms:ir.ui.view,arch_db:doccraft_ai.doccraft_product_wizard_view_form
+msgid "Inventory is not installed: products cannot be tracked in stock."
+msgstr "Envanter kurulu değil: ürünler stokta izlenemez."
+
+#. module: doccraft_ai
+#. odoo-python
+#: code:addons/doccraft_ai/wizard/doccraft_product_wizard.py:0
+msgid ""
+"Inventory is not installed: products cannot be tracked. Choose \"Goods, not "
+"tracked\" or \"Service\"."
+msgstr ""
+"Envanter kurulu değil: ürünler izlenemez. \"Mal, izlenmiyor\" veya "
+"\"Hizmet\" seçin."
+
+#. module: doccraft_ai
 #. odoo-python
 #: code:addons/doccraft_ai/models/doccraft_document.py:0
 msgid "Invoicing"
@@ -861,6 +949,8 @@ msgstr "Dil"
 #: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_ai_log__write_uid
 #: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document__write_uid
 #: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document_line__write_uid
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_product_wizard__write_uid
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_product_wizard_line__write_uid
 #: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_settings__write_uid
 #: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_upload__write_uid
 msgid "Last Updated by"
@@ -870,6 +960,8 @@ msgstr "Son Güncelleyen"
 #: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_ai_log__write_date
 #: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document__write_date
 #: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document_line__write_date
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_product_wizard__write_date
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_product_wizard_line__write_date
 #: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_settings__write_date
 #: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_upload__write_date
 msgid "Last Updated on"
@@ -1215,6 +1307,11 @@ msgstr ""
 "kontrol eder, faturayı tek tıkla oluşturursunuz."
 
 #. module: doccraft_ai
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_product_wizard_line__price
+msgid "Price"
+msgstr "Fiyat"
+
+#. module: doccraft_ai
 #: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document_line__price_tax
 msgid "Price Tax"
 msgstr "Fiyat vergisi"
@@ -1231,8 +1328,30 @@ msgstr "Gizlilik"
 
 #. module: doccraft_ai
 #: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document_line__product_id
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_product_wizard_line__name
 msgid "Product"
 msgstr "Ürün"
+
+#. module: doccraft_ai
+#: model:ir.model,name:doccraft_ai.model_doccraft_product_wizard_line
+msgid "Product to create from a document"
+msgstr "Belgeden oluşturulacak ürün"
+
+#. module: doccraft_ai
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_product_wizard_line__kind
+msgid "Product type"
+msgstr "Ürün türü"
+
+#. module: doccraft_ai
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_product_wizard__line_ids
+msgid "Products"
+msgstr "Ürünler"
+
+#. module: doccraft_ai
+#. odoo-python
+#: code:addons/doccraft_ai/wizard/doccraft_product_wizard.py:0
+msgid "Products created: %s"
+msgstr "Oluşturulan ürünler: %s"
 
 #. module: doccraft_ai
 #: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_ai_log__provider
@@ -1465,6 +1584,11 @@ msgid "Sequence"
 msgstr "Sıra"
 
 #. module: doccraft_ai
+#: model:ir.model.fields.selection,name:doccraft_ai.selection__doccraft_product_wizard_line__kind__service
+msgid "Service"
+msgstr "Hizmet"
+
+#. module: doccraft_ai
 #. odoo-python
 #: code:addons/doccraft_ai/models/doccraft_settings.py:0
 #: model:ir.actions.server,name:doccraft_ai.action_doccraft_settings
@@ -1505,6 +1629,11 @@ msgstr ""
 "Gecikmiş: Son tarih geçti\n"
 "Bugün: Aktivite tarihi bugün\n"
 "Planlanmış: Gelecek aktiviteler."
+
+#. module: doccraft_ai
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_product_wizard__stock_installed
+msgid "Stock Installed"
+msgstr "Envanter kurulu"
 
 #. module: doccraft_ai
 #: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document__issuer_street
@@ -1744,6 +1873,18 @@ msgid "Their tax ID"
 msgstr "Onların vergi no'su"
 
 #. module: doccraft_ai
+#: model_terms:ir.ui.view,arch_db:doccraft_ai.doccraft_product_wizard_view_form
+msgid ""
+"These lines have no product in Odoo. Check each product before it is created: its name,\n"
+"                    reference, category and above all its type. <b>Goods, tracked in inventory</b> get quantities on hand\n"
+"                    and stock moves (Inventory app); <b>Goods, not tracked</b> and <b>Services</b> are only bought and sold."
+msgstr ""
+"Bu satırların Odoo'da ürünü yok. Her ürünü oluşturmadan önce kontrol edin: "
+"adı, referansı, kategorisi ve özellikle türü. <b>Stokta izlenen mallar</b> "
+"eldeki miktar ve stok hareketlerine sahiptir (Envanter uygulaması); "
+"<b>izlenmeyen mallar</b> ve <b>hizmetler</b> yalnızca alınıp satılır."
+
+#. module: doccraft_ai
 #. odoo-python
 #: code:addons/doccraft_ai/models/doccraft_document.py:0
 msgid ""
@@ -1770,6 +1911,12 @@ msgstr "Bu dosya"
 #: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document__thumbnail
 msgid "Thumbnail"
 msgstr "Küçük resim"
+
+#. module: doccraft_ai
+#. odoo-python
+#: code:addons/doccraft_ai/wizard/doccraft_product_wizard.py:0
+msgid "Tick at least one product to create, or close this window."
+msgstr "Oluşturulacak en az bir ürün işaretleyin veya bu pencereyi kapatın."
 
 #. module: doccraft_ai
 #: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_settings__title
@@ -1968,6 +2115,11 @@ msgstr "Vergilerle birlikte Odoo toplamı belgeyle eşleşiyor: %s."
 msgid "With taxes, Odoo's total would be %(odoo)s; the document says %(doc)s."
 msgstr ""
 "Vergilerle birlikte Odoo toplamı %(odoo)s olur; belgede %(doc)s yazıyor."
+
+#. module: doccraft_ai
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_product_wizard_line__wizard_id
+msgid "Wizard"
+msgstr "Sihirbaz"
 
 #. module: doccraft_ai
 #. odoo-python

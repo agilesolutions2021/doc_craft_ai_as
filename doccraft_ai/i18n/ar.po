@@ -238,6 +238,7 @@ msgstr "فواتير وإشعارات دائنة وإيصالات وطلبات: 
 
 #. module: doccraft_ai
 #: model_terms:ir.ui.view,arch_db:doccraft_ai.doccraft_document_view_form
+#: model_terms:ir.ui.view,arch_db:doccraft_ai.doccraft_product_wizard_view_form
 #: model_terms:ir.ui.view,arch_db:doccraft_ai.doccraft_upload_view_form
 msgid "Cancel"
 msgstr "إلغاء"
@@ -246,6 +247,11 @@ msgstr "إلغاء"
 #: model:ir.model.fields.selection,name:doccraft_ai.selection__doccraft_document__state__cancel
 msgid "Cancelled"
 msgstr "ملغى"
+
+#. module: doccraft_ai
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_product_wizard_line__categ_id
+msgid "Category"
+msgstr "الفئة"
 
 #. module: doccraft_ai
 #: model:ir.model.fields.selection,name:doccraft_ai.selection__doccraft_ai_log__provider__openai
@@ -354,6 +360,11 @@ msgid "Country"
 msgstr "الدولة"
 
 #. module: doccraft_ai
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_product_wizard_line__create_product
+msgid "Create"
+msgstr "إنشاء"
+
+#. module: doccraft_ai
 #: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document__target
 msgid "Create as"
 msgstr "إنشاء كـ"
@@ -374,6 +385,18 @@ msgid "Create new vendors"
 msgstr "إنشاء موردين جدد"
 
 #. module: doccraft_ai
+#. odoo-python
+#: code:addons/doccraft_ai/models/doccraft_document.py:0
+#: model_terms:ir.ui.view,arch_db:doccraft_ai.doccraft_product_wizard_view_form
+msgid "Create products"
+msgstr "إنشاء المنتجات"
+
+#. module: doccraft_ai
+#: model:ir.model,name:doccraft_ai.model_doccraft_product_wizard
+msgid "Create products from a document"
+msgstr "إنشاء منتجات من مستند"
+
+#. module: doccraft_ai
 #: model_terms:ir.ui.view,arch_db:doccraft_ai.doccraft_document_view_form
 msgid "Create the bill"
 msgstr "إنشاء الفاتورة"
@@ -392,6 +415,11 @@ msgstr "إنشاء الإشعار الدائن"
 #: model_terms:ir.ui.view,arch_db:doccraft_ai.doccraft_document_view_form
 msgid "Create the expense"
 msgstr "إنشاء المصروف"
+
+#. module: doccraft_ai
+#: model_terms:ir.ui.view,arch_db:doccraft_ai.doccraft_product_wizard_view_form
+msgid "Create the products"
+msgstr "إنشاء المنتجات"
 
 #. module: doccraft_ai
 #: model_terms:ir.ui.view,arch_db:doccraft_ai.doccraft_document_view_form
@@ -418,6 +446,8 @@ msgstr "أُنشئ"
 #: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_ai_log__create_uid
 #: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document__create_uid
 #: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document_line__create_uid
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_product_wizard__create_uid
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_product_wizard_line__create_uid
 #: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_settings__create_uid
 #: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_upload__create_uid
 msgid "Created by"
@@ -433,6 +463,8 @@ msgstr "أنشأه DocCraft AI من %s."
 #: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_ai_log__create_date
 #: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document__create_date
 #: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document_line__create_date
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_product_wizard__create_date
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_product_wizard_line__create_date
 #: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_settings__create_date
 #: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_upload__create_date
 msgid "Created on"
@@ -486,10 +518,17 @@ msgstr "الخصم %"
 #: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_ai_log__display_name
 #: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document__display_name
 #: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document_line__display_name
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_product_wizard__display_name
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_product_wizard_line__display_name
 #: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_settings__display_name
 #: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_upload__display_name
 msgid "Display Name"
 msgstr "اسم العرض"
+
+#. module: doccraft_ai
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_product_wizard_line__doc_line_id
+msgid "Doc Line"
+msgstr "سطر المستند"
 
 #. module: doccraft_ai
 #. odoo-python
@@ -561,6 +600,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_ai_log__document_name
 #: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document__name
 #: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document_line__document_id
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_product_wizard__document_id
 #: model_terms:ir.ui.view,arch_db:doccraft_ai.doccraft_document_view_form
 #: model_terms:ir.ui.view,arch_db:doccraft_ai.doccraft_document_view_kanban
 msgid "Document"
@@ -673,6 +713,12 @@ msgstr "خطأ"
 #. module: doccraft_ai
 #. odoo-python
 #: code:addons/doccraft_ai/models/doccraft_document.py:0
+msgid "Every line already has a product."
+msgstr "كل سطر لديه منتج بالفعل."
+
+#. module: doccraft_ai
+#. odoo-python
+#: code:addons/doccraft_ai/models/doccraft_document.py:0
 msgid "Every line matched to one of your products."
 msgstr "طوبق كل سطر مع أحد منتجاتك."
 
@@ -779,6 +825,25 @@ msgid "Gemini logo"
 msgstr "شعار Gemini"
 
 #. module: doccraft_ai
+#: model:ir.model.fields,help:doccraft_ai.field_doccraft_product_wizard_line__kind
+msgid ""
+"Goods tracked in inventory need the Inventory app; they get stock moves and "
+"quantities on hand. Goods not tracked and services are only bought and sold."
+msgstr ""
+"تحتاج البضائع المتتبَّعة في المخزون إلى تطبيق المخزون؛ ولها حركات مخزون "
+"وكميات متوفرة. البضائع غير المتتبَّعة والخدمات تُشترى وتُباع فقط."
+
+#. module: doccraft_ai
+#: model:ir.model.fields.selection,name:doccraft_ai.selection__doccraft_product_wizard_line__kind__consu
+msgid "Goods, not tracked"
+msgstr "بضائع غير متتبَّعة"
+
+#. module: doccraft_ai
+#: model:ir.model.fields.selection,name:doccraft_ai.selection__doccraft_product_wizard_line__kind__storable
+msgid "Goods, tracked in inventory"
+msgstr "بضائع متتبَّعة في المخزون"
+
+#. module: doccraft_ai
 #: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document__has_message
 msgid "Has Message"
 msgstr "يحتوي على رسالة"
@@ -788,6 +853,8 @@ msgstr "يحتوي على رسالة"
 #: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_ai_log__id
 #: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document__id
 #: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document_line__id
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_product_wizard__id
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_product_wizard_line__id
 #: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_settings__id
 #: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_upload__id
 msgid "ID"
@@ -831,6 +898,26 @@ msgid "Install the %s app to create this kind of record."
 msgstr "ثبّت تطبيق %s لإنشاء هذا النوع من السجلات."
 
 #. module: doccraft_ai
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_product_wizard_line__default_code
+msgid "Internal reference"
+msgstr "المرجع الداخلي"
+
+#. module: doccraft_ai
+#: model_terms:ir.ui.view,arch_db:doccraft_ai.doccraft_product_wizard_view_form
+msgid "Inventory is not installed: products cannot be tracked in stock."
+msgstr "تطبيق المخزون غير مثبت: لا يمكن تتبّع المنتجات في المخزون."
+
+#. module: doccraft_ai
+#. odoo-python
+#: code:addons/doccraft_ai/wizard/doccraft_product_wizard.py:0
+msgid ""
+"Inventory is not installed: products cannot be tracked. Choose \"Goods, not "
+"tracked\" or \"Service\"."
+msgstr ""
+"تطبيق المخزون غير مثبت: لا يمكن تتبّع المنتجات. اختر \"بضائع غير متتبَّعة\" "
+"أو \"خدمة\"."
+
+#. module: doccraft_ai
 #. odoo-python
 #: code:addons/doccraft_ai/models/doccraft_document.py:0
 msgid "Invoicing"
@@ -855,6 +942,8 @@ msgstr "اللغة"
 #: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_ai_log__write_uid
 #: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document__write_uid
 #: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document_line__write_uid
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_product_wizard__write_uid
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_product_wizard_line__write_uid
 #: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_settings__write_uid
 #: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_upload__write_uid
 msgid "Last Updated by"
@@ -864,6 +953,8 @@ msgstr "آخر تحديث بواسطة"
 #: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_ai_log__write_date
 #: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document__write_date
 #: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document_line__write_date
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_product_wizard__write_date
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_product_wizard_line__write_date
 #: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_settings__write_date
 #: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_upload__write_date
 msgid "Last Updated on"
@@ -1203,6 +1294,11 @@ msgstr ""
 "بنقرة واحدة."
 
 #. module: doccraft_ai
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_product_wizard_line__price
+msgid "Price"
+msgstr "السعر"
+
+#. module: doccraft_ai
 #: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document_line__price_tax
 msgid "Price Tax"
 msgstr "ضريبة السعر"
@@ -1219,8 +1315,30 @@ msgstr "الخصوصية"
 
 #. module: doccraft_ai
 #: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document_line__product_id
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_product_wizard_line__name
 msgid "Product"
 msgstr "المنتج"
+
+#. module: doccraft_ai
+#: model:ir.model,name:doccraft_ai.model_doccraft_product_wizard_line
+msgid "Product to create from a document"
+msgstr "منتج سيُنشأ من مستند"
+
+#. module: doccraft_ai
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_product_wizard_line__kind
+msgid "Product type"
+msgstr "نوع المنتج"
+
+#. module: doccraft_ai
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_product_wizard__line_ids
+msgid "Products"
+msgstr "المنتجات"
+
+#. module: doccraft_ai
+#. odoo-python
+#: code:addons/doccraft_ai/wizard/doccraft_product_wizard.py:0
+msgid "Products created: %s"
+msgstr "المنتجات المنشأة: %s"
 
 #. module: doccraft_ai
 #: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_ai_log__provider
@@ -1450,6 +1568,11 @@ msgid "Sequence"
 msgstr "التسلسل"
 
 #. module: doccraft_ai
+#: model:ir.model.fields.selection,name:doccraft_ai.selection__doccraft_product_wizard_line__kind__service
+msgid "Service"
+msgstr "خدمة"
+
+#. module: doccraft_ai
 #. odoo-python
 #: code:addons/doccraft_ai/models/doccraft_settings.py:0
 #: model:ir.actions.server,name:doccraft_ai.action_doccraft_settings
@@ -1490,6 +1613,11 @@ msgstr ""
 "متأخرة: تجاوز تاريخ الاستحقاق\n"
 "اليوم: تاريخ النشاط هو اليوم\n"
 "مخطط لها: أنشطة مستقبلية."
+
+#. module: doccraft_ai
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_product_wizard__stock_installed
+msgid "Stock Installed"
+msgstr "المخزون مثبت"
 
 #. module: doccraft_ai
 #: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document__issuer_street
@@ -1725,6 +1853,18 @@ msgid "Their tax ID"
 msgstr "رقمهم الضريبي"
 
 #. module: doccraft_ai
+#: model_terms:ir.ui.view,arch_db:doccraft_ai.doccraft_product_wizard_view_form
+msgid ""
+"These lines have no product in Odoo. Check each product before it is created: its name,\n"
+"                    reference, category and above all its type. <b>Goods, tracked in inventory</b> get quantities on hand\n"
+"                    and stock moves (Inventory app); <b>Goods, not tracked</b> and <b>Services</b> are only bought and sold."
+msgstr ""
+"هذه السطور ليس لها منتج في Odoo. راجع كل منتج قبل إنشائه: اسمه ومرجعه وفئته "
+"وقبل كل شيء نوعه. <b>البضائع المتتبَّعة في المخزون</b> لها كميات متوفرة "
+"وحركات مخزون (تطبيق المخزون)؛ أما <b>البضائع غير المتتبَّعة</b> "
+"و<b>الخدمات</b> فتُشترى وتُباع فقط."
+
+#. module: doccraft_ai
 #. odoo-python
 #: code:addons/doccraft_ai/models/doccraft_document.py:0
 msgid ""
@@ -1749,6 +1889,12 @@ msgstr "هذا الملف"
 #: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_document__thumbnail
 msgid "Thumbnail"
 msgstr "الصورة المصغّرة"
+
+#. module: doccraft_ai
+#. odoo-python
+#: code:addons/doccraft_ai/wizard/doccraft_product_wizard.py:0
+msgid "Tick at least one product to create, or close this window."
+msgstr "حدّد منتجاً واحداً على الأقل لإنشائه، أو أغلق هذه النافذة."
 
 #. module: doccraft_ai
 #: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_settings__title
@@ -1945,6 +2091,11 @@ msgstr "مع الضرائب، إجمالي Odoo يطابق المستند: %s."
 #: code:addons/doccraft_ai/models/doccraft_document.py:0
 msgid "With taxes, Odoo's total would be %(odoo)s; the document says %(doc)s."
 msgstr "مع الضرائب سيكون إجمالي Odoo ‏%(odoo)s؛ بينما يذكر المستند %(doc)s."
+
+#. module: doccraft_ai
+#: model:ir.model.fields,field_description:doccraft_ai.field_doccraft_product_wizard_line__wizard_id
+msgid "Wizard"
+msgstr "المعالج"
 
 #. module: doccraft_ai
 #. odoo-python
