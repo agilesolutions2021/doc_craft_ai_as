@@ -123,8 +123,10 @@ class TestDocCraft(TransactionCase):
         doc2 = self._doc()
         self._read(doc2, data)
         self.assertEqual(doc2.partner_id, vendor)  # similar name, without "GmbH"
-        self.env["res.partner.bank"].create({"partner_id": vendor.id, self.Document._acc_field(): "DE89 3704 0044 0532 0130 00"})
+        # an account number of its own: a demo database may hold the sample's one already
+        self.env["res.partner.bank"].create({"partner_id": vendor.id, self.Document._acc_field(): "DE44 5001 0517 5407 3249 31"})
         data["issuer"]["name"] = "NW Supplies"
+        data["issuer"]["iban"] = "DE44500105175407324931"
         doc3 = self._doc()
         self._read(doc3, data)
         self.assertEqual(doc3.partner_id, vendor)
