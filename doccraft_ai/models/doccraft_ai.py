@@ -267,6 +267,11 @@ class DoccraftAI(models.AbstractModel):
             # tests run in one transaction that is rolled back at the end
             self.env["doccraft.ai.log"].sudo().create(vals)
             return
+        # write what is pending first: Odoo 14 drops unflushed changes when another cursor opens
+        if hasattr(self.env, "flush_all"):
+            self.env.flush_all()
+        else:
+            self.flush()
         with self.env.registry.cursor() as cr:
             self.env(cr=cr)["doccraft.ai.log"].sudo().create(vals)
 
