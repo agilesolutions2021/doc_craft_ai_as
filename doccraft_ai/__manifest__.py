@@ -1,9 +1,9 @@
 {
-    "name": "DocCraft AI – Scan Vendor Bills, Receipts & Orders with AI (OCR)",
-    "summary": "AI invoice OCR for Odoo: upload or email PDFs and photos of vendor bills, receipts, "
-    "credit notes and customer orders; AI reads vendor, lines, taxes and totals, checks them and "
-    "creates draft bills, expenses and orders. ChatGPT, Claude or Gemini with your own key. "
-    "Community and Enterprise, Odoo 14 to 20.",
+    "name": "Vendor Bill OCR with AI – Invoice OCR, Receipt OCR & Sale Order OCR | DocCraft",
+    "summary": "Bill OCR and invoice OCR for Odoo: upload or email PDFs and photos of vendor bills, receipts, credit "
+    "notes and customer orders. AI reads vendor, lines, taxes and totals, checks them and creates draft "
+    "bills, expenses and orders. ChatGPT, Claude or Gemini with your own key. Community and Enterprise, "
+    "Odoo 14 to 20.",
     "version": "20.0.1.0.0",
     "category": "Accounting/Accounting",
     "license": "Other proprietary",
