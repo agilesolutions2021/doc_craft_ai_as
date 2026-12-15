@@ -1,4 +1,4 @@
-# DocCraft AI – Scan Vendor Bills, Receipts & Orders with AI (OCR)
+# Vendor Bill OCR with AI – Invoice OCR, Receipt OCR & Sale Order OCR | DocCraft
 
 Odoo app of Agile Solutions: upload or email PDFs and photos of vendor bills, credit notes, receipts and
 customer orders. The AI (Claude, ChatGPT or Gemini, with your own key) reads vendor, number, dates, lines,
