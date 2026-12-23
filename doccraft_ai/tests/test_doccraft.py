@@ -199,6 +199,29 @@ class TestDocCraft(TransactionCase):
         self.assertAlmostEqual(order.amount_untaxed, 4561.0, places=2)
         self.assertEqual(order.state, "draft")
 
+    def test_order_without_tax_ignores_product_taxes(self):
+        """A document that prints no tax gives an order with the same total, whatever the products' default taxes."""
+        lines = [dict(line, product_code="DOCCRAFT-%s" % i) for i, line in enumerate(answer("order")["lines"])]
+        Tax = self.env["account.tax"]
+        sale_tax = Tax.create({"name": "DocCraft sale 17%", "amount_type": "percent", "amount": 17.0,
+                               "type_tax_use": "sale", "company_id": self.company.id})
+        purchase_tax = Tax.create({"name": "DocCraft purchase 17%", "amount_type": "percent", "amount": 17.0,
+                                   "type_tax_use": "purchase", "company_id": self.company.id})
+        for line in lines:
+            self.env["product.product"].create({
+                "name": line["description"], "default_code": line["product_code"], "sale_ok": True, "purchase_ok": True,
+                "taxes_id": [(6, 0, sale_tax.ids)], "supplier_taxes_id": [(6, 0, purchase_tax.ids)]})
+        for doc_type, model in (("customer_order", "sale.order"), ("vendor_quote", "purchase.order")):
+            if model not in self.env:
+                continue
+            doc = self._doc("sample_customer_order.pdf")
+            self._read(doc, dict(answer("order"), document_type=doc_type, lines=lines))
+            doc.action_create()
+            order = self.env[model].browse(doc.res_id)
+            self.assertEqual(doc.res_model, model)
+            self.assertAlmostEqual(order.amount_tax, 0.0, places=2)
+            self.assertAlmostEqual(order.amount_total, 4561.0, places=2)
+
     def test_missing_products_block_orders(self):
         if "sale.order" not in self.env:
             self.skipTest("Sales is not installed")
