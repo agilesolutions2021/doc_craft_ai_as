@@ -1048,8 +1048,8 @@ class DoccraftDocument(models.Model):
                 uom = line.product_id.uom_po_id
             vals[uom_field] = uom.id
         tax_field = next(f for f in ("tax_ids", "taxes_id", "tax_id") if f in Line._fields)
-        if line.tax_ids:
-            vals[tax_field] = [(6, 0, line.tax_ids.ids)]
+        # always set, even when empty: left out, Odoo adds the product's default taxes the document does not have
+        vals[tax_field] = [(6, 0, line.tax_ids.ids)]
         return vals
 
     def _create_sale(self):
