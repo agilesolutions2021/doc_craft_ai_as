@@ -10,7 +10,7 @@
     "author": "Agile Solutions",
     "website": "https://agileitsolution.com",
     "support": "apps@agileitsolution.com",
-    "live_test_url": "https://doc.demo.agileitsolution.com",
+    "live_test_url": "https://demo.agileitsolution.com",
     "price": 145.00,
     "currency": "USD",
     "images": ["static/description/banner.png"],
